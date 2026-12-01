@@ -6,7 +6,7 @@ Abrir `index.html` en el navegador para usar la aplicación.
 
 ---
 
-## CONT:
+## CONT: .
 
 [(si tengo dudas en algo o quiero que cambie algo )]
 
