@@ -65,7 +65,7 @@ No implementado o incorrecto.
 0puntos
 
 Singleton correctamente implementado y usado de forma coherente.
-0.5puntos
+0.5puntos.
 
 Patrón Estructural — Facade (DOMFacade) 
 No implementado; manipulación DOM dispersa.
