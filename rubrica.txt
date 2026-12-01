@@ -80,7 +80,7 @@ Patrones de Comportamiento — Strategy / Observer / Command
 No implementados o incorrectos.
 0puntos
 
-
+A
 Un patrón funcional con errores.
 0.5puntos
 
