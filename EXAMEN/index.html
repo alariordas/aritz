@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de ocupación de espacios</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Gestor de ocupación de espacios</h1>
+    <p>DWEC · 2.º DAW</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Buscar espacios</h2>
+      <label for="select-actividad">Actividad</label>
+      <select id="select-actividad"></select>
+
+      <label for="select-estrategia">Ordenar por</label>
+      <select id="select-estrategia">
+        <option value="ajuste">Mejor ajuste</option>
+        <option value="distancia">Menor distancia</option>
+      </select>
+
+      <button type="button" id="btn-buscar">Buscar espacios</button>
+    </section>
+
+    <section>
+      <h2>Candidatos</h2>
+      <label for="select-espacios">Espacios compatibles</label>
+      <select id="select-espacios" size="6"></select>
+      <button type="button" id="btn-crear">Crear propuesta</button>
+    </section>
+
+    <section>
+      <h2>Asignaciones</h2>
+      <ul id="lista-asignaciones"></ul>
+      <label for="select-asignacion">Asignación</label>
+      <select id="select-asignacion"></select>
+      <div class="botones">
+        <button type="button" id="btn-confirmar" disabled>Confirmar</button>
+        <button type="button" id="btn-realizar" disabled>Realizar</button>
+        <button type="button" id="btn-cancelar" disabled>Cancelar</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Resumen</h2>
+      <p id="resumen"></p>
+      <button type="button" id="btn-restablecer">Restablecer datos</button>
+    </section>
+
+    <p id="mensaje" role="status"></p>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
