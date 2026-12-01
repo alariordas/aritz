@@ -1,0 +1,117 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 20px;
+}
+
+.contenedor {
+  max-width: 650px;
+  margin: auto;
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+h1, h2 {
+  color: #333;
+}
+
+.bloque {
+  background-color: #f9f9f9;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+.linea-check {
+  font-weight: normal;
+  margin-top: 12px;
+}
+
+button {
+  padding: 10px 14px;
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+button:hover {
+  background-color: #004c99;
+}
+
+button.rojo {
+  background-color: #cc3333;
+}
+
+button.naranja {
+  background-color: #d97706;
+}
+
+.estadisticas {
+  background-color: #e6f2ff;
+  border: 1px solid #b3d7ff;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+#mensaje {
+  padding: 10px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.error {
+  background-color: #ffdddd;
+  color: #990000;
+  border: 1px solid #ff9999;
+}
+
+.ok {
+  background-color: #ddffdd;
+  color: #006600;
+  border: 1px solid #99ff99;
+}
+
+.oculto {
+  display: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.item-tren {
+  background-color: #f4f6f8;
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}

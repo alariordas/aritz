@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Trenes - DAW</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Control de Trenes</h1>
+
+    <p id="mensaje" class="oculto"></p>
+
+    <form id="form-tren">
+      <div class="bloque">
+        <h3>1. Datos del Tren</h3>
+
+        <label>Tipo de tren *</label>
+        <select id="tipo-tren">
+          <option value="alta_velocidad">Alta Velocidad (AVE)</option>
+          <option value="cercanias">Cercanías</option>
+          <option value="mercancias">Mercancías</option>
+        </select>
+
+        <label>Nombre del tren *</label>
+        <input type="text" id="nombre-tren" placeholder="Ej: AVE-304">
+
+        <label>Velocidad máxima (km/h) *</label>
+        <input type="number" id="velocidad-tren" placeholder="Ej: 300">
+
+        <label id="label-extra">Número de vagones *</label>
+        <input type="text" id="dato-extra" placeholder="Ej: 12">
+      </div>
+
+      <div class="bloque">
+        <h3>2. Trayecto y Opciones</h3>
+
+        <label>Origen *</label>
+        <input type="text" id="origen" placeholder="Ej: Madrid">
+
+        <label>Destino *</label>
+        <input type="text" id="destino" placeholder="Ej: Barcelona">
+
+        <label>Prioridad</label>
+        <select id="prioridad">
+          <option value="Normal">Normal</option>
+          <option value="Alta">Alta</option>
+          <option value="Urgente">Urgente</option>
+        </select>
+
+        <label class="linea-check">
+          <input type="checkbox" id="cafeteria"> Tiene cafetería
+        </label>
+
+        <label>Observaciones</label>
+        <textarea id="observaciones" rows="2" placeholder="Escribe algo si hace falta..."></textarea>
+      </div>
+
+      <button type="submit" id="btn-registrar">Añadir tren</button>
+      <button type="button" id="btn-deshacer" class="naranja">Deshacer último</button>
+      <button type="button" id="btn-vaciar" class="rojo">Vaciar lista</button>
+    </form>
+
+    <div class="estadisticas">
+      <strong>Resumen:</strong> <span id="texto-estadisticas">0 trenes registrados</span>
+    </div>
+
+    <hr>
+
+    <h2>Lista de trenes</h2>
+    <ul id="lista-trenes"></ul>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
