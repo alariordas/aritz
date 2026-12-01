@@ -14,6 +14,6 @@ PROBLEAS A SOLUCIONAR:
 
 ---
 
-LO QUE PIDE :..
+LO QUE PIDE :.
 
 ---
