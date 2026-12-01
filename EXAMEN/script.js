@@ -376,6 +376,9 @@ function buscarEspacios() {
     opcion.textContent = candidatos[i].nombre;
     select.appendChild(opcion);
   }
+  if (select.options.length > 0) {
+    select.selectedIndex = 0;
+  }
   if (candidatos.length === 0) {
     mostrarMensaje('No hay espacios compatibles');
   } else {
