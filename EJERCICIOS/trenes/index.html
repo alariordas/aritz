@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestor de trenes: alta, filtrado, persistencia y estadísticas por tipo.">
+  <title>Gestor de Trenes</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__contenido">
+      <h1 class="cabecera__titulo">🚆 Gestor de Trenes</h1>
+      <p class="cabecera__subtitulo">Registra, busca y analiza la flota ferroviaria</p>
+    </div>
+  </header>
+
+  <main class="contenedor layout">
+    <!-- ===== Formulario de alta / edición ===== -->
+    <section class="tarjeta" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Añadir tren</h2>
+
+      <form id="form-tren" class="formulario" novalidate>
+        <input type="hidden" id="tren-id" name="id">
+
+        <fieldset class="formulario__grupo">
+          <legend>Datos del tren</legend>
+
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="40"
+                   placeholder="Ej.: AVE Madrid–Sevilla" autocomplete="off" aria-describedby="error-nombre">
+            <p class="campo__error" id="error-nombre" aria-live="polite"></p>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" name="tipo" required aria-describedby="error-tipo">
+              <option value="">— Selecciona un tipo —</option>
+            </select>
+            <p class="campo__error" id="error-tipo" aria-live="polite"></p>
+          </div>
+
+          <div class="campo-fila">
+            <div class="campo">
+              <label for="velocidad">Velocidad máx. (km/h)</label>
+              <input type="number" id="velocidad" name="velocidad" required min="20" max="400" step="1"
+                     placeholder="20 – 400" aria-describedby="error-velocidad">
+              <p class="campo__error" id="error-velocidad" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label for="capacidad">Capacidad (plazas)</label>
+              <input type="number" id="capacidad" name="capacidad" required min="1" max="2000" step="1"
+                     placeholder="1 – 2000" aria-describedby="error-capacidad">
+              <p class="campo__error" id="error-capacidad" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button type="submit" id="btn-guardar" class="btn btn--primario">Añadir tren</button>
+          <button type="button" id="btn-cancelar" class="btn btn--secundario" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Listado y búsqueda ===== -->
+    <section class="tarjeta tarjeta--ancha" aria-labelledby="titulo-listado">
+      <div class="tarjeta__cabecera">
+        <h2 id="titulo-listado">Listado de trenes <span id="contador" class="insignia">0</span></h2>
+        <div class="acciones">
+          <button type="button" id="btn-deshacer" class="btn btn--secundario" disabled>↶ Deshacer</button>
+          <button type="button" id="btn-ejemplo" class="btn btn--secundario">Cargar ejemplo</button>
+          <button type="button" id="btn-vaciar" class="btn btn--peligro">Borrar todo</button>
+        </div>
+      </div>
+
+        <form id="form-busqueda" class="busqueda" role="search">
+          <label for="busqueda" class="sr-only">Buscar trenes</label>
+          <input type="search" id="busqueda" name="busqueda" placeholder="Buscar…" autocomplete="off">
+
+          <label for="criterio" class="sr-only">Buscar por</label>
+          <select id="criterio" name="criterio">
+            <option value="todos">Nombre o tipo</option>
+            <option value="nombre">Solo nombre</option>
+            <option value="tipo">Solo tipo</option>
+          </select>
+        </form>
+
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+
+      <div class="tabla-envoltorio">
+        <table class="tabla" id="tabla-trenes">
+          <caption class="sr-only">Trenes registrados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Tipo</th>
+              <th scope="col" class="num">Velocidad (km/h)</th>
+              <th scope="col" class="num">Capacidad</th>
+              <th scope="col"><span class="sr-only">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+      </div>
+      <p id="sin-resultados" class="vacio" hidden></p>
+    </section>
+
+    <!-- ===== Estadísticas ===== -->
+    <section class="tarjeta tarjeta--completa" aria-labelledby="titulo-stats">
+      <div class="tarjeta__cabecera">
+        <h2 id="titulo-stats">Promedios por tipo</h2>
+        <div class="acciones">
+          <span id="stats-aviso" class="aviso" hidden>Hay cambios sin recalcular</span>
+          <button type="button" id="btn-calcular" class="btn btn--primario">Recalcular promedios</button>
+        </div>
+      </div>
+      <div id="estadisticas" class="stats" aria-live="polite"></div>
+      <p class="pie-stats"><small>Última actualización: <time id="stats-fecha">—</time></small></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Patrones: Singleton · Facade · Strategy · Observer · Command — Datos guardados en LocalStorage</p>
+    </div>
+  </footer>
+
+  <!-- Orden de carga: utilidades → modelo → patrones → arranque -->
+  <script src="js/utils.js"></script>
+  <script src="js/Tren.js"></script>
+  <script src="js/TrenStore.js"></script>
+  <script src="js/estrategias.js"></script>
+  <script src="js/estadisticas.js"></script>
+  <script src="js/comandos.js"></script>
+  <script src="js/DOMFacade.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

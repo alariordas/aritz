@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestión de expediciones: paquetes, costes, resúmenes y estados.">
+  <title>Gestión de expediciones</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Gestión de expediciones</h1>
+      <p>Crea expediciones, carga paquetes y controla cada envío</p>
+    </div>
+  </header>
+
+  <main class="contenedor rejilla">
+    <!-- Mensajes generales -->
+    <p id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+
+    <!-- Crear expedición -->
+    <section class="panel" aria-labelledby="t-crear">
+      <h2 id="t-crear">Nueva expedición</h2>
+      <form id="form-expedicion" novalidate>
+        <fieldset>
+          <legend>Datos de la expedición</legend>
+          <label for="destino">Destino</label>
+          <input id="destino" type="text" required maxlength="40" autocomplete="off" placeholder="Ej.: Barcelona">
+
+          <div class="dos-columnas">
+            <div class="campo">
+              <label for="capacidad">Capacidad máxima (kg)</label>
+              <input id="capacidad" type="number" required min="1" step="any">
+            </div>
+            <div class="campo">
+              <label for="consumo">Consumo base</label>
+              <input id="consumo" type="number" required min="0.1" step="any">
+            </div>
+          </div>
+        </fieldset>
+        <button type="button" id="btn-crear-expedicion" class="btn btn--principal">Crear expedición</button>
+      </form>
+    </section>
+
+    <!-- Expedición seleccionada -->
+    <section class="panel" aria-labelledby="t-actual">
+      <h2 id="t-actual">Expedición seleccionada</h2>
+
+      <label for="selector-expedicion">Expedición</label>
+      <select id="selector-expedicion"></select>
+
+      <dl id="detalle-expedicion" class="ficha"></dl>
+
+      <h3>Paquetes</h3>
+      <ul id="lista-paquetes" class="paquetes"></ul>
+      <p id="sin-paquetes" class="vacio" hidden>Esta expedición no tiene paquetes.</p>
+
+      <form id="form-paquete" novalidate>
+        <fieldset>
+          <legend>Añadir paquete</legend>
+          <div class="tres-columnas">
+            <div class="campo">
+              <label for="codigo">Código</label>
+              <input id="codigo" type="text" required autocomplete="off" placeholder="P05">
+            </div>
+            <div class="campo">
+              <label for="peso">Peso (kg)</label>
+              <input id="peso" type="number" required min="0.1" step="any">
+            </div>
+            <div class="campo campo--check">
+              <input id="urgente" type="checkbox">
+              <label for="urgente">Urgente</label>
+            </div>
+          </div>
+        </fieldset>
+        <button type="button" id="btn-anadir-paquete" class="btn btn--principal">Añadir paquete</button>
+      </form>
+
+      <div class="botones">
+        <button type="button" id="btn-calcular-coste" class="btn">Calcular coste</button>
+        <button type="button" id="btn-avanzar-estado" class="btn">Avanzar estado</button>
+        <button type="button" id="btn-generar-resumen" class="btn">Generar resumen</button>
+      </div>
+
+      <output id="resultado-coste" class="resultado" aria-live="polite"></output>
+      <dl id="resultado-resumen" class="ficha" aria-live="polite"></dl>
+    </section>
+
+    <!-- Listado filtrable -->
+    <section class="panel panel--completo" aria-labelledby="t-listado">
+      <div class="panel__cabecera">
+        <h2 id="t-listado">Todas las expediciones <span id="contador" class="chapa">0</span></h2>
+        <div class="botones">
+          <button type="button" id="btn-deshacer" class="btn" disabled>↶ Deshacer</button>
+          <button type="button" id="btn-restablecer" class="btn btn--peligro">Restablecer datos</button>
+        </div>
+      </div>
+
+      <form class="buscador" role="search" onsubmit="return false">
+        <label for="filtro-texto" class="oculto">Buscar expedición</label>
+        <input id="filtro-texto" type="search" placeholder="Buscar por destino o estado…" autocomplete="off">
+        <label for="filtro-criterio" class="oculto">Buscar por</label>
+        <select id="filtro-criterio">
+          <option value="todos">Destino o estado</option>
+          <option value="destino">Solo destino</option>
+          <option value="estado">Solo estado</option>
+        </select>
+      </form>
+
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <caption class="oculto">Expediciones (pulsa un destino para seleccionarla)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Destino</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="num">Paquetes</th>
+              <th scope="col" class="num">Ocupación</th>
+              <th scope="col" class="num">Coste</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-listado"></tbody>
+        </table>
+      </div>
+      <p id="sin-resultados" class="vacio" hidden></p>
+    </section>
+
+    <!-- Promedios por estado -->
+    <section class="panel panel--completo" aria-labelledby="t-promedios">
+      <div class="panel__cabecera">
+        <h2 id="t-promedios">Promedios por estado</h2>
+        <button type="button" id="btn-promedios" class="btn btn--principal">Recalcular promedios</button>
+      </div>
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <caption class="oculto">Peso, ocupación y coste medios por estado</caption>
+          <thead>
+            <tr>
+              <th scope="col">Estado</th>
+              <th scope="col" class="num">Expediciones</th>
+              <th scope="col" class="num">Peso medio</th>
+              <th scope="col" class="num">Ocupación media</th>
+              <th scope="col" class="num">Coste medio</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-promedios"></tbody>
+          <tfoot id="pie-promedios"></tfoot>
+        </table>
+      </div>
+      <p class="nota"><small>Calculado a las <time id="hora-promedios">—</time></small></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>DWEC · 2.º DAW — Singleton · Facade · Strategy · Observer · Command</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
