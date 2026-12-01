@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Examen DWEC: gestor de ocupación de espacios"
+    />
+    <title>Gestor de ocupación de espacios</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="cabecera__contenido">
+        <p class="eyebrow">DWEC · 2.º DAW</p>
+        <h1>Gestor de ocupación de espacios</h1>
+        <p>
+          Busca espacios compatibles, crea propuestas y gestiona su ciclo de
+          vida.
+        </p>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <noscript class="mensaje mensaje--error"
+        >La aplicación necesita JavaScript.</noscript
+      >
+
+      <section class="panel" aria-labelledby="titulo-busqueda">
+        <div class="panel__cabecera">
+          <div>
+            <p class="numero">01</p>
+            <h2 id="titulo-busqueda">Buscar espacios</h2>
+          </div>
+          <span class="etiqueta">Strategy</span>
+        </div>
+        <div class="grid-formulario">
+          <div class="campo">
+            <label for="actividad-select">Actividad</label>
+            <select id="actividad-select">
+              <option value="">Selecciona una actividad</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="estrategia-select">Criterio de ordenación</label>
+            <select id="estrategia-select">
+              <option value="mejor-ajuste">Mejor ajuste</option>
+              <option value="menor-distancia">Menor distancia</option>
+            </select>
+          </div>
+        </div>
+        <div class="acciones">
+          <button id="buscar-btn" type="button" class="boton boton--primario">
+            Buscar espacios
+          </button>
+        </div>
+        <div class="separador"></div>
+        <div class="grid-formulario grid-formulario--resultado">
+          <div class="campo">
+            <label for="espacio-select">Espacio compatible</label>
+            <select id="espacio-select" disabled>
+              <option value="">Realiza una búsqueda</option>
+            </select>
+          </div>
+          <div class="acciones acciones--alineadas">
+            <button
+              id="crear-propuesta-btn"
+              type="button"
+              class="boton boton--acento"
+              disabled
+            >
+              Crear propuesta
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-asignaciones">
+        <div class="panel__cabecera">
+          <div>
+            <p class="numero">02</p>
+            <h2 id="titulo-asignaciones">Gestionar asignaciones</h2>
+          </div>
+          <span class="etiqueta">State</span>
+        </div>
+        <div class="campo">
+          <label for="asignacion-select">Asignación seleccionada</label>
+          <select id="asignacion-select">
+            <option value="">No hay asignación seleccionada</option>
+          </select>
+        </div>
+        <div class="acciones acciones--estado">
+          <button
+            id="confirmar-btn"
+            type="button"
+            class="boton boton--primario"
+            disabled
+          >
+            Confirmar
+          </button>
+          <button
+            id="realizar-btn"
+            type="button"
+            class="boton boton--secundario"
+            disabled
+          >
+            Marcar como realizada
+          </button>
+          <button
+            id="cancelar-btn"
+            type="button"
+            class="boton boton--peligro"
+            disabled
+          >
+            Cancelar
+          </button>
+        </div>
+        <div class="tabla-contenedor">
+          <table>
+            <caption class="sr-only">
+              Listado de asignaciones
+            </caption>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Actividad</th>
+                <th>Espacio</th>
+                <th>Franja</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="asignaciones-tbody">
+              <tr>
+                <td colspan="5" class="tabla-vacia">No hay asignaciones</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-resumen">
+        <div class="panel__cabecera">
+          <div>
+            <p class="numero">03</p>
+            <h2 id="titulo-resumen">Resumen</h2>
+          </div>
+        </div>
+        <div class="resumen" aria-live="polite">
+          <article>
+            <span id="resumen-propuestas">0</span>
+            <p>Propuestas</p>
+          </article>
+          <article>
+            <span id="resumen-confirmadas">0</span>
+            <p>Confirmadas</p>
+          </article>
+          <article>
+            <span id="resumen-realizadas">0</span>
+            <p>Realizadas</p>
+          </article>
+          <article>
+            <span id="resumen-canceladas">0</span>
+            <p>Canceladas</p>
+          </article>
+          <article class="resumen__destacado">
+            <span id="resumen-espacios-ocupados">0</span>
+            <p>Espacios ocupados</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel panel--compacto" aria-labelledby="titulo-datos">
+        <div>
+          <h2 id="titulo-datos">Datos de la aplicación</h2>
+          <p>
+            El restablecimiento elimina los cambios y recupera una copia limpia
+            de los datos iniciales.
+          </p>
+        </div>
+        <button
+          id="restablecer-btn"
+          type="button"
+          class="boton boton--peligro-suave"
+        >
+          Restablecer datos
+        </button>
+      </section>
+
+      <div id="mensaje" class="mensaje" role="status" aria-live="polite">
+        Aplicación preparada.
+      </div>
+    </main>
+  </body>
+</html>
