@@ -1,0 +1,90 @@
+HTML semántico y estructurado 
+Estructura desordenada, etiquetas semánticas incorrectas o ausentes, estilos inexistentes o caóticos.
+0puntos
+
+Estructura razonable con etiquetas semánticas básicas; estilos básicos con fallos de alineación o espaciado.
+0.25puntos
+
+Semántica impecable, formularios validados, CSS limpio usando flex/grid y estructura muy clara.
+0.5puntos
+
+Uso de objetos y arrays (JS) 
+No se crean ni manipulan correctamente los objetos de trenes o el array.
+0puntos
+
+Se crean objetos pero hay errores en la manipulación o actualización del array.
+1puntos
+
+Se crean objetos correctamente y se manejan bien, pero con pequeños errores en la actualización o visualización.
+1.5puntos
+
+Estructura de objetos y arrays correcta. Funciones modulares, código limpio y actualización automática del listado.
+2puntos
+
+Persistencia con LocalStorage 
+No guarda ni carga datos en LocalStorage.
+0puntos
+
+Guarda o carga parcialmente los datos, pero hay pérdida o errores al recargar.
+0.75puntos
+
+Guarda y carga correctamente, aunque sin manejar bien los vaciados o actualizaciones.
+1puntos
+
+Guarda y carga perfectamente, mantiene consistencia tras recargar y permite borrar todos los datos sin errores.
+1.5puntos
+
+Filtrado de trenes (búsqueda por nombre o tipo) 
+No se implementa o no filtra correctamente.
+0puntos
+
+Filtra parcialmente (solo por nombre o sensible a mayúsculas).
+1puntos
+
+Filtra correctamente por nombre y tipo, aunque con fallos menores (espacios, mayúsculas).
+1.5puntos
+
+Filtro completamente funcional, insensible a mayúsculas/minúsculas, con mensaje claro si no hay resultados.
+2puntos
+
+Calculo promedios 
+No se implementa o la simulación no muestra resultados válidos.
+0puntos
+
+Cálculo parcial de promedios o actualización manual requerida; errores en agrupación por tipo.
+1puntos
+
+Cálculo correcto de promedios por tipo; actualización mediante botón; pequeños detalles de presentación.
+1.5puntos
+
+Cálculo correcto y robusto de promedios por tipo; se genera al entrar y con el botón; presentación clara de estadísticas.
+2puntos
+
+Patrón Creacional — Singleton 
+No implementado o incorrecto.
+0puntos
+
+Singleton correctamente implementado y usado de forma coherente.
+0.5puntos
+
+Patrón Estructural — Facade (DOMFacade) 
+No implementado; manipulación DOM dispersa.
+0puntos
+
+Facade bien diseñado y usado coherentemente para todo el DOM.
+0.5puntos
+
+Patrones de Comportamiento — Strategy / Observer / Command 
+
+
+No implementados o incorrectos.
+0puntos
+
+
+Un patrón funcional con errores.
+0.5puntos
+
+
+Patrón implementados correctamente y usados en el flujo.
+1puntos
+
