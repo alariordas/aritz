@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Código Secreto | Laboratorio cromático</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◈</span><div><span class="eyebrow">LABORATORIO CROMÁTICO</span><h1>Código <em>Secreto</em></h1></div></div>
+      <div class="top-stats"><div class="stat"><span>PARTIDAS</span><strong id="stats-played">0</strong></div><div class="stat"><span>VICTORIAS</span><strong id="stats-won">0</strong></div></div>
+    </header>
+    <section class="hero"><div><span class="pill">DESAFÍO DE DEDUCCIÓN</span><h2>Descifra la combinación.</h2><p>Cuatro colores. Ocho intentos. Noventa segundos.<br>Usa las pistas para descubrir el código antes de que se agote el tiempo.</p></div><div class="hero-symbol" aria-hidden="true">✳</div></section>
+    <div class="game-layout">
+      <section class="panel game-panel" aria-labelledby="game-heading">
+        <div class="panel-title"><div><span class="section-kicker">01 / PANEL DE CONTROL</span><h3 id="game-heading">Tu combinación</h3></div><span id="status-badge" class="status-badge">EN ESPERA</span></div>
+        <div class="metrics"><div class="metric timer"><span>TIEMPO RESTANTE</span><strong id="time-display" aria-live="off">01:30</strong><div class="time-track"><div id="time-progress"></div></div></div><div class="metric"><span>INTENTOS RESTANTES</span><strong id="attempts-display">8 <small>/ 8</small></strong><div class="metric-note">Cada fallo resta 5 segundos</div></div></div>
+        <p class="step-label">PASO 1 <span>Selecciona una posición</span></p>
+        <div id="slots" class="slots" role="group" aria-label="Posiciones de la combinación"><button type="button" class="slot" data-position="0" aria-label="Posición 1" disabled><span>1</span></button><button type="button" class="slot" data-position="1" aria-label="Posición 2" disabled><span>2</span></button><button type="button" class="slot" data-position="2" aria-label="Posición 3" disabled><span>3</span></button><button type="button" class="slot" data-position="3" aria-label="Posición 4" disabled><span>4</span></button></div>
+        <p class="step-label">PASO 2 <span>Asigna un color</span></p>
+        <div id="palette" class="palette" role="group" aria-label="Paleta de colores"><button type="button" class="color-choice" data-color="rojo" aria-label="Rojo" disabled><i></i><span>Rojo</span></button><button type="button" class="color-choice" data-color="azul" aria-label="Azul" disabled><i></i><span>Azul</span></button><button type="button" class="color-choice" data-color="verde" aria-label="Verde" disabled><i></i><span>Verde</span></button><button type="button" class="color-choice" data-color="amarillo" aria-label="Amarillo" disabled><i></i><span>Amarillo</span></button><button type="button" class="color-choice" data-color="morado" aria-label="Morado" disabled><i></i><span>Morado</span></button><button type="button" class="color-choice" data-color="naranja" aria-label="Naranja" disabled><i></i><span>Naranja</span></button></div>
+        <p id="selection-help" class="selection-help" aria-live="polite">Pulsa «Iniciar partida» para comenzar.</p>
+        <div class="actions"><button id="check-button" class="button primary" type="button" disabled>Comprobar código <span>↗</span></button><button id="start-button" class="button secondary" type="button">Iniciar partida <span>↻</span></button></div>
+      </section>
+      <aside class="panel history-panel" aria-labelledby="history-heading"><div class="panel-title"><div><span class="section-kicker">02 / REGISTRO DE INTENTOS</span><h3 id="history-heading">Historial</h3></div><span id="history-count" class="counter">0 / 8</span></div><div class="legend"><span><b class="legend-dot exact"></b> Posición exacta</span><span><b class="legend-dot misplaced"></b> Color desplazado</span></div><div id="history" class="history" aria-live="polite"><div class="empty-history"><div class="empty-icon">◎</div><strong>Aún no hay intentos</strong><p>Tus combinaciones y pistas aparecerán aquí.</p></div></div><div class="hint"><span>✦</span><p><strong>Cómo interpretar las pistas</strong><br>Un punto oscuro indica color y posición correctos. Un punto claro indica un color correcto en otra posición.</p></div></aside>
+    </div>
+    <footer>UN JUEGO DE LÓGICA · DESARROLLO WEB EN ENTORNO CLIENTE</footer>
+  </main>
+  <div id="result-modal" class="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title"><div id="result-icon" class="result-icon">✦</div><span class="section-kicker">PARTIDA FINALIZADA</span><h2 id="result-title">¡Has ganado!</h2><p id="result-message"></p><div id="reveal-code" class="reveal-code" aria-label="Código secreto"></div><button id="play-again-button" type="button" class="button primary">Nueva partida <span>↗</span></button></section></div>
+</body>
+</html>
