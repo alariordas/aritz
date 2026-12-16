@@ -1,4 +1,4 @@
-/*
+﻿/*
  * IMPORTANTE
  * - No cambies los nombres ni parámetros de las funciones y métodos obligatorios.
  * - Los tests ejecutarán directamente los elementos exportados.
@@ -128,14 +128,51 @@ let espaciosCompatiblesActuales = [];
 // 1. LÓGICA OBLIGATORIA
 // -----------------------------------------------------------------------------
 
+function normalizarTexto(texto) {
+  return String(texto).trim().toLowerCase();
+}
+
 export function comprobarCompatibilidad(actividad, espacio) {
-  // TODO: implementar respetando el orden obligatorio de validación.
-  return { compatible: false, mensaje: "Función no implementada" };
+  if (espacio.capacidad < actividad.asistentes) {
+    return { compatible: false, mensaje: "Capacidad insuficiente" };
+  }
+
+  if (espacio.franjasOcupadas.includes(actividad.franja)) {
+    return { compatible: false, mensaje: "Franja no disponible" };
+  }
+
+  var recursosFaltan = [];
+  for (var i = 0; i < actividad.recursosNecesarios.length; i++) {
+    var recursoNecesario = actividad.recursosNecesarios[i];
+    var encontrado = false;
+    for (var j = 0; j < espacio.recursos.length; j++) {
+      if (normalizarTexto(espacio.recursos[j]) === normalizarTexto(recursoNecesario)) {
+        encontrado = true;
+        break;
+      }
+    }
+    if (encontrado === false) {
+      recursosFaltan.push(recursoNecesario);
+    }
+  }
+
+  if (recursosFaltan.length > 0) {
+    return { compatible: false, mensaje: "Faltan recursos: " + recursosFaltan.join(", ") };
+  }
+
+  return { compatible: true, mensaje: "Espacio compatible" };
 }
 
 export function obtenerEspaciosCompatibles(actividad, espaciosRecibidos) {
-  // TODO: devolver un array nuevo, sin ordenar ni modificar los parámetros.
-  return [];
+  var resultado = [];
+  for (var i = 0; i < espaciosRecibidos.length; i++) {
+    var espacio = espaciosRecibidos[i];
+    var comprobacion = comprobarCompatibilidad(actividad, espacio);
+    if (comprobacion.compatible === true) {
+      resultado.push(espacio);
+    }
+  }
+  return resultado;
 }
 
 // -----------------------------------------------------------------------------
@@ -144,15 +181,37 @@ export function obtenerEspaciosCompatibles(actividad, espaciosRecibidos) {
 
 export class EstrategiaMejorAjuste {
   ordenar(actividad, espaciosRecibidos) {
-    // TODO: plazas libres, distancia e id.
-    return [...espaciosRecibidos];
+    var copia = [...espaciosRecibidos];
+    copia.sort(function (a, b) {
+      var plazasA = a.capacidad - actividad.asistentes;
+      var plazasB = b.capacidad - actividad.asistentes;
+      if (plazasA !== plazasB) {
+        return plazasA - plazasB;
+      }
+      if (a.distancia !== b.distancia) {
+        return a.distancia - b.distancia;
+      }
+      return a.id - b.id;
+    });
+    return copia;
   }
 }
 
 export class EstrategiaMenorDistancia {
   ordenar(actividad, espaciosRecibidos) {
-    // TODO: distancia, plazas libres e id.
-    return [...espaciosRecibidos];
+    var copia = [...espaciosRecibidos];
+    copia.sort(function (a, b) {
+      if (a.distancia !== b.distancia) {
+        return a.distancia - b.distancia;
+      }
+      var plazasA = a.capacidad - actividad.asistentes;
+      var plazasB = b.capacidad - actividad.asistentes;
+      if (plazasA !== plazasB) {
+        return plazasA - plazasB;
+      }
+      return a.id - b.id;
+    });
+    return copia;
   }
 }
 
@@ -169,8 +228,37 @@ export class OrdenadorEspacios {
 }
 
 export function crearPropuesta(asignacionesRecibidas, actividad, espacio) {
-  // TODO: compatibilidad, asignación activa e id máximo + 1.
-  return { ok: false, mensaje: "Función no implementada", asignacion: null };
+  var comprobacion = comprobarCompatibilidad(actividad, espacio);
+  if (comprobacion.compatible === false) {
+    return { ok: false, mensaje: comprobacion.mensaje, asignacion: null };
+  }
+
+  for (var i = 0; i < asignacionesRecibidas.length; i++) {
+    var asignacionActual = asignacionesRecibidas[i];
+    if (asignacionActual.actividadId === actividad.id) {
+      if (asignacionActual.estado === "PROPUESTA" || asignacionActual.estado === "CONFIRMADA") {
+        return { ok: false, mensaje: "La actividad ya tiene una asignación activa", asignacion: null };
+      }
+    }
+  }
+
+  var maxId = 0;
+  for (var j = 0; j < asignacionesRecibidas.length; j++) {
+    if (asignacionesRecibidas[j].id > maxId) {
+      maxId = asignacionesRecibidas[j].id;
+    }
+  }
+  var nuevoId = maxId + 1;
+
+  var nuevaAsignacion = {
+    id: nuevoId,
+    actividadId: actividad.id,
+    espacioId: espacio.id,
+    franja: actividad.franja,
+    estado: "PROPUESTA",
+  };
+
+  return { ok: true, mensaje: "Propuesta creada", asignacion: nuevaAsignacion };
 }
 
 // -----------------------------------------------------------------------------
@@ -203,12 +291,29 @@ export class EstadoPropuesta extends EstadoAsignacion {
     super("PROPUESTA");
   }
   confirmar(contexto) {
-    // TODO: localizar el espacio, validar la franja, ocuparla y cambiar estado.
-    return { ok: false, mensaje: "Función no implementada" };
+    var espacioEncontrado = null;
+    for (var i = 0; i < contexto.espacios.length; i++) {
+      if (contexto.espacios[i].id === contexto.asignacion.espacioId) {
+        espacioEncontrado = contexto.espacios[i];
+        break;
+      }
+    }
+
+    if (espacioEncontrado === null) {
+      return { ok: false, mensaje: "Espacio no encontrado" };
+    }
+
+    if (espacioEncontrado.franjasOcupadas.includes(contexto.asignacion.franja)) {
+      return { ok: false, mensaje: "La franja ya está ocupada en el espacio" };
+    }
+
+    espacioEncontrado.franjasOcupadas.push(contexto.asignacion.franja);
+    contexto.cambiarEstado(new EstadoConfirmada());
+    return { ok: true, mensaje: "Asignación confirmada" };
   }
   cancelar(contexto) {
-    // TODO: cancelar sin modificar ningún espacio.
-    return { ok: false, mensaje: "Función no implementada" };
+    contexto.cambiarEstado(new EstadoCancelada());
+    return { ok: true, mensaje: "Asignación cancelada" };
   }
 }
 
@@ -217,12 +322,32 @@ export class EstadoConfirmada extends EstadoAsignacion {
     super("CONFIRMADA");
   }
   realizar(contexto) {
-    // TODO: cambiar a REALIZADA manteniendo la franja ocupada.
-    return { ok: false, mensaje: "Función no implementada" };
+    contexto.cambiarEstado(new EstadoRealizada());
+    return { ok: true, mensaje: "Asignación realizada" };
   }
   cancelar(contexto) {
-    // TODO: localizar el espacio, liberar la franja y cancelar.
-    return { ok: false, mensaje: "Función no implementada" };
+    var espacioEncontrado = null;
+    for (var i = 0; i < contexto.espacios.length; i++) {
+      if (contexto.espacios[i].id === contexto.asignacion.espacioId) {
+        espacioEncontrado = contexto.espacios[i];
+        break;
+      }
+    }
+
+    if (espacioEncontrado === null) {
+      return { ok: false, mensaje: "Espacio no encontrado" };
+    }
+
+    var nuevasFranjas = [];
+    for (var j = 0; j < espacioEncontrado.franjasOcupadas.length; j++) {
+      if (espacioEncontrado.franjasOcupadas[j] !== contexto.asignacion.franja) {
+        nuevasFranjas.push(espacioEncontrado.franjasOcupadas[j]);
+      }
+    }
+    espacioEncontrado.franjasOcupadas = nuevasFranjas;
+
+    contexto.cambiarEstado(new EstadoCancelada());
+    return { ok: true, mensaje: "Asignación cancelada" };
   }
 }
 
@@ -404,13 +529,34 @@ function actualizarBotonesEstado() {
 }
 
 function guardarDatos() {
-  // TODO: guardar { asignaciones, espacios } con la clave exacta.
+  var datos = {
+    asignaciones: asignaciones,
+    espacios: espacios,
+  };
+  localStorage.setItem(CLAVE_ALMACENAMIENTO, JSON.stringify(datos));
 }
 
 function recuperarDatos() {
-  // TODO: recuperar los datos o usar copias independientes de los iniciales.
-  espacios = structuredClone(ESPACIOS_INICIALES);
-  asignaciones = structuredClone(ASIGNACIONES_INICIALES);
+  var texto = localStorage.getItem(CLAVE_ALMACENAMIENTO);
+  if (texto === null) {
+    espacios = structuredClone(ESPACIOS_INICIALES);
+    asignaciones = structuredClone(ASIGNACIONES_INICIALES);
+    return;
+  }
+
+  try {
+    var datos = JSON.parse(texto);
+    if (datos && Array.isArray(datos.asignaciones) && Array.isArray(datos.espacios)) {
+      asignaciones = structuredClone(datos.asignaciones);
+      espacios = structuredClone(datos.espacios);
+    } else {
+      espacios = structuredClone(ESPACIOS_INICIALES);
+      asignaciones = structuredClone(ASIGNACIONES_INICIALES);
+    }
+  } catch (error) {
+    espacios = structuredClone(ESPACIOS_INICIALES);
+    asignaciones = structuredClone(ASIGNACIONES_INICIALES);
+  }
 }
 
 function actualizarInterfazCompleta() {
@@ -420,23 +566,124 @@ function actualizarInterfazCompleta() {
 }
 
 function buscarEspacios() {
-  // TODO: localizar actividad, filtrar, elegir Strategy, ordenar, renderizar y mostrar el mensaje exacto.
-  mostrarMensaje("Búsqueda pendiente de implementar", "error");
+  var idActividad = Number(elementos.actividad.value);
+  var actividad = null;
+
+  for (var i = 0; i < ACTIVIDADES_INICIALES.length; i++) {
+    if (ACTIVIDADES_INICIALES[i].id === idActividad) {
+      actividad = ACTIVIDADES_INICIALES[i];
+      break;
+    }
+  }
+
+  if (actividad === null) {
+    vaciarSelectorEspacios();
+    mostrarMensaje("Selecciona una actividad", "error");
+    return;
+  }
+
+  var compatibles = obtenerEspaciosCompatibles(actividad, espacios);
+
+  var estrategiaSeleccionada = elementos.estrategia.value;
+  var estrategia;
+  if (estrategiaSeleccionada === "menor-distancia") {
+    estrategia = new EstrategiaMenorDistancia();
+  } else {
+    estrategia = new EstrategiaMejorAjuste();
+  }
+
+  var ordenador = new OrdenadorEspacios(estrategia);
+  espaciosCompatiblesActuales = ordenador.ordenar(actividad, compatibles);
+  renderizarEspaciosCompatibles(espaciosCompatiblesActuales);
+
+  if (espaciosCompatiblesActuales.length === 0) {
+    mostrarMensaje("No hay espacios compatibles", "error");
+  } else {
+    mostrarMensaje("Se han encontrado " + espaciosCompatiblesActuales.length + " espacios compatibles", "exito");
+  }
 }
 
 function crearPropuestaDesdeInterfaz() {
-  // TODO: localizar objetos, llamar a crearPropuesta y, si ok, añadir, guardar y actualizar.
-  mostrarMensaje("Creación pendiente de implementar", "error");
+  var idActividad = Number(elementos.actividad.value);
+  var actividad = null;
+  for (var i = 0; i < ACTIVIDADES_INICIALES.length; i++) {
+    if (ACTIVIDADES_INICIALES[i].id === idActividad) {
+      actividad = ACTIVIDADES_INICIALES[i];
+      break;
+    }
+  }
+
+  var idEspacio = Number(elementos.espacio.value);
+  var espacio = null;
+  for (var j = 0; j < espacios.length; j++) {
+    if (espacios[j].id === idEspacio) {
+      espacio = espacios[j];
+      break;
+    }
+  }
+
+  if (actividad === null) {
+    mostrarMensaje("Selecciona una actividad", "error");
+    return;
+  }
+  if (espacio === null) {
+    mostrarMensaje("Selecciona un espacio compatible", "error");
+    return;
+  }
+
+  var resultado = crearPropuesta(asignaciones, actividad, espacio);
+  if (resultado.ok === true) {
+    asignaciones.push(resultado.asignacion);
+    guardarDatos();
+    actualizarInterfazCompleta();
+    elementos.asignacion.value = String(resultado.asignacion.id);
+    actualizarBotonesEstado();
+    mostrarMensaje(resultado.mensaje, "exito");
+  } else {
+    mostrarMensaje(resultado.mensaje, "error");
+  }
 }
 
 function ejecutarTransicion(operacion) {
-  // TODO: crear AsignacionContext, ejecutar la operación y procesar el resultado.
-  mostrarMensaje(`Transición ${operacion} pendiente de implementar`, "error");
+  var asignacion = asignacionSeleccionada();
+  if (!asignacion) {
+    mostrarMensaje("Selecciona una asignación", "error");
+    return;
+  }
+
+  var contexto = new AsignacionContext(asignacion, espacios);
+  var resultado;
+
+  if (operacion === "confirmar") {
+    resultado = contexto.confirmar();
+  } else if (operacion === "realizar") {
+    resultado = contexto.realizar();
+  } else if (operacion === "cancelar") {
+    resultado = contexto.cancelar();
+  } else {
+    resultado = { ok: false, mensaje: "Operación no válida" };
+  }
+
+  if (resultado.ok === true) {
+    guardarDatos();
+    actualizarInterfazCompleta();
+    elementos.asignacion.value = String(asignacion.id);
+    actualizarBotonesEstado();
+    mostrarMensaje(resultado.mensaje, "exito");
+  } else {
+    mostrarMensaje(resultado.mensaje, "error");
+  }
 }
 
 function restablecerDatos() {
-  // TODO: eliminar la clave, restaurar copias, vaciar compatibles y actualizar la interfaz.
-  mostrarMensaje("Restablecimiento pendiente de implementar", "error");
+  localStorage.removeItem(CLAVE_ALMACENAMIENTO);
+  espacios = structuredClone(ESPACIOS_INICIALES);
+  asignaciones = structuredClone(ASIGNACIONES_INICIALES);
+  vaciarSelectorEspacios();
+  elementos.actividad.value = "";
+  elementos.asignacion.value = "";
+  actualizarInterfazCompleta();
+  mostrarMensaje("Datos restablecidos correctamente", "exito");
 }
 
 function registrarEventos() {
