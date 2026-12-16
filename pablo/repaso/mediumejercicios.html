@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Puente 1 - Motor del Juego</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #zona {
+        position: relative;
+        width: 500px;
+        height: 350px;
+        border: 2px solid #1e293b;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+      .palabra {
+        position: absolute;
+        padding: 4px 8px;
+        background: #dbeafe;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 16px;
+        cursor: pointer;
+        user-select: none;
+      }
+      input {
+        width: 500px;
+        box-sizing: border-box;
+        padding: 8px;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      Puntos: <strong id="puntos">0</strong> | Vidas:
+      <strong id="vidas">3</strong>
+    </p>
+    <div id="zona"></div>
+    <input
+      type="text"
+      id="entrada"
+      placeholder="Escribe la palabra y pulsa Enter"
+      autocomplete="off"
+    />
+    <p id="mensaje"></p>
+
+    <script>
+      const zona = document.getElementById("zona");
+      const entrada = document.getElementById("entrada");
+      const spanPuntos = document.getElementById("puntos");
+      const spanVidas = document.getElementById("vidas");
+      const mensaje = document.getElementById("mensaje");
+
+      let puntos = 0;
+      let vidas = 3;
+      const palabras = [
+        "evento",
+        "teclado",
+        "raton",
+        "ventana",
+        "codigo",
+        "funcion",
+        "objeto",
+      ];
+
+      const idCrear = setInterval(elegir, 2000);
+      const idCaer = setInterval(caer, 300);
+
+      entrada.addEventListener("keydown", atrapar);
+
+      function elegir() {
+        const pos = 
+        ;
+        const span = document.createElement("span");
+
+        span.textContent = palabras[pos];
+        span.className = "palabra";
+        span.esDoble = false;
+        span.style.top = "0px";
+        span.style.left = Math.round(Math.random() * 400) + "px";
+
+        span.addEventListener("click", fondo);
+        zona.appendChild(span);
+      }
+
+      function fondo(event) {
+        event.target.style.backgroundColor = "gold";
+        event.target.esDoble = true;
+        entrada.focus();
+      }
+
+      function caer() {
+        const activas = zona.getElementsByClassName("palabra");
+
+        for (let i = activas.length - 1; i >= 0; i--) {
+          const element = activas[i];
+          const topActual = Number.parseInt(element.style.top);
+          const nuevoTop = topActual + 15;
+          element.style.top = nuevoTop + "px";
+
+          if (nuevoTop >= 320) {
+            element.remove();
+            vidas = vidas - 1;
+            spanVidas.textContent = vidas;
+
+            if (vidas <= 0) {
+              clearInterval(idCrear);
+              clearInterval(idCaer);
+              entrada.disabled = true;
+              mensaje.textContent = "Fin de la partida";
+              return;
+            }
+          }
+        }
+      }
+
+      function atrapar(event) {
+        if (event.key === "Enter") {
+          const textoEscrito = entrada.value.trim();
+          const activas = zona.getElementsByClassName("palabra");
+
+          for (let i = 0; i < activas.length; i++) {
+            if (activas[i].textContent === textoEscrito) {
+              if (activas[i].esDoble === true) {
+                puntos = puntos + 2;
+              } else {
+                puntos = puntos + 1;
+              }
+
+              spanPuntos.textContent = puntos;
+              activas[i].remove();
+              break;
+            }
+          }
+
+          entrada.value = "";
+        }
+      }
+    </script>
+  </body>
+</html>
+//LOGIN
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ejercicio 1 - Auth y Récords</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      .oculto {
+        display: none;
+      }
+      input:invalid {
+        border: 2px solid red;
+      }
+      form,
+      #panelJuego {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 320px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="formAcceso" novalidate>
+      <h2 id="tituloForm">Registro</h2>
+      <input
+        type="text"
+        id="usuario"
+        placeholder="Usuario (mín. 3 letras)"
+        required
+        minlength="3"
+      />
+      <input
+        type="password"
+        id="clave"
+        placeholder="Contraseña (mín. 4)"
+        required
+        minlength="4"
+      />
+      <button type="submit" id="btnAcceso">Registrarse</button>
+    </form>
+
+    <div id="panelJuego" class="oculto">
+      <h2>Hola, <span id="nombreSaludo"></span></h2>
+      <p>Mejor puntuación: <strong id="recordActual">0</strong></p>
+      <p>Última puntuación: <strong id="ultimaPuntuacion">0</strong></p>
+      <input type="number" id="inputPuntos" placeholder="Puntos obtenidos" />
+      <button type="button" id="btnTerminar">Guardar puntuación</button>
+    </div>
+
+    <script>
+      const formAcceso = document.getElementById("formAcceso");
+      const tituloForm = document.getElementById("tituloForm");
+      const inputUser = document.getElementById("usuario");
+      const inputPass = document.getElementById("clave");
+      const btnAcceso = document.getElementById("btnAcceso");
+
+      const panelJuego = document.getElementById("panelJuego");
+      const nombreSaludo = document.getElementById("nombreSaludo");
+      const recordActual = document.getElementById("recordActual");
+      const ultimaPuntuacion = document.getElementById("ultimaPuntuacion");
+      const inputPuntos = document.getElementById("inputPuntos");
+      const btnTerminar = document.getElementById("btnTerminar");
+
+      // 1. Adaptar textos del formulario nada más cargar según exista o no usuario
+      if (localStorage.getItem("user") !== null) {
+        tituloForm.textContent = "Iniciar sesión";
+        btnAcceso.textContent = "Entrar";
+      }
+
+      formAcceso.addEventListener("submit", gestionarAcceso);
+      btnTerminar.addEventListener("click", guardarPuntuacion);
+
+      function gestionarAcceso(event) {
+        event.preventDefault();
+
+        // Limpiar errores personalizados anteriores
+        inputUser.setCustomValidity("");
+        inputPass.setCustomValidity("");
+
+        // Comprobar primero las restricciones HTML (required, minlength)
+        if (!formAcceso.checkValidity()) {
+          formAcceso.reportValidity();
+          return;
+        }
+
+        const userEscrito = inputUser.value.trim();
+        const passEscrita = inputPass.value;
+        const userGuardado = localStorage.getItem("user");
+        const passGuardada = localStorage.getItem("password");
+
+        if (userGuardado === null) {
+          // MODO REGISTRO
+          localStorage.setItem("user", userEscrito);
+          localStorage.setItem("password", passEscrita);
+          entrarAlPanel(userEscrito);
+        } else {
+          // MODO LOGIN
+          if (userEscrito !== userGuardado) {
+            inputUser.setCustomValidity("Usuario incorrecto");
+            formAcceso.reportValidity();
+            return;
+          }
+
+          if (passEscrita !== passGuardada) {
+            inputPass.setCustomValidity("Contraseña incorrecta");
+            formAcceso.reportValidity();
+            return;
+          }
+
+          entrarAlPanel(userGuardado);
+        }
+      }
+
+      function entrarAlPanel(nombreUsuario) {
+        formAcceso.classList.add("oculto");
+        panelJuego.classList.remove("oculto");
+        nombreSaludo.textContent = nombreUsuario;
+
+        const bestGuardado = localStorage.getItem("bestScore");
+        const lastGuardado = localStorage.getItem("lastScore");
+
+        recordActual.textContent =
+          bestGuardado !== null ? Number.parseInt(bestGuardado) : 0;
+        ultimaPuntuacion.textContent =
+          lastGuardado !== null ? Number.parseInt(lastGuardado) : 0;
+      }
+
+      function guardarPuntuacion() {
+        if (inputPuntos.value === "") {
+          return;
+        }
+
+        const puntosNuevos = Number.parseInt(inputPuntos.value);
+        localStorage.setItem("lastScore", puntosNuevos);
+        ultimaPuntuacion.textContent = puntosNuevos;
+
+        const bestGuardado = localStorage.getItem("bestScore");
+        const recordAnterior =
+          bestGuardado !== null ? Number.parseInt(bestGuardado) : 0;
+        if (puntosNuevos > recordAnterior) {
+          localStorage.setItem("bestScore", puntosNuevos);
+          recordActual.textContent = puntosNuevos;
+        }
+
+        inputPuntos.value = "";
+      }
+    </script>
+  </body>
+</html>
+//Validación detallada con input.validity y RegExp
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 2 - Validity y RegExp</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    form { display: flex; flex-direction: column; gap: 10px; max-width: 320px; }
+    input:invalid { border: 2px solid red; }
+    #errorDetalle { color: #b91c1c; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <form id="formRegistro" novalidate>
+    <input type="email" id="correo" placeholder="Correo electrónico" required>
+    <input type="text" id="telefono" placeholder="Teléfono (9 dígitos)" required pattern="^[6789][0-9]{8}$">
+    <input type="password" id="password" placeholder="Clave (mín. 6, 1 mayús y 1 núm)" required minlength="6">
+    <button type="submit">Comprobar datos</button>
+  </form>
+  <p id="errorDetalle"></p>
+
+  <script>
+    const formRegistro = document.getElementById("formRegistro");
+    const inputCorreo = document.getElementById("correo");
+    const inputTelefono = document.getElementById("telefono");
+    const inputPassword = document.getElementById("password");
+    const errorDetalle = document.getElementById("errorDetalle");
+
+    formRegistro.addEventListener("submit", validarFormulario);
+
+    function validarFormulario(event) {
+      event.preventDefault();
+
+      // 1. Limpiar mensajes y errores personalizados previos
+      errorDetalle.textContent = "";
+      inputCorreo.setCustomValidity("");
+      inputTelefono.setCustomValidity("");
+      inputPassword.setCustomValidity("");
+
+      // 2. Revisar el estado de validez (ValidityState) de correo y teléfono
+      if (inputCorreo.validity.valueMissing || inputTelefono.validity.valueMissing) {
+        errorDetalle.textContent = "Faltan campos obligatorios por rellenar.";
+        formRegistro.reportValidity();
+        return;
+      }
+
+      if (inputCorreo.validity.typeMismatch) {
+        errorDetalle.textContent = "El formato del correo electrónico no es válido.";
+        formRegistro.reportValidity();
+        return;
+      }
+
+      if (inputTelefono.validity.patternMismatch) {
+        errorDetalle.textContent = "El teléfono debe tener 9 cifras y empezar por 6, 7, 8 o 9.";
+        formRegistro.reportValidity();
+        return;
+      }
+
+      // 3. Validar la contraseña con expresiones regulares (RegExp)
+      const regexMayuscula = /[A-Z]/;
+      const regexNumero = /[0-9]/;
+
+      if (!inputPassword.validity.valueMissing && !inputPassword.validity.tooShort) {
+        if (!regexMayuscula.test(inputPassword.value) || !regexNumero.test(inputPassword.value)) {
+          inputPassword.setCustomValidity("Debe contener al menos una letra mayúscula y un número.");
+        }
+      }
+
+      // 4. Comprobar todo el formulario y mostrar los globos de error si falla algo
+      if (!formRegistro.reportValidity()) {
+        errorDetalle.textContent = "Error en la contraseña: " + inputPassword.validationMessage;
+        return;
+      }
+
+      errorDetalle.textContent = "Formulario válido y enviado";
+    }
+    // Escribe aquí tu código JavaScript
+  </script>
+</body>
+</html>
+//Delegación de eventos y stopPropagation
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 3 - Delegación y Propagación</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    #contenedorBotones {
+      border: 2px solid #1e293b;
+      background: #f1f5f9;
+      padding: 25px;
+      display: flex;
+      gap: 12px;
+      width: fit-content;
+    }
+    .btn-num { padding: 10px 16px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="contenedorBotones"></div>
+  <p>Último botón pulsado: <strong id="visor">-</strong></p>
+  <p>Clics en el fondo del contenedor: <strong id="clicsFondo">0</strong></p>
+
+  <script>
+    const contenedorBotones = document.getElementById("contenedorBotones");
+    const visor = document.getElementById("visor");
+    const spanClicsFondo = document.getElementById("clicsFondo");
+
+    let clicsFondo = 0;
+
+    // 1. Crear dinámicamente los 6 botones numéricos
+    for (let i = 1; i <= 6; i++) {
+      const btn = document.createElement("button");
+      btn.textContent = i;
+      btn.className = "btn-num";
+      contenedorBotones.appendChild(btn);
+    }
+
+    // 2. Crear y añadir el botón Reset
+    const btnReset = document.createElement("button");
+    btnReset.textContent = "Reset";
+    btnReset.addEventListener("click", resetearVisor);
+    contenedorBotones.appendChild(btnReset);
+
+    // 3. Un único listener en el contenedor padre (Delegación de eventos)
+    contenedorBotones.addEventListener("click", gestionarClicContenedor);
+
+    function gestionarClicContenedor(event) {
+      if (event.target.classList.contains("btn-num")) {
+        visor.textContent = event.target.textContent;
+      } else {
+        clicsFondo++;
+        spanClicsFondo.textContent = clicsFondo;
+      }
+    }
+
+    // 4. Evento propio de Reset frenando el burbujeo hacia el padre
+    function resetearVisor(event) {
+      event.stopPropagation();
+      visor.textContent = "-";
+    }
+    // Escribe aquí tu código JavaScript
+  </script>
+</body>
+</html>
+//Aceleración progresiva y control de intervalos
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 4 - Aceleración de Intervalos</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    #pista { position: relative; width: 400px; height: 60px; border: 2px solid black; margin: 15px 0; }
+    #caja { position: absolute; top: 15px; left: 0px; width: 30px; height: 30px; background: #2563eb; }
+  </style>
+</head>
+<body>
+  <p>Puntos: <strong id="puntos">0</strong> | Intervalo: <strong id="vel">1000</strong> ms</p>
+  <button id="btnStart">Iniciar</button>
+  <button id="btnStop">Detener</button>
+  <div id="pista"><div id="caja"></div></div>
+
+  <script>
+    const spanPuntos = document.getElementById("puntos");
+    const spanVel = document.getElementById("vel");
+    const btnStart = document.getElementById("btnStart");
+    const btnStop = document.getElementById("btnStop");
+    const caja = document.getElementById("caja");
+
+    let puntos = 0;
+    let velocidad = 1000;
+    let idJuego = null;
+    let idDificultad = null;
+
+    btnStart.addEventListener("click", iniciarJuego);
+    btnStop.addEventListener("click", detenerJuego);
+
+    function iniciarJuego() {
+      // 1. Evitar intervalos duplicados si ya están activos
+      if (idJuego !== null || idDificultad !== null) {
+        return;
+      }
+
+      // 2. Arrancar el ciclo principal y el temporizador de dificultad
+      idJuego = setInterval(cicloJuego, velocidad);
+      idDificultad = setInterval(subirDificultad, 4000);
+    }
+
+    function cicloJuego() {
+      puntos++;
+      spanPuntos.textContent = puntos;
+
+      // La pista mide 400px y la caja 30px -> máximo left = 370px
+      const posX = Math.round(Math.random() * 370);
+      caja.style.left = posX + "px";
+    }
+
+    function subirDificultad() {
+      // Reducir 200ms cada 4 segundos sin bajar nunca de 200ms
+      if (velocidad > 200) {
+        velocidad = velocidad - 200;
+        spanVel.textContent = velocidad;
+
+        // Para cambiar el tiempo de un setInterval activo: pararlo y lanzar otro nuevo
+        clearInterval(idJuego);
+        idJuego = setInterval(cicloJuego, velocidad);
+      }
+    }
+
+    function detenerJuego() {
+      clearInterval(idJuego);
+      clearInterval(idDificultad);
+      idJuego = null;
+      idDificultad = null;
+    }
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 1 - Auth Multi-usuario Avanzado</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; display: flex; gap: 30px; }
+    form { display: flex; flex-direction: column; gap: 10px; width: 320px; }
+    input:invalid { border: 2px solid #dc2626; }
+    .grupo-radio { display: flex; gap: 12px; }
+  </style>
+</head>
+<body>
+  <form id="formPro" novalidate>
+    <select id="modoSelect" name="modo">
+      <option value="registro">Modo Registro</option>
+      <option value="login">Modo Login</option>
+    </select>
+    <input type="text" id="user" name="user" placeholder="Usuario (solo letras/números)" required minlength="3">
+    <input type="password" id="pass1" name="pass1" placeholder="Contraseña robusta" required minlength="8">
+    <input type="password" id="pass2" name="pass2" placeholder="Repite contraseña (solo registro)">
+    <div class="grupo-radio">
+      <label><input type="radio" name="rol" value="Admin"> Admin</label>
+      <label><input type="radio" name="rol" value="Editor"> Editor</label>
+    </div>
+    <label><input type="checkbox" id="acepto" name="acepto"> Acepto las normas</label>
+    <button type="submit">Ejecutar</button>
+    <p id="msgEstado"></p>
+  </form>
+
+  <div>
+    <h3>Usuarios en localStorage</h3>
+    <ul id="listaUsuarios"></ul>
+  </div>
+
+  <script>
+    const formPro = document.getElementById("formPro");
+    const inputUser = document.getElementById("user");
+    const inputPass1 = document.getElementById("pass1");
+    const inputPass2 = document.getElementById("pass2");
+    const radiosRol = document.querySelectorAll('input[name="rol"]');
+    const checkAcepto = document.getElementById("acepto");
+    const msgEstado = document.getElementById("msgEstado");
+    const listaUsuarios = document.getElementById("listaUsuarios");
+
+    // 1. Filtro de teclado en tiempo real en #user
+    inputUser.addEventListener("keydown", filtrarTeclasUsuario);
+
+    // 2. Limpiar errores personalizados al escribir o cambiar selección
+    inputUser.addEventListener("input", limpiarErroresEnVivo);
+    inputPass1.addEventListener("input", limpiarErroresEnVivo);
+    inputPass2.addEventListener("input", limpiarErroresEnVivo);
+    checkAcepto.addEventListener("change", limpiarErroresEnVivo);
+
+    for (let i = 0; i < radiosRol.length; i++) {
+      radiosRol[i].addEventListener("change", limpiarErroresEnVivo);
+    }
+
+    // 3. Envío del formulario y carga inicial de la lista
+    formPro.addEventListener("submit", gestionarFormulario);
+    pintarUsuarios();
+
+    function filtrarTeclasUsuario(event) {
+      const teclasControl = ["Backspace", "Delete", "Tab", "ArrowLeft", "ArrowRight", "Enter"];
+      if (teclasControl.includes(event.key)) {
+        return;
+      }
+
+      // Solo permite letras sin tilde (a-z, A-Z) y dígitos (0-9)
+      const regexPermitido = /^[a-zA-Z0-9]$/;
+      if (!regexPermitido.test(event.key)) {
+        event.preventDefault();
+      }
+    }
+
+    function limpiarErroresEnVivo() {
+      inputUser.setCustomValidity("");
+      inputPass1.setCustomValidity("");
+      inputPass2.setCustomValidity("");
+      checkAcepto.setCustomValidity("");
+      radiosRol[0].setCustomValidity("");
+    }
+
+    function gestionarFormulario(event) {
+      event.preventDefault();
+      msgEstado.textContent = "";
+      limpiarErroresEnVivo();
+
+      // Validar primero restricciones HTML nativas (required, minlength)
+      if (!formPro.checkValidity()) {
+        formPro.reportValidity();
+        return;
+      }
+
+      // Extraer los campos mediante FormData
+      const datos = new FormData(formPro);
+      const modo = datos.get("modo");
+      const user = datos.get("user").trim();
+      const pass1 = datos.get("pass1");
+      const pass2 = datos.get("pass2");
+
+      // Recuperar lista de usuarios desde localStorage
+      const guardado = localStorage.getItem("usuarios");
+      const usuarios = guardado !== null ? JSON.parse(guardado) : [];
+
+      if (modo === "registro") {
+        // Comprobar complejidad de la contraseña con RegExp
+        const tieneMayus = /[A-Z]/.test(pass1);
+        const tieneMinus = /[a-z]/.test(pass1);
+        const tieneNumero = /[0-9]/.test(pass1);
+        const tieneSimbolo = /[\W_]/.test(pass1);
+
+        if (!tieneMayus || !tieneMinus || !tieneNumero || !tieneSimbolo) {
+          inputPass1.setCustomValidity("Debe incluir mayúscula, minúscula, número y símbolo.");
+          formPro.reportValidity();
+          return;
+        }
+
+        // Comprobar coincidencia de contraseñas
+        if (pass1 !== pass2) {
+          inputPass2.setCustomValidity("Las contraseñas no coinciden.");
+          formPro.reportValidity();
+          return;
+        }
+
+        // Comprobar grupo de radio buttons
+        const radioMarcado = document.querySelector('input[name="rol"]:checked');
+        if (radioMarcado === null) {
+          radiosRol[0].setCustomValidity("Debes elegir un rol (Admin o Editor).");
+          formPro.reportValidity();
+          return;
+        }
+
+        // Comprobar checkbox obligatorio
+        if (!checkAcepto.checked) {
+          checkAcepto.setCustomValidity("Debes aceptar las normas.");
+          formPro.reportValidity();
+          return;
+        }
+
+        // Evitar usuarios duplicados
+        let existe = false;
+        for (let i = 0; i < usuarios.length; i++) {
+          if (usuarios[i].user.toLowerCase() === user.toLowerCase()) {
+            existe = true;
+            break;
+          }
+        }
+
+        if (existe) {
+          inputUser.setCustomValidity("Ese nombre de usuario ya existe.");
+          formPro.reportValidity();
+          return;
+        }
+
+        // Guardar nuevo objeto en el array y serializar a JSON
+        usuarios.push({
+          user: user,
+          pass: pass1,
+          rol: radioMarcado.value
+        });
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+        msgEstado.textContent = "Usuario '" + user + "' registrado como " + radioMarcado.value + ".";
+        formPro.reset();
+        pintarUsuarios();
+
+      } else {
+        // MODO LOGIN
+        let encontrado = null;
+        for (let i = 0; i < usuarios.length; i++) {
+          if (usuarios[i].user === user && usuarios[i].pass === pass1) {
+            encontrado = usuarios[i];
+            break;
+          }
+        }
+
+        if (encontrado === null) {
+          inputPass1.setCustomValidity("Usuario o contraseña incorrectos.");
+          formPro.reportValidity();
+          return;
+        }
+
+        msgEstado.textContent = "Acceso correcto: " + encontrado.user + " (Rol: " + encontrado.rol + ")";
+      }
+    }
+
+    function pintarUsuarios() {
+      listaUsuarios.innerHTML = "";
+      const guardado = localStorage.getItem("usuarios");
+      const usuarios = guardado !== null ? JSON.parse(guardado) : [];
+
+      for (let i = 0; i < usuarios.length; i++) {
+        const li = document.createElement("li");
+        li.textContent = usuarios[i].user + " — Rol: " + usuarios[i].rol;
+        listaUsuarios.appendChild(li);
+      }
+    }
+    // Escribe aquí tu código JavaScript
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulacro 1 · Rescate Orbital</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1>Misión Rescate Orbital</h1>
+      <p>Récord: <strong id="hud-best">0</strong> | Última: <strong id="hud-last">0</strong> | Partidas: <strong id="hud-partidas">0</strong></p>
+    </header>
+
+    <main class="contenedor">
+      <!-- PANEL 1: CONFIGURACIÓN Y VALIDACIÓN -->
+      <section id="panel-config" class="panel">
+        <h2>Identificación de Piloto</h2>
+        <form id="form-piloto" novalidate>
+          <label for="codigo-piloto">Código de Licencia (ej. PLT-402)</label>
+          <input type="text" id="codigo-piloto" placeholder="AAA-000" required />
+
+          <label for="select-dificultad">Nivel de misión</label>
+          <select id="select-dificultad">
+            <option value="normal">Normal</option>
+            <option value="extremo">Extremo</option>
+          </select>
+
+          <button type="submit" class="boton">Despegar</button>
+        </form>
+      </section>
+
+      <!-- PANEL 2: TABLERO DE JUEGO -->
+      <section id="panel-juego" class="panel oculto">
+        <div class="marcadores">
+          <span>Piloto: <strong id="hud-piloto">-</strong></span>
+          <span>Puntos: <strong id="hud-puntos">0</strong></span>
+          <span>Vidas: <strong id="hud-vidas">3</strong></span>
+        </div>
+        <div id="espacio">
+          <img
+            id="nave"
+            alt="Nave espacial"
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><polygon points='25,4 45,44 25,35 5,44' fill='%2338bdf8'/></svg>"
+          />
+        </div>
+      </section>
+
+      <!-- PANEL 3: FIN DE MISIÓN -->
+      <section id="panel-fin" class="panel oculto">
+        <h2>Misión Finalizada</h2>
+        <p>Puntuación conseguida: <strong id="fin-puntos">0</strong></p>
+        <p id="fin-mensaje"></p>
+        <button type="button" id="btn-reiniciar" class="boton">Nueva Misión</button>
+        <button type="button" id="btn-borrar-datos" class="boton boton--secundario">Borrar Récords</button>
+      </section>
+    </main>
+  </body>
+</html>

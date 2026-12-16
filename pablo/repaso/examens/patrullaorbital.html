@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulacro 5 · Patrulla Orbital</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script4.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1>Patrulla Orbital · Defensa del Núcleo</h1>
+      <p>
+        Flechas/WASD: Mover | Shift (mantener): Turbo | Espacio: Láser | Clic en arena: Desplegar Escudo
+      </p>
+    </header>
+
+    <main class="contenedor">
+      <!-- PANEL 1: CONFIGURACIÓN -->
+      <section id="panel-config" class="panel">
+        <h2>Despliegue de Unidad</h2>
+        <form id="form-mision" novalidate>
+          <label for="input-indicativo">Indicativo de vuelo (ej. NX-402)</label>
+          <input type="text" id="input-indicativo" placeholder="AA-000" required />
+
+          <label for="select-clase">Clase de nave</label>
+          <select id="select-clase">
+            <option value="caza">Caza Estándar (Paso 15px)</option>
+            <option value="interceptor">Interceptor Ligero (Paso 22px)</option>
+          </select>
+
+          <button type="submit" class="boton">Iniciar Patrulla</button>
+        </form>
+      </section>
+
+      <!-- PANEL 2: ARENA DE COMBATE -->
+      <section id="panel-juego" class="panel oculto">
+        <div class="marcadores">
+          <span>Piloto: <strong id="hud-piloto">-</strong></span>
+          <span>Puntos: <strong id="hud-puntos">0</strong></span>
+          <span>Vidas: <strong id="hud-vidas">3</strong></span>
+          <span>Récord: <strong id="hud-record">0</strong></span>
+        </div>
+
+        <div id="arena">
+          <img
+            id="nave"
+            alt="Nave patrulla"
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><polygon points='6,10 46,25 6,40 16,25' fill='%2338bdf8'/></svg>"
+          />
+        </div>
+      </section>
+
+      <!-- PANEL 3: RANKING Y PERSISTENCIA -->
+      <section class="panel">
+        <div class="cabecera-tabla">
+          <h2>Top 5 Patrullas (Récord: <span id="tabla-record">0</span> pts)</h2>
+          <button type="button" id="btn-reset" class="boton boton--peligro">Restablecer datos</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Indicativo</th>
+              <th>Clase</th>
+              <th>Puntos</th>
+            </tr>
+          </thead>
+          <tbody id="historial-tbody">
+            <tr>
+              <td colspan="4">Sin registros guardados</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

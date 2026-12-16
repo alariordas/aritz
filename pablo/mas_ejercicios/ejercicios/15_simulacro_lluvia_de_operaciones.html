@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 - Simulacro: Lluvia de operaciones</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 16px; }
+    .oculto { display: none; }
+    form input { display: block; margin: 6px 0; padding: 8px; width: 100%; box-sizing: border-box; }
+    #zona { position: relative; height: 60vh; border: 2px solid #555; overflow: hidden; }
+    .operacion { position: absolute; padding: 4px 8px; background: #cde; cursor: pointer; user-select: none; }
+    .doble { background: #fc6; }
+    #entrada { width: 100%; padding: 10px; box-sizing: border-box; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Lluvia de operaciones</h1>
+  <!--
+    ENUNCIADO
+    1. Registro si no hay usuario; si lo hay, login (claves "user" y "password").
+       Errores con la API de validación.
+    2. Caen sumas al azar (números del 1 al 9). Se escribe el RESULTADO y Enter.
+    3. Acierto: 1 punto, o 2 si antes se hizo clic en la operación.
+    4. Si el resultado no es de ninguna operación: se resta 1 punto (nunca bajo 0).
+    5. 3 vidas. Cada operación que llega abajo quita una.
+    6. Cada 10 segundos caen más rápido.
+    7. Al terminar: puntuación, récord ("bestScore"), "lastScore" y botón de reinicio.
+  -->
+
+  <form id="formAcceso" class="oculto">
+    <h2 id="titulo"></h2>
+    <input id="user" placeholder="Usuario" required minlength="3">
+    <input id="pass" type="password" placeholder="Contraseña" required minlength="4">
+    <button>Aceptar</button>
+  </form>
+
+  <section id="pantallaJuego" class="oculto">
+    <button id="btnEmpezar">Empezar / Reiniciar</button>
+    <p>Puntos: <span id="puntos">0</span> | Vidas: <span id="vidas">3</span></p>
+    <div id="zona"></div>
+    <input id="entrada" placeholder="Resultado y Enter" autocomplete="off">
+    <p id="resumen"></p>
+  </section>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const zona = $("zona");
+    const entrada = $("entrada");
+    const user = $("user");
+    const pass = $("pass");
+    let puntos, vidas, velocidad;
+    let idCrear, idMover, idDificultad;
+
+    // ---------- ACCESO ----------
+    function hayUsuario() {
+
+    }
+
+    function pintarAcceso() {
+
+    }
+
+    $("formAcceso").addEventListener("submit", (e) => {
+
+    });
+
+    $("formAcceso").addEventListener("input", () => {
+
+    });
+
+    // ---------- JUEGO ----------
+    function pintar() {
+      $("puntos").textContent = puntos;
+      $("vidas").textContent = vidas;
+    }
+
+    function crear() {
+
+    }
+
+    function mover() {
+
+    }
+
+    entrada.addEventListener("keydown", (e) => {
+
+    });
+
+    function parar() {
+
+    }
+
+    function empezar() {
+
+    }
+
+    function terminar() {
+
+    }
+
+    // ---------- ARRANQUE ----------
+
+  </script>
+</body>
+</html>

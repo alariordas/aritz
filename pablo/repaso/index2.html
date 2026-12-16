@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Examen - Atrapa la Palabra</title>
+    <script type="module" src="constants.js" defer></script>
+    <script type="module" src="main.js" defer></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Atrapa la Palabra</h1>
+    </header>
+
+    <!-- 1. Login / Registro -->
+    <section id="secAuth" class="panel">
+      <h2 id="tituloAuth">Registro de Usuario</h2>
+      <form id="formAuth" novalidate>
+        <label for="inputUser">Usuario:</label>
+        <input type="text" id="inputUser" required minlength="3" />
+
+        <label for="inputPass">Contraseña:</label>
+        <input type="password" id="inputPass" required minlength="4" />
+
+        <button type="submit" id="btnAuth">Registrarse</button>
+      </form>
+    </section>
+
+    <!-- 2. Pantalla Inicial -->
+    <section id="secInicio" class="panel oculto">
+      <h2>Bienvenido, <span id="nombreJugador"></span></h2>
+      <p>Mejor puntuación: <strong id="inicioBest">0</strong></p>
+      <p>Última puntuación: <strong id="inicioLast">0</strong></p>
+      <button type="button" id="btnIniciar">Comenzar Partida</button>
+    </section>
+
+    <!-- 3. Pantalla de Juego -->
+    <section id="secJuego" class="oculto">
+      <div class="marcadores">
+        <span>Puntos: <strong id="idPoints">0</strong></span>
+        <span>Aciertos: <strong id="idAciertos">0</strong></span>
+        <span>Fallos: <strong id="idFallos">0</strong></span>
+        <span>Vidas: <strong id="idVidas">3</strong></span>
+        <span>Récord: <strong id="idBestHUD">0</strong></span>
+      </div>
+      <main id="zonaJuego"></main>
+      <footer>
+        <input type="text" placeholder="Escribe la palabra y pulsa Enter" id="inputWord" autocomplete="off" />
+      </footer>
+    </section>
+
+    <!-- 4. Fin de Partida -->
+    <section id="secFin" class="panel oculto">
+      <h2>Fin de la Partida</h2>
+      <p>Puntuación final: <strong id="finPoints">0</strong></p>
+      <p>Palabras acertadas: <strong id="finAciertos">0</strong></p>
+      <p>Palabras falladas: <strong id="finFallos">0</strong></p>
+      <p>Mejor puntuación: <strong id="finBest">0</strong></p>
+      <button type="button" id="btnReiniciar">Volver a Jugar</button>
+    </section>
+  </body>
+</html>

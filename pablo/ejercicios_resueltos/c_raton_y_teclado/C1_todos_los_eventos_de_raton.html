@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>C1 - Todos los eventos de ratón</title>
+</head>
+<body>
+<h3>C1. Todos los eventos de ratón</h3>
+<p>Caja que cambia de color al pasar por encima, muestra las coordenadas y detecta pulsar, soltar y doble clic.</p>
+<style>
+  #caja { height: 150px; background: #ddd; user-select: none; }
+  #caja.encima { background: #fd6; }
+</style>
+<div id="caja"></div>
+<p id="pos">-</p>
+<p id="estado">-</p>
+<script>
+  const caja = document.getElementById("caja");
+  const pos = document.getElementById("pos");
+  const estado = document.getElementById("estado");
+
+  caja.addEventListener("mouseenter", () => caja.classList.add("encima"));
+  caja.addEventListener("mouseleave", () => caja.classList.remove("encima"));
+  caja.addEventListener("mousemove", (e) => {
+    pos.textContent = "x: " + e.offsetX + ", y: " + e.offsetY;
+  });
+  caja.addEventListener("mousedown", () => estado.textContent = "Pulsado");
+  caja.addEventListener("mouseup", () => estado.textContent = "Suelto");
+  caja.addEventListener("dblclick", () => estado.textContent = "Doble clic");
+</script>
+</body>
+</html>

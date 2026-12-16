@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>G2 - Capturar con Enter y doble puntuación</title>
+</head>
+<body>
+<h3>G2. Capturar con Enter y doble puntuación</h3>
+<p>Si haces clic en la palabra antes de escribirla, vale 2.</p>
+<style>
+  .palabra { padding: 4px 8px; background: #cde; cursor: pointer; }
+  .doble { background: #fc6; }
+</style>
+<div id="zona">
+  <span class="palabra">casa</span>
+  <span class="palabra">perro</span>
+  <span class="palabra">boton</span>
+</div>
+<input id="entrada">
+<p>Puntos: <span id="puntos">0</span></p>
+<script>
+  const zona = document.getElementById("zona");
+  const entrada = document.getElementById("entrada");
+  let puntos = 0;
+
+  zona.addEventListener("click", (e) => {
+    if (e.target.classList.contains("palabra")) {
+      e.target.classList.add("doble");
+      entrada.focus();
+    }
+  });
+
+  entrada.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const texto = entrada.value.trim().toLowerCase();
+    const encontrada = [...zona.querySelectorAll(".palabra")]
+      .find(p => p.textContent === texto);
+
+    if (encontrada) {
+      puntos += encontrada.classList.contains("doble") ? 2 : 1;
+      document.getElementById("puntos").textContent = puntos;
+      encontrada.remove();
+    }
+    entrada.value = "";
+  });
+</script>
+</body>
+</html>

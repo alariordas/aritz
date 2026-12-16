@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>20 - Solo frutas</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 16px; }
+    #zona { position: relative; height: 350px; border: 2px solid #555; overflow: hidden; }
+    .palabra { position: absolute; padding: 4px 8px; background: #ddd; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 20: solo frutas</h1>
+  <p>Caen frutas y animales. Escribe solo las frutas. Escribir un animal quita una vida.
+     Una fruta que llega abajo quita una vida; un animal que llega abajo no pasa nada.</p>
+  <button id="btnEmpezar">Empezar</button>
+  <p>Puntos: <span id="puntos">0</span> | Vidas: <span id="vidas">3</span></p>
+  <div id="zona"></div>
+  <input id="entrada" autocomplete="off">
+
+  <script>
+    const zona = document.getElementById("zona");
+    const entrada = document.getElementById("entrada");
+    const frutas = ["pera", "kiwi", "mango", "fresa", "melon"];
+    const animales = ["gato", "lobo", "tigre", "cebra", "pato"];
+    let puntos, vidas = 0, idCrear, idMover;
+
+    const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
+
+    function crear() {
+      // TODO 1: mitad de las veces fruta y mitad animal. Guarda el tipo en dataset.tipo
+      const div = document.createElement("div");
+      div.className = "palabra";
+      const esFruta = Math.random() < 0.5;
+      div.dataset.tipo = esFruta ? "fruta" : "animal";
+      div.textContent = azar(esFruta ? frutas : animales);
+      div.style.top = "0px";
+      zona.appendChild(div);
+      div.style.left = Math.random() * (zona.clientWidth - div.offsetWidth) + "px";
+    }
+
+    function quitarVida() {
+      // TODO 2: resta una vida, actualízala en pantalla y termina si llega a 0
+      vidas--;
+      document.getElementById("vidas").textContent = vidas;
+      if (vidas === 0) terminar();
+    }
+
+    function mover() {
+      // TODO 3: baja las palabras 2px. Al llegar abajo se borran; solo las frutas quitan vida
+      for (const div of zona.querySelectorAll(".palabra")) {
+        const y = parseFloat(div.style.top) + 2;
+        div.style.top = y + "px";
+        if (y + div.offsetHeight >= zona.clientHeight) {
+          const tipo = div.dataset.tipo;
+          div.remove();
+          if (tipo === "fruta") quitarVida();
+          if (vidas === 0) return;
+        }
+      }
+    }
+
+    entrada.addEventListener("keydown", (e) => {
+      // TODO 4: con Enter busca la palabra. Fruta: +1 punto. Animal: una vida menos.
+      //         En los dos casos se borra. Vacía el input
+      if (e.key !== "Enter" || vidas === 0) return;
+      const texto = entrada.value.trim().toLowerCase();
+      const div = [...zona.querySelectorAll(".palabra")].find(x => x.textContent === texto);
+      entrada.value = "";
+      if (!div) return;
+      const tipo = div.dataset.tipo;
+      div.remove();
+      if (tipo === "fruta") {
+        puntos++;
+        document.getElementById("puntos").textContent = puntos;
+      } else {
+        quitarVida();
+      }
+    });
+
+    function empezar() {
+      // TODO 5: reinicia todo, arranca (crear cada 1500, mover cada 50) y da el foco
+      clearInterval(idCrear);
+      clearInterval(idMover);
+      puntos = 0;
+      vidas = 3;
+      document.getElementById("puntos").textContent = puntos;
+      document.getElementById("vidas").textContent = vidas;
+      zona.innerHTML = "";
+      entrada.value = "";
+      crear();
+      idCrear = setInterval(crear, 1500);
+      idMover = setInterval(mover, 50);
+      entrada.focus();
+    }
+
+    function terminar() {
+      // TODO 6: para los intervalos, guarda "recordFrutas" y muestra el resumen en la zona
+      clearInterval(idCrear);
+      clearInterval(idMover);
+      const record = Math.max(puntos, Number(localStorage.getItem("recordFrutas")) || 0);
+      localStorage.setItem("recordFrutas", record);
+      zona.textContent = "Fin. Puntos: " + puntos + " | Récord: " + record;
+    }
+
+    document.getElementById("btnEmpezar").addEventListener("click", empezar);
+  </script>
+</body>
+</html>

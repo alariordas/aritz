@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>04 - Registro y login con localStorage</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 20px auto; padding: 0 16px; }
+    input { display: block; margin: 6px 0; padding: 6px; width: 100%; box-sizing: border-box; }
+    .oculto { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 4: login</h1>
+
+  <form id="formRegistro" class="oculto">
+    <h2>Registro</h2>
+    <input id="regUser" placeholder="Usuario" required minlength="3">
+    <input id="regPass" type="password" placeholder="Contraseña" required minlength="4">
+    <button>Crear usuario</button>
+  </form>
+
+  <form id="formLogin" class="oculto">
+    <h2>Iniciar sesión</h2>
+    <input id="logUser" placeholder="Usuario" required>
+    <input id="logPass" type="password" placeholder="Contraseña" required>
+    <button>Entrar</button>
+  </form>
+
+  <section id="pantallaJuego" class="oculto">
+    <h2 id="bienvenida"></h2>
+    <button id="btnBorrar">Borrar usuario</button>
+  </section>
+
+  <script>
+    const formRegistro = document.getElementById("formRegistro");
+    const formLogin = document.getElementById("formLogin");
+    const pantallaJuego = document.getElementById("pantallaJuego");
+    const regUser = document.getElementById("regUser");
+    const regPass = document.getElementById("regPass");
+    const logUser = document.getElementById("logUser");
+    const logPass = document.getElementById("logPass");
+    const bienvenida = document.getElementById("bienvenida");
+    const btnBorrar = document.getElementById("btnBorrar");
+
+    // Muestra una pantalla y oculta las demás
+    function mostrar(pantalla) {
+      [formRegistro, formLogin, pantallaJuego].forEach(p => p.classList.add("oculto"));
+      pantalla.classList.remove("oculto");
+    }
+
+    // TODO 1: si ya hay usuario guardado muestra el login; si no, el registro
+    function iniciar() {
+      if (localStorage.getItem("user")) {
+        mostrar(formLogin);
+      } else {
+        mostrar(formRegistro);
+      }
+    }
+
+    formRegistro.addEventListener("submit", (e) => {
+      // TODO 2: sin recargar, guarda "user" y "password" y muestra el login
+      e.preventDefault();
+      localStorage.setItem("user", regUser.value);
+      localStorage.setItem("password", regPass.value);
+      mostrar(formLogin);
+    });
+
+    formLogin.addEventListener("submit", (e) => {
+      // TODO 3: compara con lo guardado. Si está mal, muestra el error con la API de validación.
+      //         Si está bien, escribe "Hola, NOMBRE" en bienvenida y muestra pantallaJuego
+      e.preventDefault();
+      const userOk = logUser.value === localStorage.getItem("user");
+      const passOk = logPass.value === localStorage.getItem("password");
+
+      if (!userOk || !passOk) {
+        logPass.setCustomValidity("Usuario o contraseña incorrectos");
+        logPass.reportValidity();
+        return;
+      }
+      bienvenida.textContent = "Hola, " + logUser.value;
+      mostrar(pantallaJuego);
+    });
+
+    // TODO 4: al escribir en cualquiera de los dos campos del login, quita el error
+    formLogin.addEventListener("input", () => logPass.setCustomValidity(""));
+
+    // TODO 5: el botón borra "user" y "password", vacía los formularios y vuelve a iniciar()
+    btnBorrar.addEventListener("click", () => {
+      localStorage.removeItem("user");
+      localStorage.removeItem("password");
+      formRegistro.reset();
+      formLogin.reset();
+      iniciar();
+    });
+
+    iniciar();
+  </script>
+</body>
+</html>

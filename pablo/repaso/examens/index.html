@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Examen UD7 - Cortafuegos en Vivo</title>
+  <script type="module" src="constants.js" defer></script>
+  <script type="module" src="main.js" defer></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding: 20px;
+    }
+    .oculto { display: none !important; }
+    .panel {
+      background: white;
+      border: 2px solid #1e293b;
+      border-radius: 8px;
+      padding: 20px;
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    input, select, button {
+      padding: 8px;
+      font-size: 15px;
+    }
+    input:invalid { border: 2px solid #dc2626; }
+    #radar {
+      position: relative;
+      width: 500px;
+      height: 360px;
+      border: 2px solid #1e293b;
+      background: #0f172a;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .paquete {
+      position: absolute;
+      padding: 5px 10px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-family: monospace;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .critico {
+      background: #facc15;
+      border: 2px solid #ffffff;
+    }
+    #inputCodigo {
+      width: 500px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VISTA 1: REGISTRO / LOGIN -->
+  <section id="vistaAuth" class="panel">
+    <h2 id="tituloAuth">Registro de Agente</h2>
+    <form id="formAuth" novalidate>
+      <input type="text" id="inputAgente" placeholder="Nombre de agente (mín. 3)" required minlength="3">
+      <input type="password" id="inputClave" placeholder="Clave (mín. 4 y 1 número)" required minlength="4">
+      <button type="submit" id="btnAuth">Registrar</button>
+    </form>
+  </section>
+
+  <!-- VISTA 2: PANEL DE INICIO -->
+  <section id="vistaInicio" class="panel oculto">
+    <h2>Agente: <span id="saludoAgente"></span></h2>
+    <p>Mejor puntuación: <strong id="txtBest">0</strong></p>
+    <p>Última puntuación: <strong id="txtLast">0</strong></p>
+    <label for="selectDificultad">Nivel de amenaza:</label>
+    <select id="selectDificultad">
+      <option value="normal">Normal</option>
+      <option value="experto">Experto</option>
+    </select>
+    <button type="button" id="btnIniciar">Iniciar Misión</button>
+  </section>
+
+  <!-- VISTA 3: JUEGO EN VIVO -->
+  <section id="vistaJuego" class="oculto">
+    <p>
+      Puntos: <strong id="hudPuntos">0</strong> |
+      Vidas: <strong id="hudVidas">3</strong> |
+      Aparición: <strong id="hudVel">2000</strong> ms
+    </p>
+    <div id="radar"></div>
+    <input type="text" id="inputCodigo" placeholder="Escribe el código y pulsa Enter" autocomplete="off">
+  </section>
+
+  <!-- VISTA 4: RESUMEN FINAL -->
+  <section id="vistaFin" class="panel oculto">
+    <h2>Sistema Comprometido</h2>
+    <p>Puntuación final: <strong id="finalPuntos">0</strong></p>
+    <p>Récord histórico: <strong id="finalRecord">0</strong></p>
+    <p id="msgRecord"></p>
+    <button type="button" id="btnReintentar">Volver a jugar</button>
+  </section>
+
+</body>
+</html>

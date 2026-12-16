@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulacro 3 · Planta de Reciclaje</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1>Planta de Reciclaje Automatizada</h1>
+      <p>Mueve el escáner con el ratón, desbloquea con Espacio, arrastra a los contenedores y elimina tóxicos con clic derecho</p>
+    </header>
+
+    <main class="contenedor">
+      <!-- PANEL 1: FORMULARIO CON FORMDATA Y RADIO -->
+      <section id="panel-inicio" class="panel">
+        <h2>Registro de Turno</h2>
+        <form id="form-turno" novalidate>
+          <label for="input-operador">Código de Operador (ej. OP-04)</label>
+          <input type="text" id="input-operador" name="operador" placeholder="OP-00" required />
+
+          <fieldset class="grupo-radio">
+            <legend>Selecciona tu turno</legend>
+            <label><input type="radio" name="turno" value="manana" required /> Mañana</label>
+            <label><input type="radio" name="turno" value="tarde" /> Tarde</label>
+            <label><input type="radio" name="turno" value="noche" /> Noche</label>
+          </fieldset>
+
+          <button type="submit" class="boton">Arrancar Cinta</button>
+        </form>
+      </section>
+
+      <!-- PANEL 2: PLANTA DE CLASIFICACIÓN -->
+      <section id="panel-planta" class="panel oculto">
+        <div class="marcadores">
+          <span>Operador: <strong id="hud-operador">-</strong></span>
+          <span>Puntos: <strong id="hud-puntos">0</strong></span>
+          <span>Aciertos: <strong id="hud-aciertos">0</strong></span>
+          <span>Tiempo: <strong id="hud-tiempo">60</strong>s</span>
+        </div>
+
+        <p id="hud-estado" class="barra-estado">Mueve el ratón sobre la cinta para controlar el escáner</p>
+
+        <!-- CINTA TRANSPORTADORA HORIZONTAL -->
+        <div id="cinta">
+          <img
+            id="escaner"
+            alt="Escáner láser"
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><rect x='5' y='2' width='50' height='12' rx='4' fill='%2338bdf8'/><polygon points='15,14 45,14 55,30 5,30' fill='rgba(56,189,248,0.35)'/></svg>"
+          />
+        </div>
+
+        <!-- CONTENEDORES DE DESTINO (DROP ZONES) -->
+        <div id="zona-contenedores" class="contenedores-grid">
+          <div class="contenedor-reciclaje" data-tipo="organico">
+            <strong>ORGÁNICO</strong>
+            <span>Arrastra aquí</span>
+          </div>
+          <div class="contenedor-reciclaje" data-tipo="plastico">
+            <strong>PLÁSTICO</strong>
+            <span>Arrastra aquí</span>
+          </div>
+          <div class="contenedor-reciclaje" data-tipo="vidrio">
+            <strong>VIDRIO</strong>
+            <span>Arrastra aquí</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: HISTORIAL Y RESUMEN POR TURNO -->
+      <section class="panel">
+        <div class="cabecera-historial">
+          <h2>Historial de Turnos</h2>
+          <div class="filtro-turno">
+            <select id="select-filtro-turno">
+              <option value="manana">Turno Mañana</option>
+              <option value="tarde">Turno Tarde</option>
+              <option value="noche">Turno Noche</option>
+            </select>
+            <button type="button" id="btn-borrar-historial" class="boton boton--peligro">Borrar</button>
+          </div>
+        </div>
+        <p id="resumen-turno" class="barra-estado">Turnos: 0 | Puntos acumulados: 0</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Operador</th>
+              <th>Turno</th>
+              <th>Aciertos</th>
+              <th>Puntos</th>
+            </tr>
+          </thead>
+          <tbody id="historial-tbody">
+            <tr><td colspan="4">No hay turnos registrados</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

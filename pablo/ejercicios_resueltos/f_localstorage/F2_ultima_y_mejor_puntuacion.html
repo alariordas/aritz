@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>F2 - Última y mejor puntuación</title>
+</head>
+<body>
+<h3>F2. Última y mejor puntuación</h3>
+<p>Clics en 5 segundos, guardando lastScore y bestScore.</p>
+<button id="empezar">Empezar</button>
+<button id="clic">¡Clic!</button>
+<p>Puntos: <span id="puntos">0</span> | Récord: <span id="record">0</span></p>
+<script>
+  const empezar = document.getElementById("empezar");
+  const txtPuntos = document.getElementById("puntos");
+  const txtRecord = document.getElementById("record");
+  let puntos = 0;
+  let jugando = false;
+
+  // getItem devuelve texto o null
+  const mejor = () => Number(localStorage.getItem("bestScore")) || 0;
+  txtRecord.textContent = mejor();
+
+  empezar.addEventListener("click", () => {
+    puntos = 0;
+    txtPuntos.textContent = puntos;
+    jugando = true;
+    empezar.disabled = true;
+    setTimeout(terminar, 5000);
+  });
+
+  document.getElementById("clic").addEventListener("click", () => {
+    if (!jugando) return;
+    puntos++;
+    txtPuntos.textContent = puntos;
+  });
+
+  function terminar() {
+    jugando = false;
+    empezar.disabled = false;
+    localStorage.setItem("lastScore", puntos);
+    if (puntos > mejor()) localStorage.setItem("bestScore", puntos);
+    txtRecord.textContent = mejor();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nivel 1 - Eventos de Ratón</title>
+    <script src="raton.js" defer></script>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      .panelTarjetas { display: flex; gap: 16px; margin-bottom: 20px; }
+      .tarjetaItem {
+        border: 2px solid #333;
+        border-radius: 8px;
+        padding: 16px;
+        width: 180px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      .tarjetaActiva { background-color: #d1fae5; border-color: #059669; }
+      .btnReiniciar { margin-top: 10px; padding: 6px 10px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <p id="mensajeEstado">Pasa el ratón o haz clic sobre una tarjeta</p>
+
+    <section id="panelTarjetas" class="panelTarjetas">
+      <article class="tarjetaItem">
+        <h3>Tarjeta 1</h3>
+        <p>Clics: <span class="contadorClics">0</span></p>
+        <button type="button" class="btnReiniciar">Poner a 0</button>
+      </article>
+
+      <article class="tarjetaItem">
+        <h3>Tarjeta 2</h3>
+        <p>Clics: <span class="contadorClics">0</span></p>
+        <button type="button" class="btnReiniciar">Poner a 0</button>
+      </article>
+
+      <article class="tarjetaItem">
+        <h3>Tarjeta 3</h3>
+        <p>Clics: <span class="contadorClics">0</span></p>
+        <button type="button" class="btnReiniciar">Poner a 0</button>
+      </article>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>F3 - Registro y login con un solo formulario</title>
+</head>
+<body>
+<h3>F3. Registro y login con un solo formulario</h3>
+<p>Si no hay usuario se registra; si lo hay, se valida.</p>
+<form id="form">
+  <h3 id="titulo"></h3>
+  <input id="user" placeholder="Usuario" required>
+  <input id="pass" type="password" placeholder="Contraseña" required minlength="4">
+  <button>Aceptar</button>
+</form>
+<p id="msg"></p>
+<script>
+  const form = document.getElementById("form");
+  const user = document.getElementById("user");
+  const pass = document.getElementById("pass");
+  const hayUsuario = () => localStorage.getItem("user") !== null;
+
+  function pintar() {
+    document.getElementById("titulo").textContent = hayUsuario() ? "Iniciar sesión" : "Registro";
+    form.reset();
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (!hayUsuario()) { // registro
+      localStorage.setItem("user", user.value);
+      localStorage.setItem("password", pass.value);
+      pintar();
+      return;
+    }
+
+    if (user.value !== localStorage.getItem("user") ||
+        pass.value !== localStorage.getItem("password")) {
+      pass.setCustomValidity("Usuario o contraseña incorrectos");
+      pass.reportValidity();
+      return;
+    }
+
+    form.hidden = true;
+    document.getElementById("msg").textContent = "Bienvenido, " + user.value;
+  });
+
+  form.addEventListener("input", () => pass.setCustomValidity(""));
+  pintar();
+</script>
+</body>
+</html>

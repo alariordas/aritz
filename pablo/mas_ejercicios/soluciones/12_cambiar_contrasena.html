@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>12 - Cambiar contraseña</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 20px auto; padding: 0 16px; }
+    input { display: block; margin: 6px 0; padding: 6px; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 12: cambiar contraseña</h1>
+  <p>La contraseña inicial es 1234.</p>
+  <form id="form">
+    <input id="vieja" type="clave" placeholder="Contraseña actual" required>
+    <input id="nueva" type="clave" placeholder="Nueva (mínimo 6)" required minlength="6">
+    <input id="repetida" type="clave" placeholder="Repite la nueva" required>
+    <button id="boton">Cambiar</button>
+  </form>
+  <p id="msg"></p>
+
+  <script>
+    const form = document.getElementById("form");
+    const vieja = document.getElementById("vieja");
+    const nueva = document.getElementById("nueva");
+    const repetida = document.getElementById("repetida");
+    const boton = document.getElementById("boton");
+    const msg = document.getElementById("msg");
+    let fallos = 0;
+
+    // TODO 1: si no hay "clave" en localStorage, guarda "1234"
+    if (localStorage.getItem("clave") === null) {
+      localStorage.setItem("clave", "1234");
+    }
+
+    function limpiarErrores() {
+      // TODO 2: quita los errores propios de los tres campos
+      [vieja, nueva, repetida].forEach(c => c.setCustomValidity(""));
+    }
+
+    function bloquear() {
+      // TODO 3: desactiva el botón 5 segundos, avisa en msg y reinicia los fallos
+      boton.disabled = true;
+      msg.textContent = "Demasiados intentos. Espera 5 segundos";
+      setTimeout(() => {
+        boton.disabled = false;
+        msg.textContent = "";
+        fallos = 0;
+      }, 5000);
+    }
+
+    form.addEventListener("submit", (e) => {
+      // TODO 4: comprueba en este orden, mostrando el error en el campo que toque:
+      //   a) vieja distinta de la guardada -> "Contraseña incorrecta" (al 3er fallo: bloquear)
+      //   b) nueva igual que la vieja      -> "Debe ser distinta de la actual"
+      //   c) repetida distinta de nueva    -> "No coinciden"
+      //   Si todo va bien: guarda la nueva, vacía el formulario y escribe "Cambiada"
+      e.preventDefault();
+      limpiarErrores();
+      msg.textContent = "";
+
+      if (vieja.value !== localStorage.getItem("clave")) {
+        vieja.setCustomValidity("Contraseña incorrecta");
+        fallos++;
+        if (fallos === 3) {
+          bloquear();
+          return;
+        }
+      } else if (nueva.value === vieja.value) {
+        nueva.setCustomValidity("Debe ser distinta de la actual");
+      } else if (repetida.value !== nueva.value) {
+        repetida.setCustomValidity("No coinciden");
+      }
+
+      if (!form.reportValidity()) return;
+
+      localStorage.setItem("clave", nueva.value);
+      form.reset();
+      fallos = 0;
+      msg.textContent = "Cambiada";
+    });
+
+    // TODO 5: al escribir en el formulario, limpia los errores
+    form.addEventListener("input", limpiarErrores);
+  </script>
+</body>
+</html>

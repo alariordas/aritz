@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Micro 1 - Teclado</title>
+  </head>
+  <body>
+    <input
+      type="text"
+      id="cajaTexto"
+      placeholder="Escribe algo y pulsa Enter"
+    />
+    <p>Última palabra escrita: <strong id="salida">---</strong></p>
+
+    <script>
+      const caja = document.getElementById("cajaTexto");
+      const salida = document.getElementById("salida");
+      caja.addEventListener("keydown", tecla);
+      function tecla(event) {
+        if (event.key === "Enter") {
+          salida.textContent = caja.value;
+          caja.value = "";
+        }
+      }
+    </script>
+  </body>
+</html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Micro 2 - Crear y Borrar</title>
+    <style>
+      span {
+        display: inline-block;
+        margin: 5px;
+        padding: 6px 10px;
+        background: #dbeafe;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="btnCrear">Crear etiqueta</button>
+    <div id="contenedor"></div>
+
+    <script>
+      const btnCrear = document.getElementById("btnCrear");
+      const contenedor = document.getElementById("contenedor");
+
+      btnCrear.addEventListener("click", crearEtiqueta);
+
+      function crearEtiqueta() {
+        const nuevaEtiqueta = document.createElement("span");
+        nuevaEtiqueta.textContent = "Palabra";
+        nuevaEtiqueta.addEventListener("click", borrarEtiqueta);
+        contenedor.appendChild(nuevaEtiqueta);
+      }
+
+      function borrarEtiqueta(event) {
+        event.target.remove();
+      }
+    </script>
+  </body>
+</html>
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Micro 3 - Temporizador</title>
+    <style>
+      #zona {
+        position: relative;
+        width: 300px;
+        height: 250px;
+        border: 2px solid black;
+        margin-top: 10px;
+      }
+      #caja {
+        position: absolute;
+        top: 0px;
+        left: 100px;
+        padding: 8px;
+        background: gold;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="btnBajar">Empezar a bajar</button>
+    <div id="zona">
+      <div id="caja">Palabra</div>
+    </div>
+
+    <script>
+      const btnBajar = document.getElementById("btnBajar");
+      const caja2 = document.getElementById("caja");
+
+      let posicionTop = 0;
+      let idIntervalo = null;
+
+      btnBajar.addEventListener("click", iniciarBajada);
+
+      function iniciarBajada() {
+        // Evita acelerar la caja si pulsas el botón varias veces seguidas
+        if (idIntervalo !== null) return;
+
+        idIntervalo = setInterval(moverCaja, 200);
+      }
+
+      function moverCaja() {
+        posicionTop += 15;
+        caja2.style.top = posicionTop + "px";
+
+        if (posicionTop >= 210) {
+          clearInterval(idIntervalo);
+          idIntervalo = null;
+        }
+      }
+    </script>
+  </body>
+</html>

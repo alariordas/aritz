@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18 - Atrapa la Palabra con errores</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 16px; }
+    .oculto { display: none; }
+    form input { display: block; margin: 6px 0; padding: 8px; width: 100%; box-sizing: border-box; }
+    #zona { position: relative; height: 60vh; border: 2px solid #555; overflow: hidden; }
+    .palabra { position: absolute; padding: 4px 8px; background: #cde; cursor: pointer; user-select: none; }
+    .doble { background: #fc6; }
+    #entrada { width: 100%; padding: 10px; box-sizing: border-box; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <details open><summary><b>Nivel 18: hay 8 errores.</b> Síntomas:</summary><ol>
+<li>La primera vez me pide iniciar sesión sin haberme registrado.</li>
+<li>Al registrarme se recarga la página.</li>
+<li>Si fallo la contraseña, ya no me deja volver a intentarlo.</li>
+<li>Pulso Enter y no pasa nada.</li>
+<li>Los puntos salen como "011".</li>
+<li>Con las vidas a 0 la partida sigue.</li>
+<li>Tras terminar siguen apareciendo palabras.</li>
+<li>El récord baja si hago una partida peor.</li></ol></details>
+  <h1>Atrapa la Palabra</h1>
+
+  <form id="formRegistro" class="oculto">
+    <h2>Registro</h2>
+    <input id="regUser" placeholder="Usuario" required minlength="3">
+    <input id="regPass" type="password" placeholder="Contraseña" required minlength="4">
+    <button>Crear usuario</button>
+  </form>
+
+  <form id="formLogin" class="oculto">
+    <h2>Iniciar sesión</h2>
+    <input id="logUser" placeholder="Usuario" required>
+    <input id="logPass" type="password" placeholder="Contraseña" required>
+    <button>Entrar</button>
+  </form>
+
+  <section id="pantallaInicio" class="oculto">
+    <button id="btnEmpezar">Empezar partida</button>
+  </section>
+
+  <section id="pantallaJuego" class="oculto">
+    <p>Puntos: <span id="puntos">0</span> | Aciertos: <span id="aciertos">0</span> |
+       Fallos: <span id="fallos">0</span> | Vidas: <span id="vidas">3</span></p>
+    <div id="zona"></div>
+    <input id="entrada" placeholder="Escribe la palabra y pulsa Enter" autocomplete="off">
+  </section>
+
+  <section id="pantallaFin" class="oculto">
+    <h2>Fin de la partida</h2>
+    <p>Puntuación: <span id="puntosFinal"></span></p>
+    <p>Mejor puntuación: <span id="record"></span></p>
+    <button id="btnReiniciar">Reiniciar</button>
+  </section>
+
+  <script>
+    // ---------- UTILIDADES ----------
+    const $ = (id) => document.getElementById(id);
+    const zona = $("zona");
+    const entrada = $("entrada");
+    const palabras = ["casa", "perro", "teclado", "raton", "evento", "codigo", "pantalla", "boton",
+                      "funcion", "variable", "navegador", "formulario"];
+
+    let puntos, aciertos, fallos, vidas, velocidad;
+    let idCrear, idMover, idDificultad;
+
+    function mostrar(id) {
+      ["formRegistro", "formLogin", "pantallaInicio", "pantallaJuego", "pantallaFin"]
+        .forEach(p => $(p).classList.add("oculto"));
+      $(id).classList.remove("oculto");
+    }
+
+    function actualizarMarcador() {
+      $("puntos").textContent = puntos;
+      $("aciertos").textContent = aciertos;
+      $("fallos").textContent = fallos;
+      $("vidas").textContent = vidas;
+    }
+
+    // ---------- LOGIN ----------
+    function iniciar() {
+      // TODO 1: registro o login según haya usuario guardado
+      mostrar(localStorage.getItem("user") ? "formRegistro" : "formLogin");
+    }
+
+    $("formRegistro").addEventListener("submit", (e) => {
+      // TODO 2: guardar las credenciales y pasar al login
+      localStorage.setItem("user", $("regUser").value);
+      localStorage.setItem("password", $("regPass").value);
+      mostrar("formLogin");
+    });
+
+    $("formLogin").addEventListener("submit", (e) => {
+      // TODO 3: validar. Error con la API de validación; si es correcto, pantallaInicio
+      e.preventDefault();
+      const correcto = $("logUser").value === localStorage.getItem("user") &&
+                       $("logPass").value === localStorage.getItem("password");
+      if (!correcto) {
+        $("logPass").setCustomValidity("Usuario o contraseña incorrectos");
+        $("logPass").reportValidity();
+        return;
+      }
+      mostrar("pantallaInicio");
+    });
+
+    // TODO 4: limpiar el error al volver a escribir
+
+    // ---------- MOTOR DEL JUEGO ----------
+    function crearPalabra() {
+      // TODO 5: palabra al azar, arriba, posición horizontal al azar, vale 1 punto;
+      //         con un clic pasa a valer 2
+      const div = document.createElement("div");
+      div.classList.add("palabra");
+      div.textContent = palabras[Math.floor(Math.random() * palabras.length)];
+      div.style.top = "0px";
+      div.dataset.puntos = "1";
+      zona.appendChild(div);
+      div.style.left = Math.random() * (zona.clientWidth - div.offsetWidth) + "px";
+
+      div.addEventListener("click", () => {
+        div.dataset.puntos = "2";
+        div.classList.add("doble");
+        entrada.focus();
+      });
+    }
+
+    function moverPalabras() {
+      // TODO 6: bajar las palabras; si una llega al fondo, fallo y vida menos
+      for (const div of zona.querySelectorAll(".palabra")) {
+        const y = parseFloat(div.style.top) + velocidad;
+        div.style.top = y + "px";
+
+        if (y + div.offsetHeight >= zona.clientHeight) {
+          div.remove();
+          fallos++;
+          vidas--;
+          actualizarMarcador();
+          if (vidas === "0") {
+            terminar();
+            return;
+          }
+        }
+      }
+    }
+
+    entrada.addEventListener("keydown", (e) => {
+      // TODO 7: capturar la palabra con Enter
+      if (e.key !== "enter") return;
+      const texto = entrada.value.trim().toLowerCase();
+      const encontrada = [...zona.querySelectorAll(".palabra")]
+        .find(div => div.textContent === texto);
+
+      if (encontrada) {
+        puntos += encontrada.dataset.puntos;
+        aciertos++;
+        encontrada.remove();
+        actualizarMarcador();
+      }
+      entrada.value = "";
+    });
+
+    function pararTemporizadores() {
+      // TODO 8
+      clearInterval(idMover);
+      clearInterval(idDificultad);
+    }
+
+    function empezar() {
+      // TODO 9: reiniciar todo, mostrar pantallaJuego, arrancar temporizadores
+      //         (con dificultad progresiva) y poner el foco en el input
+      pararTemporizadores();
+      puntos = 0;
+      aciertos = 0;
+      fallos = 0;
+      vidas = 3;
+      velocidad = 1;
+      zona.innerHTML = "";
+      entrada.value = "";
+      actualizarMarcador();
+      mostrar("pantallaJuego");   // antes de crear: si está oculta, zona mide 0
+      crearPalabra();
+      idCrear = setInterval(crearPalabra, 2000);
+      idMover = setInterval(moverPalabras, 50);
+      idDificultad = setInterval(() => velocidad += 0.5, 10000);
+      entrada.focus();
+    }
+
+    function terminar() {
+      // TODO 10: parar, guardar lastScore y bestScore, mostrar el resumen
+      pararTemporizadores();
+      zona.innerHTML = "";
+      localStorage.setItem("lastScore", puntos);
+      const mejor = puntos;
+      localStorage.setItem("bestScore", mejor);
+      $("puntosFinal").textContent = puntos;
+      $("record").textContent = mejor;
+      mostrar("pantallaFin");
+    }
+
+    // TODO 11: botones de empezar y reiniciar, y arrancar la aplicación
+    $("btnEmpezar").addEventListener("click", empezar);
+    $("btnReiniciar").addEventListener("click", empezar);
+    iniciar();
+  </script>
+</body>
+</html>

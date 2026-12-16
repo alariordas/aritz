@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nivel 3 - Validación y localStorage</title>
+    <script src="form1.js" defer></script>
+    <style>
+      body { font-family: sans-serif; padding: 20px; max-width: 450px; margin: auto; }
+      .grupoCampo { display: flex; flex-direction: column; margin-bottom: 14px; }
+      input, select { padding: 8px; font-size: 1rem; border: 2px solid #ccc; border-radius: 4px; }
+      .campoActivo { border-color: #2563eb; background-color: #eff6ff; outline: none; }
+      .campoError { border-color: #dc2626; background-color: #fef2f2; }
+      .mensajeError { color: #dc2626; font-size: 0.85rem; min-height: 18px; margin-top: 4px; }
+      button { padding: 10px 16px; font-size: 1rem; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <form id="formRegistro" novalidate>
+      <div class="grupoCampo">
+        <label for="inputNombre">Nombre (mínimo 3 letras)</label>
+        <input type="text" id="inputNombre" required minlength="3" />
+        <span id="errorInputNombre" class="mensajeError"></span>
+      </div>
+
+      <div class="grupoCampo">
+        <label for="inputTelefono">Teléfono (9 dígitos)</label>
+        <input type="tel" id="inputTelefono" required pattern="[0-9]{9}" />
+        <span id="errorInputTelefono" class="mensajeError"></span>
+      </div>
+
+      <div class="grupoCampo">
+        <label for="selectRol">Perfil</label>
+        <select id="selectRol" required>
+          <option value="">-- Elige un perfil --</option>
+          <option value="alumno">Alumno</option>
+          <option value="profesor">Profesor</option>
+        </select>
+        <span id="errorSelectRol" class="mensajeError"></span>
+      </div>
+
+      <div class="grupoCampo">
+        <label for="inputCodigo">Código de acceso (debe empezar por "DAW")</label>
+        <input type="text" id="inputCodigo" required />
+        <span id="errorInputCodigo" class="mensajeError"></span>
+      </div>
+
+      <button type="submit">Guardar usuario</button>
+    </form>
+
+    <p id="estadoGuardado">Usuarios guardados: <strong id="contadorUsuarios">0</strong></p>
+  </body>
+</html>

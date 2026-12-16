@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 - Simulacro: Lluvia de operaciones</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 16px; }
+    .oculto { display: none; }
+    form input { display: block; margin: 6px 0; padding: 8px; width: 100%; box-sizing: border-box; }
+    #zona { position: relative; height: 60vh; border: 2px solid #555; overflow: hidden; }
+    .operacion { position: absolute; padding: 4px 8px; background: #cde; cursor: pointer; user-select: none; }
+    .doble { background: #fc6; }
+    #entrada { width: 100%; padding: 10px; box-sizing: border-box; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Lluvia de operaciones</h1>
+  <!--
+    ENUNCIADO
+    1. Registro si no hay usuario; si lo hay, login (claves "user" y "password").
+       Errores con la API de validación.
+    2. Caen sumas al azar (números del 1 al 9). Se escribe el RESULTADO y Enter.
+    3. Acierto: 1 punto, o 2 si antes se hizo clic en la operación.
+    4. Si el resultado no es de ninguna operación: se resta 1 punto (nunca bajo 0).
+    5. 3 vidas. Cada operación que llega abajo quita una.
+    6. Cada 10 segundos caen más rápido.
+    7. Al terminar: puntuación, récord ("bestScore"), "lastScore" y botón de reinicio.
+  -->
+
+  <form id="formAcceso" class="oculto">
+    <h2 id="titulo"></h2>
+    <input id="user" placeholder="Usuario" required minlength="3">
+    <input id="pass" type="password" placeholder="Contraseña" required minlength="4">
+    <button>Aceptar</button>
+  </form>
+
+  <section id="pantallaJuego" class="oculto">
+    <button id="btnEmpezar">Empezar / Reiniciar</button>
+    <p>Puntos: <span id="puntos">0</span> | Vidas: <span id="vidas">3</span></p>
+    <div id="zona"></div>
+    <input id="entrada" placeholder="Resultado y Enter" autocomplete="off">
+    <p id="resumen"></p>
+  </section>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const zona = $("zona");
+    const entrada = $("entrada");
+    const user = $("user");
+    const pass = $("pass");
+    let puntos, vidas, velocidad;
+    let idCrear, idMover, idDificultad;
+
+    // ---------- ACCESO ----------
+    function hayUsuario() {
+      return localStorage.getItem("user") !== null;
+    }
+
+    function pintarAcceso() {
+      $("titulo").textContent = hayUsuario() ? "Iniciar sesión" : "Registro";
+      $("formAcceso").reset();
+      $("formAcceso").classList.remove("oculto");
+    }
+
+    $("formAcceso").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!hayUsuario()) {
+        localStorage.setItem("user", user.value);
+        localStorage.setItem("password", pass.value);
+        pintarAcceso();
+        return;
+      }
+      if (user.value !== localStorage.getItem("user") ||
+          pass.value !== localStorage.getItem("password")) {
+        pass.setCustomValidity("Usuario o contraseña incorrectos");
+        pass.reportValidity();
+        return;
+      }
+      $("formAcceso").classList.add("oculto");
+      $("pantallaJuego").classList.remove("oculto");
+    });
+
+    $("formAcceso").addEventListener("input", () => {
+      pass.setCustomValidity("");
+    });
+
+    // ---------- JUEGO ----------
+    function pintar() {
+      $("puntos").textContent = puntos;
+      $("vidas").textContent = vidas;
+    }
+
+    function crear() {
+      const a = Math.floor(Math.random() * 9) + 1;
+      const b = Math.floor(Math.random() * 9) + 1;
+      const div = document.createElement("div");
+      div.className = "operacion";
+      div.textContent = a + " + " + b;
+      div.dataset.resultado = a + b;
+      div.style.top = "0px";
+      zona.appendChild(div);
+      div.style.left = Math.random() * (zona.clientWidth - div.offsetWidth) + "px";
+      div.addEventListener("click", () => {
+        div.classList.add("doble");
+        entrada.focus();
+      });
+    }
+
+    function mover() {
+      for (const div of zona.querySelectorAll(".operacion")) {
+        const y = parseFloat(div.style.top) + velocidad;
+        div.style.top = y + "px";
+        if (y + div.offsetHeight >= zona.clientHeight) {
+          div.remove();
+          vidas--;
+          pintar();
+          if (vidas === 0) {
+            terminar();
+            return;
+          }
+        }
+      }
+    }
+
+    entrada.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || entrada.value.trim() === "" || vidas === 0) return;
+      const encontrada = [...zona.querySelectorAll(".operacion")]
+        .find(div => div.dataset.resultado === entrada.value.trim());
+      if (encontrada) {
+        puntos += encontrada.classList.contains("doble") ? 2 : 1;
+        encontrada.remove();
+      } else {
+        puntos = Math.max(0, puntos - 1);
+      }
+      entrada.value = "";
+      pintar();
+    });
+
+    function parar() {
+      clearInterval(idCrear);
+      clearInterval(idMover);
+      clearInterval(idDificultad);
+    }
+
+    function empezar() {
+      parar();
+      puntos = 0;
+      vidas = 3;
+      velocidad = 1;
+      zona.innerHTML = "";
+      entrada.value = "";
+      $("resumen").textContent = "";
+      pintar();
+      crear();
+      idCrear = setInterval(crear, 2500);
+      idMover = setInterval(mover, 50);
+      idDificultad = setInterval(() => velocidad += 0.5, 10000);
+      entrada.focus();
+    }
+
+    function terminar() {
+      parar();
+      zona.innerHTML = "";
+      localStorage.setItem("lastScore", puntos);
+      const record = Math.max(puntos, Number(localStorage.getItem("bestScore")) || 0);
+      localStorage.setItem("bestScore", record);
+      $("resumen").textContent = "Fin. Puntos: " + puntos + " | Récord: " + record;
+    }
+
+    // ---------- ARRANQUE ----------
+    $("btnEmpezar").addEventListener("click", empezar);
+    pintarAcceso();
+  </script>
+</body>
+</html>

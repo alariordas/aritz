@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Cocina - Repaso DOM y Eventos</title>
+    <script src="pizza.js" defer></script>
+    <style>
+      body { font-family: sans-serif; padding: 20px; max-width: 650px; margin: auto; }
+      .marcadores {
+        display: flex;
+        justify-content: space-around;
+        background: #1f2937;
+        color: white;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 1.1rem;
+      }
+      .zonaNuevoPedido { display: flex; gap: 8px; margin-bottom: 20px; }
+      input { flex: 1; padding: 10px; font-size: 1rem; }
+      button { padding: 10px 14px; font-size: 1rem; cursor: pointer; }
+      .muroPedidos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        min-height: 120px;
+        padding: 14px;
+        border: 2px dashed #9ca3af;
+        border-radius: 8px;
+      }
+      .ticketPedido {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 2px solid #374151;
+        border-radius: 8px;
+        background: #ffffff;
+        cursor: pointer;
+        user-select: none;
+      }
+      .ticketResaltado { border-color: #2563eb; transform: scale(1.03); }
+      .ticketUrgente { background-color: #fef08a; border-color: #ca8a04; font-weight: bold; }
+      .btnCancelar {
+        background: #dc2626;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="marcadores">
+      <span>Pedidos pendientes: <strong id="pedidosPendientes">0</strong></span>
+      <span>Pedidos entregados: <strong id="pedidosEntregados">0</strong></span>
+    </div>
+
+    <div class="zonaNuevoPedido">
+      <input type="text" id="inputPedido" placeholder="Escribe un plato y pulsa Enter..." />
+      <button type="button" id="btnNuevoPedido">Marchando</button>
+    </div>
+
+    <div id="muroPedidos" class="muroPedidos"></div>
+  </body>
+</html>

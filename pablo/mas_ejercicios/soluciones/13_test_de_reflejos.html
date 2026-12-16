@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>13 - Test de reflejos</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 0 16px; }
+    #caja { height: 200px; background: #ccc; user-select: none; cursor: pointer; }
+    #caja.ya { background: #3c3; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 13: reflejos</h1>
+  <p>Pulsa Empezar y haz clic en la caja en cuanto se ponga verde.</p>
+  <button id="btnEmpezar">Empezar</button>
+  <div id="caja"></div>
+  <p id="msg"></p>
+  <p>Mejor tiempo: <span id="mejor">-</span> ms</p>
+
+  <script>
+    const caja = document.getElementById("caja");
+    const msg = document.getElementById("msg");
+    const txtMejor = document.getElementById("mejor");
+    let estado = "parado"; // "parado", "esperando" o "verde"
+    let idEspera, inicio;
+
+    // TODO 1: si hay "mejorTiempo" guardado, muéstralo
+    txtMejor.textContent = localStorage.getItem("mejorTiempo") || "-";
+
+    function empezar() {
+      // TODO 2: cancela esperas anteriores, pasa a "esperando" y, pasado un tiempo
+      //         AL AZAR entre 1000 y 3000 ms, pon la clase "ya", el estado "verde"
+      //         y guarda en inicio el valor de Date.now()
+      clearTimeout(idEspera);
+      caja.classList.remove("ya");
+      estado = "esperando";
+      msg.textContent = "Espera...";
+      const espera = 1000 + Math.random() * 2000;
+      idEspera = setTimeout(() => {
+        caja.classList.add("ya");
+        estado = "verde";
+        inicio = Date.now();
+      }, espera);
+    }
+
+    caja.addEventListener("click", () => {
+      // TODO 3: si está "esperando": cancela y escribe "Demasiado pronto".
+      //         si está "verde": calcula los ms, escríbelos ("250 ms") y, si es MENOR
+      //         que el mejor (o no hay), guárdalo. En ambos casos vuelve a "parado"
+      if (estado === "esperando") {
+        clearTimeout(idEspera);
+        msg.textContent = "Demasiado pronto";
+        estado = "parado";
+      } else if (estado === "verde") {
+        const ms = Date.now() - inicio;
+        msg.textContent = ms + " ms";
+        const mejor = localStorage.getItem("mejorTiempo");
+        if (mejor === null || ms < Number(mejor)) {
+          localStorage.setItem("mejorTiempo", ms);
+          txtMejor.textContent = ms;
+        }
+        caja.classList.remove("ya");
+        estado = "parado";
+      }
+    });
+
+    // TODO 4: conecta el botón
+    document.getElementById("btnEmpezar").addEventListener("click", empezar);
+  </script>
+</body>
+</html>

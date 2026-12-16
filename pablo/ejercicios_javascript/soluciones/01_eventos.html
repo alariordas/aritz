@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>01 - Formas de asignar eventos</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 16px; }
+    button { padding: 8px 14px; margin: 4px; }
+    #caja { border: 2px solid #555; padding: 30px; margin-top: 16px; text-align: center; user-select: none; }
+    #caja.resaltada { background: #ffe680; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 1: eventos</h1>
+
+  <!-- TODO 1: haz que este botón llame a saludar() con un manejador EN LÍNEA -->
+  <button id="btnInline" onclick="saludar()">En línea</button>
+  <button id="btnPropiedad">Propiedad</button>
+  <button id="btnListener">Listener</button>
+
+  <p id="mensaje">Pulsa un botón</p>
+  <p>Contador: <span id="contador">0</span></p>
+  <div id="caja">Pasa el ratón por aquí. Doble clic para reiniciar el contador.</div>
+
+  <script>
+    const btnPropiedad = document.getElementById("btnPropiedad");
+    const btnListener = document.getElementById("btnListener");
+    const mensaje = document.getElementById("mensaje");
+    const marcador = document.getElementById("contador");
+    const caja = document.getElementById("caja");
+    let contador = 0;
+
+    // TODO 2: crea la función saludar() que escriba "Hola en línea" en mensaje
+    function saludar() {
+      mensaje.textContent = "Hola en línea";
+    }
+
+    // TODO 3: usando la PROPIEDAD onclick, que btnPropiedad escriba "Hola propiedad"
+    btnPropiedad.onclick = () => {
+      mensaje.textContent = "Hola propiedad";
+    };
+
+    // TODO 4: con addEventListener, cada clic en btnListener suma 1 y lo muestra en marcador
+    btnListener.addEventListener("click", () => {
+      contador++;
+      marcador.textContent = contador;
+    });
+
+    // TODO 5: al entrar el ratón en la caja añade la clase "resaltada"; al salir, quítala
+    caja.addEventListener("mouseenter", () => caja.classList.add("resaltada"));
+    caja.addEventListener("mouseleave", () => caja.classList.remove("resaltada"));
+
+    // TODO 6: con doble clic en la caja, el contador vuelve a 0
+    caja.addEventListener("dblclick", () => {
+      contador = 0;
+      marcador.textContent = contador;
+    });
+  </script>
+</body>
+</html>

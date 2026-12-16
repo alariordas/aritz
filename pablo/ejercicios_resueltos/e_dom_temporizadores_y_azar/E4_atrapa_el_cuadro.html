@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>E4 - Atrapa el cuadro</title>
+</head>
+<body>
+<h3>E4. Atrapa el cuadro</h3>
+<p>Un cuadro salta a una posición y color al azar; cada clic suma un punto.</p>
+<style>
+  #zona { position: relative; height: 250px; border: 2px solid #555; }
+  #cuadro { position: absolute; left: 0; top: 0; width: 40px; height: 40px; background: red; }
+</style>
+<p>Puntos: <span id="puntos">0</span></p>
+<div id="zona"><div id="cuadro"></div></div>
+<script>
+  const zona = document.getElementById("zona");
+  const cuadro = document.getElementById("cuadro");
+  const colores = ["red", "blue", "green", "orange"];
+  let puntos = 0;
+
+  function mover() {
+    cuadro.style.left = Math.random() * (zona.clientWidth - cuadro.offsetWidth) + "px";
+    cuadro.style.top = Math.random() * (zona.clientHeight - cuadro.offsetHeight) + "px";
+    cuadro.style.background = colores[Math.floor(Math.random() * colores.length)];
+  }
+
+  cuadro.addEventListener("click", () => {
+    puntos++;
+    document.getElementById("puntos").textContent = puntos;
+    mover();
+  });
+
+  setInterval(mover, 1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taller IT - Formularios y localStorage</title>
+    <script src="app.js" defer></script>
+    <style>
+      body { font-family: sans-serif; padding: 20px; max-width: 520px; margin: auto; }
+      .grupoCampo { display: flex; flex-direction: column; margin-bottom: 14px; }
+      label { font-weight: bold; margin-bottom: 4px; font-size: 0.9rem; }
+      input, select { padding: 9px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 6px; }
+      .campoActivo { border-color: #2563eb; background-color: #eff6ff; outline: none; }
+      .campoError { border-color: #dc2626; background-color: #fef2f2; }
+      .mensajeError { color: #dc2626; font-size: 0.85rem; min-height: 18px; margin-top: 3px; }
+      button { padding: 10px 16px; font-size: 1rem; cursor: pointer; background: #1e293b; color: white; border: none; border-radius: 6px; }
+      ul { list-style: none; padding: 0; margin-top: 16px; }
+      .itemEquipo { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 8px; background: #f8fafc; }
+    </style>
+  </head>
+  <body>
+    <h2>Registro de Taller IT (<span id="contadorEquipos">0</span>)</h2>
+
+    <form id="formTaller" novalidate>
+      <div class="grupoCampo">
+        <label for="inputCliente">Nombre del cliente (mínimo 3 letras)</label>
+        <input type="text" id="inputCliente" required minlength="3" />
+        <span id="errorInputCliente" class="mensajeError"></span>
+      </div>
+
+      <div class="grupoCampo">
+        <label for="inputSerie">Número de serie (debe empezar por "SN-")</label>
+        <input type="text" id="inputSerie" required minlength="6" placeholder="Ej: SN-4092" />
+        <span id="errorInputSerie" class="mensajeError"></span>
+      </div>
+
+      <div class="grupoCampo">
+        <label for="selectServicio">Tipo de intervención</label>
+        <select id="selectServicio" required>
+          <option value="">-- Selecciona un servicio --</option>
+          <option value="Diagnóstico">Diagnóstico hardware</option>
+          <option value="Formateo">Formateo e instalación SO</option>
+          <option value="Limpieza">Limpieza y pasta térmica</option>
+          <option value="Montaje">Montaje a medida</option>
+        </select>
+        <span id="errorSelectServicio" class="mensajeError"></span>
+      </div>
+
+      <div class="grupoCampo">
+        <label for="inputPresupuesto">Presupuesto estimado (€, entre 15 y 1500)</label>
+        <input type="number" id="inputPresupuesto" required min="15" max="1500" />
+        <span id="errorInputPresupuesto" class="mensajeError"></span>
+      </div>
+
+      <button type="submit">Registrar equipo</button>
+    </form>
+
+    <ul id="listaEquipos"></ul>
+  </body>
+</html>

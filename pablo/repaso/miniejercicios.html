@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini 1 - Puntos y Enter</title>
+  </head>
+  <body>
+    <p>Escribe esta palabra: <strong id="palabraObjetivo">raton</strong></p>
+    <input type="text" id="entrada" placeholder="Escribe y pulsa Enter" />
+    <p>Puntos: <span id="puntos">0</span></p>
+
+    <script>
+      const palabra = document.getElementById("palabraObjetivo");
+      const entrada = document.getElementById("entrada");
+      const puntos = document.getElementById("puntos");
+      entrada.addEventListener("keydown", comprobar);
+      function comprobar(event) {
+        if (event.key === "Enter") {
+          if (entrada.value === palabra.textContent) {
+            puntos.textContent = Number.parseInt(puntos.textContent) + 1;
+            palabra.textContent = "teclado";
+            entrada.value = "";
+          }
+        }
+      }
+      // Escribe aquí tu código JavaScript
+    </script>
+  </body>
+</html>
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini 2 - Posición Aleatoria</title>
+    <style>
+      #zona {
+        position: relative;
+        width: 400px;
+        height: 200px;
+        border: 2px solid black;
+        margin-top: 10px;
+      }
+      span {
+        position: absolute;
+        background: #dbeafe;
+        padding: 4px 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="btnNueva">Sacar palabra</button>
+    <div id="zona"></div>
+
+    <script>
+      const palabras = ["sol", "luna", "mar", "rio"];
+      // Escribe aquí tu código JavaScript
+      function crearPalabra() {
+        const pos = Math.floor(Math.random() * palabras.length);
+        const span = document.createElement("span");
+        span.textContent = palabras[pos];
+        span.style.left = Math.round(Math.random() * 320) + "px";
+        span.style.top = "0px";
+      }
+    </script>
+  </body>
+</html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini 3 - Bonus por Clic</title>
+    <style>
+      .palabra {
+        display: inline-block;
+        margin: 10px;
+        padding: 8px;
+        background: #e2e8f0;
+        cursor: pointer;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Haz clic en las palabras para activar su bonus:</p>
+    <span class="palabra">evento</span>
+    <span class="palabra">codigo</span>
+    <span class="palabra">boton</span>
+    <br /><br />
+    <button id="btnComprobar">Contar con bonus</button>
+    <p id="resultado"></p>
+
+    <script>
+      const palabras = document.getElementsByClassName("palabra");
+      const btnComprobar = document.getElementById("btnComprobar");
+      const resultado = document.getElementById("resultado");
+
+      for (let i = 0; i < palabras.length; i++) {
+        palabras[i].addEventListener("click", activarBonus);
+      }
+
+      btnComprobar.addEventListener("click", contarBonus);
+
+      function activarBonus(event) {
+        event.target.style.backgroundColor = "gold";
+        event.target.esDoble = true;
+      }
+
+      function contarBonus() {
+        let contador = 0;
+
+        for (let i = 0; i < palabras.length; i++) {
+          if (palabras[i].esDoble === true) {
+            contador++;
+          }
+        }
+
+        resultado.textContent = "Palabras con bonus activado: " + contador;
+      }
+    </script>
+  </body>
+</html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini 4 - Gravedad</title>
+    <style>
+      #zona {
+        position: relative;
+        width: 400px;
+        height: 250px;
+        border: 2px solid black;
+      }
+      .palabra {
+        position: absolute;
+        padding: 4px 8px;
+        background: #fef08a;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="zona">
+      <span class="palabra" style="top: 0px; left: 30px">uno</span>
+      <span class="palabra" style="top: 25px; left: 160px">dos</span>
+      <span class="palabra" style="top: 0px; left: 290px">tres</span>
+    </div>
+
+    <script>
+      const id = setInterval(gravedad, 500);
+
+      function gravedad() {
+        const palabras = document.getElementsByClassName("palabra");
+
+        for (let i = 0; i < palabras.length; i++) {
+          const element = palabras[i];
+          const topActual = Number.parseInt(element.style.top);
+          const nuevoTop = topActual + 15;
+          element.style.top = nuevoTop + "px";
+        }
+      }
+
+      // Escribe aquí tu código JavaScript
+    </script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini 5 - Vidas y Límite</title>
+  <style>
+    #zona { position: relative; width: 400px; height: 200px; border: 2px solid black; overflow: hidden; }
+    .palabra { position: absolute; padding: 4px 8px; background: #fecaca; }
+  </style>
+</head>
+<body>
+  <p>Vidas: <span id="vidas">2</span></p>
+  <div id="zona">
+    <span class="palabra" style="top: 0px; left: 50px;">casa</span>
+    <span class="palabra" style="top: 40px; left: 220px;">perro</span>
+  </div>
+  <p id="estado"></p>
+
+  <script>
+  const caida = setInterval(cayo, 400);
+const words = document.getElementsByClassName("palabra");
+const spanVidas = document.getElementById("vidas");
+const estado = document.getElementById("estado");
+
+function cayo() {
+  for (let i = words.length - 1; i >= 0; i--) {
+    const element = words[i];
+    const topActual = Number.parseInt(element.style.top);
+    const nuevoTop = topActual + 20;
+    element.style.top = nuevoTop + "px";
+
+    if (nuevoTop >= 180) {
+      element.remove();
+      let vidasActuales = Number.parseInt(spanVidas.textContent) - 1;
+      spanVidas.textContent = vidasActuales;
+
+      if (vidasActuales <= 0) {
+        clearInterval(caida);
+        estado.textContent = "Fin de la partida";
+        return;
+      }
+    }
+  }
+} 
+    // Escribe aquí tu código JavaScript
+  </script>
+</body>
+</html>

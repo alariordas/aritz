@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>E3 - Adivina el número</title>
+</head>
+<body>
+<h3>E3. Adivina el número</h3>
+<p>Número al azar del 1 al 100 con pistas y contador de intentos.</p>
+<form id="form">
+  <input id="num" type="number" min="1" max="100" required>
+  <button>Probar</button>
+</form>
+<p id="msg"></p>
+<button id="nuevo">Jugar otra vez</button>
+<script>
+  const form = document.getElementById("form");
+  const msg = document.getElementById("msg");
+  let secreto, intentos;
+
+  function reiniciar() {
+    secreto = Math.floor(Math.random() * 100) + 1;
+    intentos = 0;
+    msg.textContent = "";
+    form.reset();
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = Number(document.getElementById("num").value); // value es texto
+    intentos++;
+    if (n < secreto) msg.textContent = "Más alto";
+    else if (n > secreto) msg.textContent = "Más bajo";
+    else msg.textContent = "Acertaste en " + intentos + " intentos";
+  });
+
+  document.getElementById("nuevo").addEventListener("click", reiniciar);
+  reiniciar();
+</script>
+</body>
+</html>

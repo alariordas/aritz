@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>E2 - Cuenta atrás</title>
+</head>
+<body>
+<h3>E2. Cuenta atrás</h3>
+<p>De 10 a 0, avisa y borra el aviso a los 2 segundos.</p>
+<button id="empezar">Empezar</button>
+<p id="cuenta"></p>
+<script>
+  const boton = document.getElementById("empezar");
+  const cuenta = document.getElementById("cuenta");
+  let idBorrar;
+
+  boton.addEventListener("click", () => {
+    let n = 10;
+    clearTimeout(idBorrar);
+    boton.disabled = true;
+    cuenta.textContent = n;
+
+    const id = setInterval(() => {
+      n--;
+      cuenta.textContent = n;
+      if (n === 0) {
+        clearInterval(id);
+        cuenta.textContent = "¡Tiempo!";
+        boton.disabled = false;
+        idBorrar = setTimeout(() => cuenta.textContent = "", 2000);
+      }
+    }, 1000);
+  });
+</script>
+</body>
+</html>

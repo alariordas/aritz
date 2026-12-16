@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>D3 - Mensajes propios según validity</title>
+</head>
+<body>
+<h3>D3. Mensajes propios según validity</h3>
+<p>Cada tipo de error muestra su propio mensaje.</p>
+<form id="form" novalidate>
+  <input id="nick" placeholder="Nick" required minlength="4">
+  <input id="correo" type="email" placeholder="Correo" required>
+  <input id="edad" type="number" placeholder="Edad" required min="18" max="99">
+  <input id="codigo" placeholder="3 mayúsculas" required pattern="[A-Z]{3}">
+  <button>Enviar</button>
+</form>
+<p id="ok"></p>
+<script>
+  const form = document.getElementById("form");
+  const campos = form.querySelectorAll("input");
+
+  function comprobar(campo) {
+    campo.setCustomValidity(""); // primero limpiar
+    const v = campo.validity;
+    if (v.valueMissing) campo.setCustomValidity("Este campo es obligatorio");
+    else if (v.typeMismatch) campo.setCustomValidity("El correo no es válido");
+    else if (v.tooShort) campo.setCustomValidity("Demasiado corto");
+    else if (v.rangeUnderflow) campo.setCustomValidity("Número demasiado pequeño");
+    else if (v.rangeOverflow) campo.setCustomValidity("Número demasiado grande");
+    else if (v.patternMismatch) campo.setCustomValidity("Formato incorrecto");
+  }
+
+  campos.forEach(c => c.addEventListener("input", () => comprobar(c)));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    campos.forEach(comprobar);
+    if (form.reportValidity()) {
+      document.getElementById("ok").textContent = "Todo correcto";
+    }
+  });
+</script>
+</body>
+</html>

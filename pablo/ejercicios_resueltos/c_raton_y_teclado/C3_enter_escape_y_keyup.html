@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>C3 - Enter, Escape y keyup</title>
+</head>
+<body>
+<h3>C3. Enter, Escape y keyup</h3>
+<p>Enter añade a la lista, Escape vacía el campo y debajo se ve en mayúsculas lo que escribes.</p>
+<input id="entrada">
+<p id="previa"></p>
+<ul id="lista"></ul>
+<script>
+  const entrada = document.getElementById("entrada");
+  const previa = document.getElementById("previa");
+  const lista = document.getElementById("lista");
+
+  entrada.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && entrada.value.trim() !== "") {
+      const li = document.createElement("li");
+      li.textContent = entrada.value.trim();
+      lista.appendChild(li);
+      entrada.value = "";
+    }
+    if (e.key === "Escape") entrada.value = "";
+  });
+
+  // keyup: aquí el valor ya incluye la tecla pulsada
+  entrada.addEventListener("keyup", () => {
+    previa.textContent = entrada.value.toUpperCase();
+  });
+</script>
+</body>
+</html>

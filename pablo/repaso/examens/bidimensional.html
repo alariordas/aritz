@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulacro 4 · Tablero Logístico 2D</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script3.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1>Simulacro 4 · Tablero Logístico 2D</h1>
+      <p>Puntos: <strong id="hud-puntos">0</strong> | Mutaciones DOM: <strong id="contador-mutaciones">0</strong></p>
+    </header>
+
+    <main class="contenedor">
+      <section class="panel controles">
+        <label><input type="checkbox" id="chk-edicion" /> Modo edición por clic</label>
+        <select id="select-elemento">
+          <option value="MURO">Colocar Muro</option>
+          <option value="CARGA">Colocar Carga (+25)</option>
+          <option value="LIBRE">Limpiar Celda</option>
+        </select>
+        <button type="button" id="btn-bloquear-teclado" class="boton">Desactivar Teclado (Abort)</button>
+        <button type="button" id="btn-reset" class="boton boton--peligro">Reiniciar Tablero</button>
+      </section>
+
+      <p id="hud-mensaje" class="mensaje">Usa las flechas para mover el robot por la matriz.</p>
+
+      <section class="panel">
+        <div id="tablero-grid" class="grid-tablero"></div>
+      </section>
+
+      <section class="panel resumen-grid">
+        <div>Libres: <strong id="stat-libres">0</strong></div>
+        <div>Muros: <strong id="stat-muros">0</strong></div>
+        <div>Cargas: <strong id="stat-cargas">0</strong></div>
+        <div>Energía en mapa: <strong id="stat-energia">0</strong></div>
+      </section>
+    </main>
+  </body>
+</html>

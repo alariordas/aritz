@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>F4 - Lista que no se pierde (extra)</title>
+</head>
+<body>
+<h3>F4. Lista que no se pierde (extra)</h3>
+<p>Notas guardadas como array. Usa JSON, que no sale en tus dos PDF.</p>
+<form id="form">
+  <input id="nota" required>
+  <button>Guardar</button>
+</form>
+<button id="vaciar">Vaciar</button>
+<ul id="lista"></ul>
+<script>
+  const form = document.getElementById("form");
+  const lista = document.getElementById("lista");
+  let notas = JSON.parse(localStorage.getItem("notas")) || [];
+
+  function pintar() {
+    lista.innerHTML = "";
+    notas.forEach(texto => {
+      const li = document.createElement("li");
+      li.textContent = texto;
+      lista.appendChild(li);
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    notas.push(document.getElementById("nota").value);
+    localStorage.setItem("notas", JSON.stringify(notas));
+    form.reset();
+    pintar();
+  });
+
+  document.getElementById("vaciar").addEventListener("click", () => {
+    notas = [];
+    localStorage.removeItem("notas");
+    pintar();
+  });
+
+  pintar();
+</script>
+</body>
+</html>

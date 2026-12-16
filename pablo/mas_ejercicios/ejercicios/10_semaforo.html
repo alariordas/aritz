@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>10 - Semáforo</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 20px auto; padding: 0 16px; }
+    .luz { width: 60px; height: 60px; border-radius: 50%; background: #ccc; margin: 8px; }
+    #rojo.on { background: red; }
+    #ambar.on { background: orange; }
+    #verde.on { background: green; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 10: semáforo</h1>
+  <div id="rojo" class="luz"></div>
+  <div id="ambar" class="luz"></div>
+  <div id="verde" class="luz"></div>
+  <button id="btnIniciar">Iniciar</button>
+  <button id="btnParar">Parar</button>
+
+  <script>
+    // Orden: rojo 3 s, verde 3 s, ámbar 1 s, y vuelta a empezar
+    const fases = [
+      { id: "rojo", ms: 3000 },
+      { id: "verde", ms: 3000 },
+      { id: "ambar", ms: 1000 }
+    ];
+    let actual = 0;
+    let temporizador = null;
+
+    function apagar() {
+      // TODO 1: quita la clase "on" a todos los elementos con clase "luz"
+
+    }
+
+    function cambiar() {
+      // TODO 2: apaga todo, enciende la fase actual, pasa a la siguiente (volviendo a 0)
+      //         y programa con setTimeout la próxima llamada a cambiar
+
+    }
+
+    function parar() {
+      // TODO 3: cancela el temporizador, apaga las luces y vuelve a la primera fase
+
+    }
+
+    // TODO 4: botones. Si ya está en marcha, "Iniciar" no debe hacer nada
+
+
+    // TODO 5: la tecla Escape también para el semáforo
+
+  </script>
+</body>
+</html>

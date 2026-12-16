@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>D1 - focus, blur e input</title>
+</head>
+<body>
+<h3>D1. focus, blur e input</h3>
+<p>Contador de caracteres que resalta el campo mientras tiene el foco.</p>
+<style> textarea.activo { background: #ffd; } </style>
+<textarea id="texto" maxlength="50"></textarea>
+<p id="contador">0/50</p>
+<script>
+  const texto = document.getElementById("texto");
+  const contador = document.getElementById("contador");
+
+  texto.addEventListener("focus", () => texto.classList.add("activo"));
+  texto.addEventListener("blur", () => texto.classList.remove("activo"));
+  texto.addEventListener("input", () => {
+    contador.textContent = texto.value.length + "/50";
+  });
+</script>
+</body>
+</html>

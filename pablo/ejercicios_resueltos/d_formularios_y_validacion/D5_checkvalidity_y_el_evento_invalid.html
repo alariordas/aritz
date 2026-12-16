@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>D5 - checkValidity y el evento invalid</title>
+</head>
+<body>
+<h3>D5. checkValidity y el evento invalid</h3>
+<p>Escribir en una lista todos los errores del formulario.</p>
+<form id="form" novalidate>
+  <input name="Usuario" placeholder="Usuario" required>
+  <input name="Correo" type="email" placeholder="Correo" required>
+  <button>Enviar</button>
+</form>
+<ul id="errores"></ul>
+<script>
+  const form = document.getElementById("form");
+  const errores = document.getElementById("errores");
+
+  // invalid salta en cada campo que falla (no en el form)
+  form.querySelectorAll("input").forEach(input => {
+    input.addEventListener("invalid", () => {
+      const li = document.createElement("li");
+      li.textContent = input.name + ": " + input.validationMessage;
+      errores.appendChild(li);
+    });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    errores.innerHTML = "";
+    if (form.checkValidity()) {
+      errores.innerHTML = "<li>Sin errores</li>";
+    }
+  });
+</script>
+</body>
+</html>

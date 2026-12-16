@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>14 - Mecanografía contrarreloj</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 0 16px; }
+    input { padding: 8px; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 14: contrarreloj</h1>
+  <button id="btnEmpezar">Empezar</button>
+  <p>Tiempo: <span id="tiempo">30</span> | Aciertos: <span id="aciertos">0</span> |
+     Fallos: <span id="fallos">0</span></p>
+  <h2 id="objetivo"></h2>
+  <input id="entrada" disabled autocomplete="off">
+  <p id="resumen"></p>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const entrada = $("entrada");
+    const palabras = ["ventana", "documento", "metodo", "objeto", "bucle", "array", "cadena", "funcion"];
+    let tiempo, aciertos, fallos, idReloj;
+
+    function nuevaPalabra() {
+      // TODO 1: escribe en $("objetivo") una palabra al azar
+
+    }
+
+    function pintar() {
+      $("tiempo").textContent = tiempo;
+      $("aciertos").textContent = aciertos;
+      $("fallos").textContent = fallos;
+    }
+
+    function empezar() {
+      // TODO 2: reinicia (30 s, 0, 0), activa el input y dale el foco, muestra una
+      //         palabra y arranca el reloj: cada segundo resta 1 y al llegar a 0 termina
+
+    }
+
+    function terminar() {
+      // TODO 3: para el reloj, desactiva el input, guarda "lastScore" y "bestScore"
+      //         (con los aciertos) y escribe en resumen "Aciertos: X | Récord: Y"
+
+    }
+
+    // TODO 4: con Enter comprueba la palabra: acierto (y palabra nueva) o fallo. Vacía el input
+
+
+    // TODO 5: conecta el botón
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>G5 - Niveles y categorías</title>
+</head>
+<body>
+<h3>G5. Niveles y categorías</h3>
+<p>Elegir categoría y dificultad antes de empezar.</p>
+<style>
+  #zona { position: relative; height: 250px; border: 2px solid #555; overflow: hidden; }
+  .palabra { position: absolute; }
+</style>
+<select id="categoria">
+  <option value="animales">Animales</option>
+  <option value="informatica">Informática</option>
+</select>
+<select id="nivel">
+  <option value="facil">Fácil</option>
+  <option value="dificil">Difícil</option>
+</select>
+<button id="empezar">Empezar</button>
+<div id="zona"></div>
+<script>
+  const categorias = {
+    animales: ["perro", "gato", "lobo", "pato"],
+    informatica: ["raton", "teclado", "pantalla", "disco"]
+  };
+  const niveles = {
+    facil: { cada: 2000, velocidad: 1 },
+    dificil: { cada: 1000, velocidad: 3 }
+  };
+  const zona = document.getElementById("zona");
+  let idCrear, idMover;
+
+  document.getElementById("empezar").addEventListener("click", () => {
+    clearInterval(idCrear);
+    clearInterval(idMover);
+    zona.innerHTML = "";
+
+    const lista = categorias[document.getElementById("categoria").value];
+    const { cada, velocidad } = niveles[document.getElementById("nivel").value];
+
+    function crear() {
+      const p = document.createElement("span");
+      p.className = "palabra";
+      p.textContent = lista[Math.floor(Math.random() * lista.length)];
+      p.style.top = "0px";
+      zona.appendChild(p);
+      p.style.left = Math.random() * (zona.clientWidth - p.offsetWidth) + "px";
+    }
+
+    function mover() {
+      zona.querySelectorAll(".palabra").forEach(p => {
+        p.style.top = parseFloat(p.style.top) + velocidad + "px";
+        if (p.offsetTop + p.offsetHeight >= zona.clientHeight) p.remove();
+      });
+    }
+
+    crear();
+    idCrear = setInterval(crear, cada);
+    idMover = setInterval(mover, 50);
+  });
+</script>
+</body>
+</html>

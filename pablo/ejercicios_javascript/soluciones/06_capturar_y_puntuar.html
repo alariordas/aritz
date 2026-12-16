@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>06 - Capturar y puntuar</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 20px auto; padding: 0 16px; }
+    #zona { position: relative; height: 350px; border: 2px solid #555; overflow: hidden; }
+    .palabra { position: absolute; padding: 4px 8px; background: #cde; cursor: pointer; user-select: none; }
+    .doble { background: #fc6; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 6: capturar y puntuar</h1>
+  <button id="btnEmpezar">Empezar</button>
+  <p>Puntos: <span id="puntos">0</span> | Aciertos: <span id="aciertos">0</span> |
+     Fallos: <span id="fallos">0</span> | Vidas: <span id="vidas">3</span> |
+     Récord: <span id="record">0</span></p>
+  <div id="zona"></div>
+  <input id="entrada" placeholder="Escribe la palabra y pulsa Enter" autocomplete="off">
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const zona = $("zona");
+    const entrada = $("entrada");
+    const palabras = ["casa", "perro", "teclado", "raton", "evento", "codigo", "pantalla", "boton"];
+
+    let puntos, aciertos, fallos, vidas, velocidad;
+    let idCrear, idMover, idDificultad;
+
+    function actualizarMarcador() {
+      $("puntos").textContent = puntos;
+      $("aciertos").textContent = aciertos;
+      $("fallos").textContent = fallos;
+      $("vidas").textContent = vidas;
+    }
+
+    function crearPalabra() {
+      const div = document.createElement("div");
+      div.classList.add("palabra");
+      div.textContent = palabras[Math.floor(Math.random() * palabras.length)];
+      div.style.top = "0px";
+      div.dataset.puntos = "1";
+      zona.appendChild(div);
+      div.style.left = Math.random() * (zona.clientWidth - div.offsetWidth) + "px";
+
+      // TODO 1: si hacen clic en la palabra, pasa a valer 2 puntos (dataset.puntos),
+      //         ponle la clase "doble" y devuelve el foco al input
+      div.addEventListener("click", () => {
+        div.dataset.puntos = "2";
+        div.classList.add("doble");
+        entrada.focus();
+      });
+    }
+
+    function moverPalabras() {
+      for (const div of zona.querySelectorAll(".palabra")) {
+        const y = parseFloat(div.style.top) + velocidad;
+        div.style.top = y + "px";
+
+        if (y + div.offsetHeight >= zona.clientHeight) {
+          // TODO 2: borra la palabra, suma un fallo, resta una vida, actualiza
+          //         el marcador y termina la partida si no quedan vidas
+          div.remove();
+          fallos++;
+          vidas--;
+          actualizarMarcador();
+          if (vidas === 0) {
+            terminar();
+            return;
+          }
+        }
+      }
+    }
+
+    // TODO 3: al pulsar Enter, busca una palabra activa igual a lo escrito.
+    //         Si existe: suma sus puntos y un acierto, y bórrala. Vacía siempre el input.
+    entrada.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const texto = entrada.value.trim().toLowerCase();
+      const activas = [...zona.querySelectorAll(".palabra")];
+      const encontrada = activas.find(div => div.textContent === texto);
+
+      if (encontrada) {
+        puntos += Number(encontrada.dataset.puntos);
+        aciertos++;
+        encontrada.remove();
+        actualizarMarcador();
+      }
+      entrada.value = "";
+    });
+
+    function pararTemporizadores() {
+      clearInterval(idCrear);
+      clearInterval(idMover);
+      clearInterval(idDificultad);
+    }
+
+    function empezar() {
+      pararTemporizadores();
+      puntos = 0;
+      aciertos = 0;
+      fallos = 0;
+      vidas = 3;
+      velocidad = 1;
+      zona.innerHTML = "";
+      entrada.value = "";
+      actualizarMarcador();
+      crearPalabra();
+      idCrear = setInterval(crearPalabra, 2000);
+      idMover = setInterval(moverPalabras, 50);
+
+      // TODO 4: cada 10 segundos aumenta la velocidad en 0.5 (usa idDificultad)
+      idDificultad = setInterval(() => velocidad += 0.5, 10000);
+      entrada.focus();
+    }
+
+    function terminar() {
+      pararTemporizadores();
+      // TODO 5: guarda "lastScore"; si puntos supera a "bestScore", guárdalo.
+      //         Muestra el récord en $("record")
+      localStorage.setItem("lastScore", puntos);
+      const mejor = Number(localStorage.getItem("bestScore")) || 0;
+      if (puntos > mejor) {
+        localStorage.setItem("bestScore", puntos);
+      }
+      $("record").textContent = localStorage.getItem("bestScore") || 0;
+      zona.textContent = "FIN DE LA PARTIDA";
+    }
+
+    $("btnEmpezar").addEventListener("click", empezar);
+    $("record").textContent = localStorage.getItem("bestScore") || 0;
+  </script>
+</body>
+</html>

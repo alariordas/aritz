@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>G1 - Una palabra que cae</title>
+</head>
+<body>
+<h3>G1. Una palabra que cae</h3>
+<p>La versión mínima de la animación, detectando cuándo llega al fondo.</p>
+<style>
+  #zona { position: relative; height: 250px; border: 2px solid #555; overflow: hidden; }
+  #palabra { position: absolute; top: 0; left: 0; }
+</style>
+<button id="empezar">Empezar</button>
+<div id="zona"><span id="palabra">evento</span></div>
+<p id="msg"></p>
+<script>
+  const zona = document.getElementById("zona");
+  const palabra = document.getElementById("palabra");
+  const msg = document.getElementById("msg");
+  let y = 0;
+  let id;
+
+  function caer() {
+    y += 2;
+    palabra.style.top = y + "px";
+    if (y + palabra.offsetHeight >= zona.clientHeight) {
+      clearInterval(id);
+      msg.textContent = "Se te ha escapado";
+    }
+  }
+
+  document.getElementById("empezar").addEventListener("click", () => {
+    clearInterval(id);
+    y = 0;
+    msg.textContent = "";
+    palabra.style.left = Math.random() * (zona.clientWidth - palabra.offsetWidth) + "px";
+    id = setInterval(caer, 30);
+  });
+</script>
+</body>
+</html>

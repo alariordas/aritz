@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>B3 - preventDefault</title>
+</head>
+<body>
+<h3>B3. preventDefault</h3>
+<p>Que un enlace no navegue y un formulario no recargue la página.</p>
+<a id="enlace" href="https://developer.mozilla.org">Documentación</a>
+<form id="form">
+  <input id="nombre">
+  <button>Enviar</button>
+</form>
+<p id="msg"></p>
+<script>
+  const msg = document.getElementById("msg");
+
+  document.getElementById("enlace").addEventListener("click", (e) => {
+    e.preventDefault(); // no navega
+    msg.textContent = "Enlace bloqueado";
+  });
+
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault(); // no recarga
+    msg.textContent = "Enviado: " + document.getElementById("nombre").value;
+  });
+</script>
+</body>
+</html>

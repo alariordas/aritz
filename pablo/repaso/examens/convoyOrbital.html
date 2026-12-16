@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulacro 6 · Escolta de Convoy Orbital</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script5.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1>Escolta de Convoy Orbital</h1>
+      <p>Flechas o Ratón: Mover | Clic izq. en baliza: Sobrecargar | Clic der. en meteorito: Destruir (-5 pts)</p>
+    </header>
+
+    <main class="contenedor">
+      <section id="panel-lanzamiento" class="panel">
+        <h2>Control de Lanzamiento</h2>
+        <form id="form-lanzamiento" novalidate>
+          <label for="input-codigo">Código de misión (ej. MS-104)</label>
+          <input type="text" id="input-codigo" name="codigo" placeholder="MS-000" required />
+
+          <label for="select-sector">Sector asignado</label>
+          <select id="select-sector" name="sector">
+            <option value="alfa">Sector Alfa (Estándar)</option>
+            <option value="beta">Sector Beta (+5 pts por baliza)</option>
+          </select>
+
+          <button type="submit" class="boton">Desplegar Escolta</button>
+        </form>
+      </section>
+
+      <section id="panel-sector" class="panel oculto">
+        <div class="marcadores">
+          <span>Misión: <strong id="hud-codigo">-</strong></span>
+          <span>Puntos: <strong id="hud-puntos">0</strong></span>
+          <span>Escudo: <strong id="hud-escudo">100</strong>%</span>
+          <label><input type="checkbox" id="chk-raton" /> Control con ratón</label>
+        </div>
+
+        <div id="sector">
+          <img
+            id="dron"
+            alt="Dron escolta"
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><polygon points='25,5 45,42 25,33 5,42' fill='%2338bdf8'/></svg>"
+          />
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="cabecera-tabla">
+          <h2>Clasificación Top 5</h2>
+          <button type="button" id="btn-limpiar" class="boton boton--peligro">Limpiar historial</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Misión</th>
+              <th>Sector</th>
+              <th>Puntos</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body">
+            <tr><td colspan="4">Sin misiones registradas</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

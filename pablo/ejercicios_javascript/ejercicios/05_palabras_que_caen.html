@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>05 - Palabras que caen</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 20px auto; padding: 0 16px; }
+    #zona { position: relative; height: 350px; border: 2px solid #555; overflow: hidden; }
+    .palabra { position: absolute; padding: 4px 8px; background: #cde; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 5: palabras que caen</h1>
+  <button id="btnEmpezar">Empezar</button>
+  <p>Vidas: <span id="vidas">3</span></p>
+  <div id="zona"></div>
+
+  <script>
+    const zona = document.getElementById("zona");
+    const btnEmpezar = document.getElementById("btnEmpezar");
+    const txtVidas = document.getElementById("vidas");
+    const palabras = ["casa", "perro", "teclado", "raton", "evento", "codigo", "pantalla", "boton"];
+
+    let vidas = 3;
+    let idCrear, idMover;
+
+    // TODO 1: crea un div con clase "palabra" y una palabra al azar,
+    //         arriba del todo y en una posición horizontal al azar dentro de #zona
+    function crearPalabra() {
+
+    }
+
+    // TODO 2: baja 2px cada palabra. Si llega al fondo: bórrala, resta una vida,
+    //         actualiza txtVidas y, si no quedan, llama a terminar()
+    function moverPalabras() {
+      for (const div of zona.querySelectorAll(".palabra")) {
+
+      }
+    }
+
+    // TODO 3: reinicia vidas y zona, y arranca los dos temporizadores
+    //         (crear cada 1500 ms, mover cada 50 ms)
+    function empezar() {
+      clearInterval(idCrear);
+      clearInterval(idMover);
+
+    }
+
+    // TODO 4: para los temporizadores, vacía la zona y escribe "FIN" dentro
+    function terminar() {
+
+    }
+
+    // TODO 5: el botón llama a empezar
+
+  </script>
+</body>
+</html>

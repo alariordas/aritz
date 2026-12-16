@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>D4 - Las contraseñas coinciden</title>
+</head>
+<body>
+<h3>D4. Las contraseñas coinciden</h3>
+<p>Error con la API de validación si las dos contraseñas son distintas.</p>
+<form id="form">
+  <input id="p1" type="password" placeholder="Nueva" required minlength="6">
+  <input id="p2" type="password" placeholder="Repítela" required>
+  <button>Cambiar</button>
+</form>
+<p id="ok"></p>
+<script>
+  const form = document.getElementById("form");
+  const p1 = document.getElementById("p1");
+  const p2 = document.getElementById("p2");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (p1.value !== p2.value) {
+      p2.setCustomValidity("Las contraseñas no coinciden");
+      p2.reportValidity();
+      return;
+    }
+    document.getElementById("ok").textContent = "Contraseña cambiada";
+  });
+
+  // Al escribir en cualquiera de los dos, se quita el error
+  form.addEventListener("input", () => p2.setCustomValidity(""));
+</script>
+</body>
+</html>

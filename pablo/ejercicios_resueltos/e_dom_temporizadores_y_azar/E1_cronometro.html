@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>E1 - Cronómetro</title>
+</head>
+<body>
+<h3>E1. Cronómetro</h3>
+<p>Iniciar, parar y reiniciar.</p>
+<p id="tiempo">0</p>
+<button id="iniciar">Iniciar</button>
+<button id="parar">Parar</button>
+<button id="reiniciar">Reiniciar</button>
+<script>
+  const tiempo = document.getElementById("tiempo");
+  let segundos = 0;
+  let id = null;
+
+  function iniciar() {
+    if (id !== null) return; // evita dos intervalos a la vez
+    id = setInterval(() => {
+      segundos++;
+      tiempo.textContent = segundos;
+    }, 1000);
+  }
+
+  function parar() {
+    clearInterval(id);
+    id = null;
+  }
+
+  function reiniciar() {
+    parar();
+    segundos = 0;
+    tiempo.textContent = segundos;
+  }
+
+  document.getElementById("iniciar").addEventListener("click", iniciar);
+  document.getElementById("parar").addEventListener("click", parar);
+  document.getElementById("reiniciar").addEventListener("click", reiniciar);
+</script>
+</body>
+</html>

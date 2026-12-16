@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>11 - Lista de la compra</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 0 16px; }
+    .activo { background: #ffd; }
+    .comprado { text-decoration: line-through; color: #888; }
+    li { cursor: pointer; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 11: lista de la compra</h1>
+  <form id="form">
+    <input id="producto" placeholder="Producto" autocomplete="off">
+    <button>Añadir</button>
+  </form>
+  <p>Pendientes: <span id="pendientes">0</span></p>
+  <ul id="lista"></ul>
+
+  <script>
+    const form = document.getElementById("form");
+    const producto = document.getElementById("producto");
+    const lista = document.getElementById("lista");
+
+    // TODO 1: cuenta los <li> que NO tienen la clase "comprado" y muéstralo
+    function contar() {
+      const n = lista.querySelectorAll("li:not(.comprado)").length;
+      document.getElementById("pendientes").textContent = n;
+    }
+
+    function crearProducto(nombre) {
+      const li = document.createElement("li");
+      li.textContent = nombre + " ";
+      const borrar = document.createElement("button");
+      borrar.textContent = "X";
+
+      // TODO 2: clic en el li -> pone o quita la clase "comprado" y recuenta
+      li.addEventListener("click", () => {
+        li.classList.toggle("comprado");
+        contar();
+      });
+
+      // TODO 3: clic en X -> borra el li y recuenta. Que NO llegue el clic al li
+      borrar.addEventListener("click", (e) => {
+        e.stopPropagation();
+        li.remove();
+        contar();
+      });
+
+      li.appendChild(borrar);
+      lista.appendChild(li);
+    }
+
+    // TODO 4: al enviar: sin recargar. Si está vacío (o solo espacios), error con la
+    //         API de validación "Escribe un producto". Si no, créalo, recuenta y vacía
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = producto.value.trim();
+      if (nombre === "") {
+        producto.setCustomValidity("Escribe un producto");
+        producto.reportValidity();
+        return;
+      }
+      crearProducto(nombre);
+      contar();
+      form.reset();
+    });
+
+    // TODO 5: al escribir quita el error; con foco añade la clase "activo" y sin foco quítala
+    producto.addEventListener("input", () => producto.setCustomValidity(""));
+    producto.addEventListener("focus", () => producto.classList.add("activo"));
+    producto.addEventListener("blur", () => producto.classList.remove("activo"));
+  </script>
+</body>
+</html>

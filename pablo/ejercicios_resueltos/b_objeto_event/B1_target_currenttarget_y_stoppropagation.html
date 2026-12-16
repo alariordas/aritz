@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>B1 - target, currentTarget y stopPropagation</title>
+</head>
+<body>
+<h3>B1. target, currentTarget y stopPropagation</h3>
+<p>Una caja con dos botones: el clic de uno sube hasta la caja y el del otro no.</p>
+<div id="caja" style="padding:30px; background:#ddd">
+  <button id="si">Se propaga</button>
+  <button id="no">No se propaga</button>
+</div>
+<p id="log"></p>
+<script>
+  const log = document.getElementById("log");
+
+  document.getElementById("si").addEventListener("click", () => {
+    log.textContent = "botón, y luego ";
+  });
+  document.getElementById("no").addEventListener("click", (e) => {
+    e.stopPropagation(); // la caja no se entera
+    log.textContent = "solo el botón";
+  });
+  document.getElementById("caja").addEventListener("click", (e) => {
+    log.textContent += "caja (target: " + e.target.id + ", currentTarget: " + e.currentTarget.id + ")";
+  });
+</script>
+</body>
+</html>

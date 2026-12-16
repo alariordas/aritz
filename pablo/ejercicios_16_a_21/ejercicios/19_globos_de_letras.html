@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>19 - Globos de letras</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 16px; }
+    #zona { position: relative; height: 400px; border: 2px solid #555; overflow: hidden; }
+    .globo { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #9cf;
+             display: flex; align-items: center; justify-content: center; user-select: none; cursor: pointer; }
+    .doble { background: #fc6; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 19: globos</h1>
+  <p>Los globos SUBEN. Pulsa en el teclado la letra de un globo para explotarlo (sin Enter).
+     Si antes le haces clic vale 2. Si llega arriba pierdes una vida. Escape pausa.</p>
+  <button id="btnEmpezar">Empezar</button>
+  <p>Puntos: <span id="puntos">0</span> | Vidas: <span id="vidas">3</span></p>
+  <div id="zona"></div>
+
+  <script>
+    const zona = document.getElementById("zona");
+    const letras = "abcdefghij";
+    let puntos, vidas = 0, idCrear = null, idMover = null;
+
+    function pintar() {
+      document.getElementById("puntos").textContent = puntos;
+      document.getElementById("vidas").textContent = vidas;
+    }
+
+    function crear() {
+      // TODO 1: crea un div.globo con una letra al azar, abajo del todo y en una
+      //         posición horizontal al azar. Con un clic recibe la clase "doble"
+
+    }
+
+    function mover() {
+      // TODO 2: sube 2px cada globo. Si llega arriba: bórralo, quita una vida y,
+      //         si no quedan, termina
+
+    }
+
+    function arrancar() {
+      idCrear = setInterval(crear, 1500);
+      idMover = setInterval(mover, 50);
+    }
+
+    function parar() {
+      // TODO 3: para los dos intervalos y deja idCrear a null
+
+    }
+
+    function empezar() {
+      // TODO 4: para lo anterior, reinicia puntos, vidas y zona, crea un globo y arranca
+
+    }
+
+    function terminar() {
+      // TODO 5: para, guarda el récord en "recordGlobos" y escríbelo todo en la zona
+
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (vidas === 0) return; // no hay partida
+      // TODO 6: si es Escape, pausa o reanuda (mira si idCrear es null) y sal
+
+      if (idCrear === null) return; // en pausa
+
+      // TODO 7: busca un globo con la letra pulsada; si existe suma 1 (o 2) y bórralo
+
+    });
+
+    // TODO 8: conecta el botón (y quítale el foco con blur() para que no moleste)
+
+  </script>
+</body>
+</html>

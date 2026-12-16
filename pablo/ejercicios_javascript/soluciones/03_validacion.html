@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>03 - Validación de formularios</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 0 16px; }
+    input { display: block; margin: 4px 0 12px; padding: 6px; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 3: validación</h1>
+
+  <!-- TODO 1: añade a cada input sus atributos de validación:
+       usuario: obligatorio, entre 4 y 12 caracteres
+       correo:  obligatorio, formato email
+       edad:    número entre 16 y 99
+       codigo:  3 letras mayúsculas y 2 números (ABC12)
+       clave y clave2: obligatorias, mínimo 6 -->
+  <form id="form" novalidate>
+    <label>Usuario <input id="usuario" required minlength="4" maxlength="12"></label>
+    <label>Correo <input id="correo" type="email" required></label>
+    <label>Edad <input id="edad" type="number" min="16" max="99"></label>
+    <label>Código <input id="codigo" pattern="[A-Z]{3}[0-9]{2}"></label>
+    <label>Contraseña <input id="clave" type="password" required minlength="6"></label>
+    <label>Repite la contraseña <input id="clave2" type="password" required minlength="6"></label>
+    <button>Enviar</button>
+  </form>
+  <p id="resultado"></p>
+
+  <script>
+    const form = document.getElementById("form");
+    const usuario = document.getElementById("usuario");
+    const clave = document.getElementById("clave");
+    const clave2 = document.getElementById("clave2");
+    const resultado = document.getElementById("resultado");
+
+    form.addEventListener("submit", (e) => {
+      // TODO 2: evita que la página se recargue
+      e.preventDefault();
+      resultado.textContent = "";
+
+      // TODO 3: si el usuario es "admin", error propio "Ese nombre está reservado".
+      //         Si las contraseñas no coinciden, error en clave2: "Las contraseñas no coinciden".
+      //         (acuérdate de limpiar los errores propios antes de comprobar)
+      usuario.setCustomValidity("");
+      clave2.setCustomValidity("");
+      if (usuario.value === "admin") {
+        usuario.setCustomValidity("Ese nombre está reservado");
+      }
+      if (clave.value !== clave2.value) {
+        clave2.setCustomValidity("Las contraseñas no coinciden");
+      }
+
+      // TODO 4: muestra los errores al usuario y, si hay alguno, sal de la función
+      if (!form.reportValidity()) return;
+
+      resultado.textContent = "Formulario correcto";
+    });
+
+    // TODO 5: al escribir en cualquier campo, borra los errores propios
+    form.addEventListener("input", () => {
+      usuario.setCustomValidity("");
+      clave2.setCustomValidity("");
+    });
+
+    // TODO 6: cuando el usuario salga del campo "usuario" (blur), escribe en resultado:
+    //         "Falta el usuario" si está vacío, "Usuario muy corto" si no llega a 4,
+    //         usando las propiedades de usuario.validity
+    usuario.addEventListener("blur", () => {
+      if (usuario.validity.valueMissing) {
+        resultado.textContent = "Falta el usuario";
+      } else if (usuario.validity.tooShort) {
+        resultado.textContent = "Usuario muy corto";
+      } else {
+        resultado.textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>

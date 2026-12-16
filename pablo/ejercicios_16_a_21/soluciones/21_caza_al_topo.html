@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>21 - Caza al topo</title>
+  <style>
+    body { font-family: sans-serif; max-width: 320px; margin: 20px auto; padding: 0 16px; }
+    #tablero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .casilla { height: 80px; font-size: 1.5rem; }
+    .topo { background: #b8763e; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 21: el topo</h1>
+  <button id="btnEmpezar">Empezar</button>
+  <p>Tiempo: <span id="tiempo">30</span> | Puntos: <span id="puntos">0</span></p>
+  <div id="tablero"></div>
+
+  <script>
+    const tablero = document.getElementById("tablero");
+    let puntos, tiempo = 0, idTopo, idReloj;
+
+    function pintar() {
+      document.getElementById("puntos").textContent = puntos;
+      document.getElementById("tiempo").textContent = tiempo;
+    }
+
+    // TODO 1: crea desde JavaScript 9 botones con clase "casilla" y texto del 1 al 9
+    for (let i = 1; i <= 9; i++) {
+      const b = document.createElement("button");
+      b.className = "casilla";
+      b.textContent = i;
+      tablero.appendChild(b);
+    }
+    const casillas = tablero.querySelectorAll(".casilla");
+
+    function moverTopo() {
+      // TODO 2: quita la clase "topo" de todas y ponla en una al azar
+      casillas.forEach(c => c.classList.remove("topo"));
+      casillas[Math.floor(Math.random() * casillas.length)].classList.add("topo");
+    }
+
+    function golpear(casilla) {
+      if (tiempo === 0) return;
+      // TODO 3: si tiene el topo suma 1 y muévelo; si no, resta 1 sin bajar de 0
+      if (casilla.classList.contains("topo")) {
+        puntos++;
+        moverTopo();
+      } else {
+        puntos = Math.max(0, puntos - 1);
+      }
+      pintar();
+    }
+
+    // TODO 4: UN solo listener de clic en el tablero que llame a golpear
+    tablero.addEventListener("click", (e) => {
+      if (e.target.classList.contains("casilla")) golpear(e.target);
+    });
+
+    // TODO 5: las teclas 1 a 9 golpean su casilla
+    document.addEventListener("keydown", (e) => {
+      const n = Number(e.key);
+      if (n >= 1 && n <= 9) golpear(casillas[n - 1]);
+    });
+
+    function empezar() {
+      // TODO 6: reinicia (30 s, 0 puntos); el topo se mueve cada 900 ms y el reloj
+      //         baja cada segundo. A 0: para todo, quita el topo y guarda "recordTopo"
+      clearInterval(idTopo);
+      clearInterval(idReloj);
+      puntos = 0;
+      tiempo = 30;
+      pintar();
+      moverTopo();
+      idTopo = setInterval(moverTopo, 900);
+      idReloj = setInterval(() => {
+        tiempo--;
+        pintar();
+        if (tiempo === 0) {
+          clearInterval(idTopo);
+          clearInterval(idReloj);
+          casillas.forEach(c => c.classList.remove("topo"));
+          const record = Math.max(puntos, Number(localStorage.getItem("recordTopo")) || 0);
+          localStorage.setItem("recordTopo", record);
+        }
+      }, 1000);
+    }
+
+    document.getElementById("btnEmpezar").addEventListener("click", empezar);
+  </script>
+</body>
+</html>

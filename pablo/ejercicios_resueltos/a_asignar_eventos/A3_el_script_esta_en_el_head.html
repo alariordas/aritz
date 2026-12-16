@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // Aquí el body todavía no existe: hay que esperar
+    // (otra opción: <script src="app.js" defer>)
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("btn");
+      btn.addEventListener("click", () => btn.textContent = "Funciona");
+    });
+  </script>
+</head>
+<body>
+  <button id="btn">Pulsa</button>
+</body>
+</html>

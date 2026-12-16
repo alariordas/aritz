@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>C2 - Mover un cuadro con las flechas</title>
+</head>
+<body>
+<h3>C2. Mover un cuadro con las flechas</h3>
+<p>El cuadro se mueve con el teclado sin salirse de la zona.</p>
+<style>
+  #zona { position: relative; width: 300px; height: 200px; border: 2px solid #555; }
+  #cuadro { position: absolute; left: 0; top: 0; width: 20px; height: 20px; background: red; }
+</style>
+<div id="zona"><div id="cuadro"></div></div>
+<script>
+  const zona = document.getElementById("zona");
+  const cuadro = document.getElementById("cuadro");
+  const paso = 10;
+  let x = 0, y = 0;
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") x += paso;
+    else if (e.key === "ArrowLeft") x -= paso;
+    else if (e.key === "ArrowDown") y += paso;
+    else if (e.key === "ArrowUp") y -= paso;
+    else return;
+
+    e.preventDefault(); // que la página no haga scroll
+    x = Math.max(0, Math.min(x, zona.clientWidth - cuadro.offsetWidth));
+    y = Math.max(0, Math.min(y, zona.clientHeight - cuadro.offsetHeight));
+    cuadro.style.left = x + "px";
+    cuadro.style.top = y + "px";
+  });
+</script>
+</body>
+</html>

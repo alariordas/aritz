@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>B2 - Lista de tareas (delegación)</title>
+</head>
+<body>
+<h3>B2. Lista de tareas (delegación)</h3>
+<p>Añadir tareas y borrar cada una con su botón, usando un solo listener para borrar.</p>
+<form id="form">
+  <input id="tarea" required>
+  <button>Añadir</button>
+</form>
+<ul id="lista"></ul>
+<script>
+  const form = document.getElementById("form");
+  const tarea = document.getElementById("tarea");
+  const lista = document.getElementById("lista");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const li = document.createElement("li");
+    li.textContent = tarea.value + " ";
+    const boton = document.createElement("button");
+    boton.textContent = "Borrar";
+    li.appendChild(boton);
+    lista.appendChild(li);
+    form.reset();
+  });
+
+  // Un listener en el padre sirve también para los <li> que se creen después
+  lista.addEventListener("click", (e) => {
+    if (e.target.tagName === "BUTTON") {
+      e.target.parentElement.remove();
+    }
+  });
+</script>
+</body>
+</html>

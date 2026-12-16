@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>G3 - Puntos por longitud y rachas</title>
+</head>
+<body>
+<h3>G3. Puntos por longitud y rachas</h3>
+<p>Las palabras largas valen 2 y cada 3 aciertos seguidos hay 3 puntos extra.</p>
+<h2 id="objetivo"></h2>
+<input id="entrada">
+<p>Puntos: <span id="puntos">0</span> | Racha: <span id="racha">0</span></p>
+<script>
+  const palabras = ["casa", "evento", "raton", "formulario", "sol", "teclado"];
+  const entrada = document.getElementById("entrada");
+  let puntos = 0, racha = 0, actual;
+
+  function nueva() {
+    actual = palabras[Math.floor(Math.random() * palabras.length)];
+    document.getElementById("objetivo").textContent = actual;
+  }
+
+  entrada.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+
+    if (entrada.value.trim().toLowerCase() === actual) {
+      racha++;
+      puntos += actual.length > 5 ? 2 : 1;
+      if (racha % 3 === 0) puntos += 3;
+      nueva();
+    } else {
+      racha = 0;
+    }
+    entrada.value = "";
+    document.getElementById("puntos").textContent = puntos;
+    document.getElementById("racha").textContent = racha;
+  });
+
+  nueva();
+</script>
+</body>
+</html>

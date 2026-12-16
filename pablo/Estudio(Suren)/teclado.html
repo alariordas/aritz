@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nivel 2 - Teclado y DOM Dinámico</title>
+    <script src="teclado.js" defer></script>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      .zonaPalabras {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        min-height: 60px;
+        padding: 16px;
+        border: 2px dashed #666;
+        margin-bottom: 16px;
+      }
+      .palabraActiva {
+        background-color: #e0e7ff;
+        border: 1px solid #4f46e5;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: bold;
+      }
+      .panelControl { display: flex; gap: 10px; align-items: center; }
+      input { padding: 8px; font-size: 1rem; }
+      button { padding: 8px 12px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <p>Puntos: <span id="marcadorPuntos">0</span> | Letras escritas: <span id="contadorLetras">0</span></p>
+
+    <div id="zonaPalabras" class="zonaPalabras">
+      <span class="palabraActiva">javascript</span>
+      <span class="palabraActiva">evento</span>
+      <span class="palabraActiva">dom</span>
+    </div>
+
+    <div class="panelControl">
+      <input type="text" id="campoPalabra" placeholder="Escribe una palabra y pulsa Enter" />
+      <button type="button" id="btnGenerar">Añadir palabra</button>
+    </div>
+  </body>
+</html>

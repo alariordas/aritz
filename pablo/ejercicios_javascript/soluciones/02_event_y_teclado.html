@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>02 - Objeto Event y teclado</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 16px; }
+    #caja { border: 2px solid #555; padding: 30px; }
+    input.activo { background: #ffe680; }
+  </style>
+  <script>
+    // Este script está en el HEAD: cuando se ejecuta todavía no existe el body.
+    // Tal como está da un error en la consola (F12): es a propósito, arréglalo con el TODO 1.
+    // TODO 1: haz que todo el código espere a que el HTML esté cargado
+    document.addEventListener("DOMContentLoaded", () => {
+      const caja = document.getElementById("caja");
+      const boton = document.getElementById("boton");
+      const info = document.getElementById("info");
+      const entrada = document.getElementById("entrada");
+      const lista = document.getElementById("lista");
+      const tecla = document.getElementById("tecla");
+
+      // TODO 2: al hacer clic en la caja (o en algo de dentro) escribe en info:
+      //         "target: X, currentTarget: Y" usando los id
+      caja.addEventListener("click", (e) => {
+        info.textContent = "target: " + e.target.id + ", currentTarget: " + e.currentTarget.id;
+      });
+
+      // TODO 3: el clic en el botón NO debe llegar a la caja. Escribe en info "Solo el botón"
+      boton.addEventListener("click", (e) => {
+        e.stopPropagation();
+        info.textContent = "Solo el botón";
+      });
+
+      // TODO 4: al pulsar Enter, añade lo escrito como <li> a la lista y vacía el input.
+      //         Si está vacío, no hagas nada.
+      entrada.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const texto = entrada.value.trim();
+        if (texto === "") return;
+
+        const li = document.createElement("li");
+        li.textContent = texto;
+        lista.appendChild(li);
+        entrada.value = "";
+      });
+
+      // TODO 5: al SOLTAR una tecla en el input, muestra cuál es en "tecla"
+      entrada.addEventListener("keyup", (e) => {
+        tecla.textContent = e.key;
+      });
+
+      // TODO 6: cuando el input gana el foco ponle la clase "activo"; al perderlo, quítala
+      entrada.addEventListener("focus", () => entrada.classList.add("activo"));
+      entrada.addEventListener("blur", () => entrada.classList.remove("activo"));
+
+      // TODO 7: al hacer clic en un <li> se borra. Usa UN solo listener en la lista y e.target
+      lista.addEventListener("click", (e) => {
+        if (e.target.tagName === "LI") e.target.remove();
+      });
+    });
+  </script>
+</head>
+<body>
+  <h1>Nivel 2: objeto Event y teclado</h1>
+  <div id="caja">
+    Haz clic en la caja
+    <button id="boton">Botón dentro</button>
+  </div>
+  <p id="info">-</p>
+  <input id="entrada" placeholder="Escribe y pulsa Enter">
+  <p>Última tecla: <span id="tecla">-</span></p>
+  <ul id="lista"></ul>
+</body>
+</html>

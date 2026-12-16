@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>A2 - Quitar un listener</title>
+</head>
+<body>
+<h3>A2. Quitar un listener</h3>
+<p>Un botón que solo responde 3 veces.</p>
+<button id="btn">Me quedan 3 usos</button>
+<script>
+  const btn = document.getElementById("btn");
+  let usos = 3;
+
+  function gastar() {
+    usos--;
+    btn.textContent = "Me quedan " + usos + " usos";
+    if (usos === 0) {
+      btn.removeEventListener("click", gastar); // la MISMA función que se añadió
+      btn.textContent = "Agotado";
+    }
+  }
+  btn.addEventListener("click", gastar);
+</script>
+</body>
+</html>

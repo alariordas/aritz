@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>D2 - Validación solo con HTML</title>
+</head>
+<body>
+<h3>D2. Validación solo con HTML</h3>
+<p>Formulario validado sin JavaScript, con borde rojo o verde.</p>
+<style>
+  input:invalid { border: 2px solid red; }
+  input:valid { border: 2px solid green; }
+</style>
+<form id="form">
+  <input placeholder="Nombre" required minlength="3" maxlength="15">
+  <input type="email" placeholder="Correo" required>
+  <input type="url" placeholder="Web">
+  <input type="number" placeholder="Edad" min="18" max="99" required>
+  <input placeholder="DNI" pattern="[0-9]{8}[A-Z]" title="8 números y una letra mayúscula">
+  <button>Enviar</button>
+</form>
+</body>
+</html>

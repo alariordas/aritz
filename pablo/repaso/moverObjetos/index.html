@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 1 - Mover Imagen y Límites</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    #escenario {
+      position: relative;
+      width: 600px;
+      height: 400px;
+      background: #0f172a;
+      border: 3px solid #1e293b;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    #nave {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      transition: transform 0.1s;
+    }
+    .mirar-izquierda {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <strong id="coords">X: 275 | Y: 175</strong> |
+    <label><input type="checkbox" id="chkTurbo"> Modo Turbo (30px)</label>
+    <button id="btnSkin">Cambiar color de nave</button>
+  </div>
+
+  <div id="escenario">
+    <img id="nave" alt="Nave" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><polygon points='5,10 45,25 5,40 15,25' fill='%2338bdf8'/></svg>">
+  </div>
+
+  <script>
+    const URL_NAVE_AZUL = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><polygon points='5,10 45,25 5,40 15,25' fill='%2338bdf8'/></svg>";
+    const URL_NAVE_ROJA = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><polygon points='5,10 45,25 5,40 15,25' fill='%23ef4444'/></svg>";
+
+    const escenario = document.getElementById("escenario");
+    const nave = document.getElementById("nave");
+    const coords = document.getElementById("coords");
+    const chkTurbo = document.getElementById("chkTurbo");
+    const btnSkin = document.getElementById("btnSkin");
+
+    let x = 275;
+    let y = 175;
+    let esAzul = true;
+
+    // 1. Posicionar la imagen al arrancar
+    actualizarPosicion();
+
+    // 2. Escuchar teclado en document y clic en el botón de aspecto
+    document.addEventListener("keydown", moverNave);
+    btnSkin.addEventListener("click", cambiarColorNave);
+
+    function moverNave(event) {
+      const paso = chkTurbo.checked ? 30 : 15;
+
+      if (event.key === "ArrowRight") {
+        x += paso;
+        nave.classList.remove("mirar-izquierda");
+      } else if (event.key === "ArrowLeft") {
+        x -= paso;
+        nave.classList.add("mirar-izquierda");
+      } else if (event.key === "ArrowDown") {
+        y += paso;
+      } else if (event.key === "ArrowUp") {
+        y -= paso;
+      } else {
+        return; // Si no es una flecha, sale sin hacer nada
+      }
+
+      event.preventDefault(); // Evita que las flechas muevan el scroll de la página
+
+      // 3. Calcular topes máximos y frenar en los 4 bordes
+      const maxX = escenario.clientWidth - nave.offsetWidth;
+      const maxY = escenario.clientHeight - nave.offsetHeight;
+
+      if (x < 0) x = 0;
+      if (x > maxX) x = maxX;
+      if (y < 0) y = 0;
+      if (y > maxY) y = maxY;
+
+      actualizarPosicion();
+    }
+
+    function actualizarPosicion() {
+      nave.style.left = x + "px";
+      nave.style.top = y + "px";
+      coords.textContent = "X: " + x + " | Y: " + y;
+    }
+
+    function cambiarColorNave() {
+      esAzul = !esAzul;
+      nave.src = esAzul ? URL_NAVE_AZUL : URL_NAVE_ROJA;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>09 - Reserva de mesa</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 0 16px; }
+    input { display: block; margin: 4px 0 12px; padding: 6px; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 9: reserva de mesa</h1>
+  <!-- TODO 1: nombre obligatorio (mínimo 3); teléfono obligatorio de 9 cifras;
+       personas obligatorio entre 1 y 8; fecha obligatoria -->
+  <form id="form" novalidate>
+    <label>Nombre <input id="nombre" required minlength="3"></label>
+    <label>Teléfono <input id="telefono" required pattern="[0-9]{9}"></label>
+    <label>Personas <input id="personas" type="number" required min="1" max="8"></label>
+    <label>Fecha <input id="fecha" type="date" required></label>
+    <button>Reservar</button>
+  </form>
+  <p id="resumen"></p>
+
+  <script>
+    const form = document.getElementById("form");
+    const campos = form.querySelectorAll("input");
+    const telefono = document.getElementById("telefono");
+    const personas = document.getElementById("personas");
+    const fecha = document.getElementById("fecha");
+    const resumen = document.getElementById("resumen");
+    const hoy = new Date().toLocaleDateString("sv-SE"); // "2026-12-14"
+
+    // TODO 2: pon un mensaje propio para cada caso:
+    //   vacío -> "Campo obligatorio"
+    //   teléfono mal -> "El teléfono son 9 cifras"
+    //   más de 8 personas -> "Máximo 8 personas"
+    //   fecha anterior a hoy -> "La fecha ya ha pasado"   (compara fecha.value con hoy)
+    function comprobar(campo) {
+      campo.setCustomValidity("");
+      if (campo.validity.valueMissing) {
+        campo.setCustomValidity("Campo obligatorio");
+      } else if (campo === telefono && campo.validity.patternMismatch) {
+        campo.setCustomValidity("El teléfono son 9 cifras");
+      } else if (campo === personas && campo.validity.rangeOverflow) {
+        campo.setCustomValidity("Máximo 8 personas");
+      } else if (campo === fecha && campo.value < hoy) {
+        campo.setCustomValidity("La fecha ya ha pasado");
+      }
+    }
+
+    // TODO 3: cada vez que se escriba en un campo, vuelve a comprobarlo
+    campos.forEach(c => c.addEventListener("input", () => comprobar(c)));
+
+    form.addEventListener("submit", (e) => {
+      
+      // TODO 4: sin recargar, comprueba TODOS los campos y muestra los errores.
+      //         Si todo está bien escribe en resumen: "Mesa para N a nombre de X"
+      e.preventDefault();
+      resumen.textContent = "";
+      campos.forEach(comprobar);
+      if (!form.reportValidity()) return;
+      resumen.textContent = "Mesa para " + personas.value + " a nombre de " +
+                            document.getElementById("nombre").value;
+    });
+  </script>
+</body>
+</html>

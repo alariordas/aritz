@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>08 - Encuentra los errores</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 16px; }
+    #caja { border: 2px dashed #555; padding: 16px; user-select: none; }
+  </style>
+</head>
+<body>
+  <h1>Nivel 8: hay 8 errores en el JavaScript</h1>
+  <p>Cada parte debería hacer lo que dice. Abre la consola (F12): el primer error frena todo lo demás.</p>
+
+  <h3>A. El botón suma 1 cada clic y el total se recuerda al recargar</h3>
+  <button id="btnSumar">Sumar</button> <span id="total">0</span>
+  <h3>B. Doble clic en la caja: el total vuelve a 0</h3>
+  <div id="caja">Doble clic aquí</div>
+  <h3>C. Enter muestra lo escrito</h3>
+  <input id="entrada"> <p id="eco"></p>
+  <h3>D. No acepta "admin", pero sí cualquier otro nombre, sin recargar</h3>
+  <form id="form">
+    <input id="nombre" required>
+    <button>Enviar</button>
+  </form>
+  <p id="ok"></p>
+  <h3>E. Cronómetro que se puede parar</h3>
+  <p id="tiempo">0</p>
+  <button id="iniciar">Iniciar</button>
+  <button id="parar">Parar</button>
+
+  <script>
+    const total = document.getElementById("#total");
+    let clics = localStorage.getItem("clics") || 0;
+    total.textContent = clics;
+
+    function sumar() {
+      clics = clics + 1;
+      localStorage.setItem("clics", clics);
+      total.textContent = clics;
+    }
+    document.getElementById("btnSumar").addEventListener("click", sumar());
+
+    document.getElementById("caja").addEventListener("dbClick", () => {
+      clics = 0;
+      localStorage.setItem("clics", clics);
+      total.textContent = clics;
+    });
+
+    const entrada = document.getElementById("entrada");
+    entrada.addEventListener("keydown", (e) => {
+      if (entrada.value === "Enter") {
+        document.getElementById("eco").textContent = entrada.value;
+      }
+    });
+
+    const form = document.getElementById("form");
+    const nombre = document.getElementById("nombre");
+    form.addEventListener("submit", (e) => {
+
+      if (nombre.value === "admin") {
+        nombre.setCustomValidity("Nombre reservado");
+        nombre.reportValidity();
+        return;
+      }
+      document.getElementById("ok").textContent = "Bienvenido, " + nombre.value;
+    });
+
+
+    const tiempo = document.getElementById("tiempo");
+    let segundos = 0;
+    let id;
+    document.getElementById("iniciar").addEventListener("click", () => {
+      clearInterval(id);
+      const id = setInterval(() => {
+        segundos++;
+        tiempo.textContent = segundos;
+      }, 1000);
+    });
+    document.getElementById("parar").addEventListener("click", () => clearInterval(id));
+  </script>
+</body>
+</html>

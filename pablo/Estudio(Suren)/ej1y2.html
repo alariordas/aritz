@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Tareas - Eventos</title>
+    <script src="ej1y2.js" defer></script>
+    <style>
+      body { font-family: sans-serif; padding: 20px; max-width: 500px; margin: auto; }
+      .filaInput { display: flex; gap: 8px; margin-bottom: 16px; }
+      input { flex: 1; padding: 8px; font-size: 1rem; }
+      button { padding: 8px 12px; cursor: pointer; }
+      ul { list-style: none; padding: 0; }
+      .itemTarea {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        border: 1px solid #ccc;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .tareaIluminada { background-color: #f0f9ff; border-color: #0284c7; }
+      .tareaCompletada { text-decoration: line-through; color: #888; background-color: #f3f4f6; }
+      .btnBorrar { background: #ef4444; color: white; border: none; border-radius: 4px; padding: 4px 8px; }
+    </style>
+  </head>
+  <body>
+    <h2>Mis Tareas (<span id="totalTareas">0</span>)</h2>
+
+    <div class="filaInput">
+      <input type="text" id="inputTarea" placeholder="Escribe una tarea..." />
+      <button type="button" id="btnAgregar">Añadir</button>
+    </div>
+
+    <ul id="listaTareas"></ul>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ejercicio 1 - Delegación y Evasión</title>
+    <script type="module" src="constants.js" defer></script>
+    <script type="module" src="main.js" defer></script>
+    <style>
+      body { font-family: sans-serif; height: 100vh; margin: 0; overflow: hidden; }
+      .diana, #btnEsquivo { position: absolute; padding: 8px 14px; cursor: pointer; }
+      .diana { background: gold; border: 1px solid #b45309; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="btnSumar">+1 Punto</button>
+      <button id="btnRestar">-1 Punto</button>
+      <p>Puntos: <span id="spPuntos">0</span> | Fallos: <span id="spFallos">0</span></p>
+    </header>
+    <main id="tablero">
+      <button id="btnEsquivo" class="diana">¡Atrápame!</button>
+    </main>
+  </body>
+</html>

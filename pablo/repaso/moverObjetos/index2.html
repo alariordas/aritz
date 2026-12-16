@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 2 - Gamificación con Colisiones (Comentado)</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    #zonaJuego {
+      position: relative; /* Caja de referencia: permite colocar hijos con position: absolute dentro */
+      width: 500px;
+      height: 400px;
+      background: #1e293b;
+      border: 3px solid #0f172a;
+      overflow: hidden; /* Recorta cualquier elemento que intente salirse por los bordes */
+      margin-top: 10px;
+    }
+    #jugador {
+      position: absolute; /* Necesario para mover la imagen cambiando style.left y style.top */
+      width: 50px;
+      height: 50px;
+    }
+    .moneda, .bomba {
+      position: absolute; /* Necesario para que cada ítem caiga con su propio top y left */
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .moneda { background: #facc15; color: #0f172a; }
+    .bomba { background: #ef4444; color: white; }
+  </style>
+</head>
+<body>
+  <button id="btnStart">Empezar Partida</button>
+  <span>Puntos: <strong id="spPuntos">0</strong> | Vidas: <strong id="spVidas">3</strong> | <strong id="spEstado"></strong></span>
+
+  <div id="zonaJuego">
+    <img id="jugador" alt="Jugador" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'><rect x='5' y='15' width='40' height='25' rx='6' fill='%2338bdf8'/><circle cx='18' cy='25' r='4' fill='white'/><circle cx='32' cy='25' r='4' fill='white'/></svg>">
+  </div>
+
+  <script>
+    // --- 1. SELECCIÓN DE ELEMENTOS DEL DOM ---
+    const btnStart = document.getElementById("btnStart");   // Botón para iniciar o reiniciar
+    const zonaJuego = document.getElementById("zonaJuego"); // Contenedor del escenario
+    const jugador = document.getElementById("jugador");     // Imagen <img> que mueve el usuario
+    const spPuntos = document.getElementById("spPuntos");   // Marcador visual de puntos
+    const spVidas = document.getElementById("spVidas");     // Marcador visual de vidas
+    const spEstado = document.getElementById("spEstado");   // Texto para avisar de "GAME OVER"
+
+    // --- 2. VARIABLES GLOBALES DE ESTADO ---
+    // Se declaran fuera de las funciones para que todas puedan leerlas y modificarlas
+    let puntos = 0;          // Puntuación actual de la partida
+    let vidas = 3;           // Vidas restantes del jugador
+    let x = 225;             // Coordenada horizontal (left) actual del jugador en píxeles
+    let y = 330;             // Coordenada vertical (top) fija del jugador en píxeles
+    const paso = 20;         // Píxeles que avanza la nave cada vez que pulsas una flecha
+    let jugando = false;     // Interruptor: true mientras hay partida activa, false al perder
+
+    // IDs de los temporizadores (fuera de las funciones para poder pararlos con clearInterval)
+    let idCrear = null;      // Guardará el ID del intervalo que fabrica monedas y bombas
+    let idMover = null;      // Guardará el ID del intervalo que hace caer los objetos
+
+    // --- 3. POSICIÓN INICIAL Y EVENTOS ---
+    // Situamos la imagen al cargar la página para que tenga coordenadas desde el primer momento
+    jugador.style.left = x + "px";
+    jugador.style.top = y + "px";
+
+    // Los listeners se registran UNA sola vez aquí fuera (sin paréntesis en la función)
+    btnStart.addEventListener("click", iniciarPartida);
+    document.addEventListener("keydown", moverJugador); // El teclado se escucha en document, no en la imagen
+
+    // --- 4. ARRANCAR O REINICIAR PARTIDA ---
+    function iniciarPartida() {
+      detenerIntervalos(); // Por si pulsas "Empezar" con una partida ya en marcha (evita duplicados)
+      btnStart.blur();     // Quita el foco del botón para que pulsar Espacio o Enter no lo vuelva a activar
+
+      // Reiniciamos variables de estado
+      puntos = 0;
+      vidas = 3;
+      x = 225;
+      y = 330;
+      jugando = true;
+
+      // Actualizamos los textos de los marcadores en pantalla
+      spPuntos.textContent = puntos;
+      spVidas.textContent = vidas;
+      spEstado.textContent = "";
+
+      // Limpiamos SOLO las monedas y bombas viejas; si hiciéramos zonaJuego.innerHTML = "", borraríamos también #jugador
+      const antiguos = zonaJuego.querySelectorAll(".moneda, .bomba");
+      for (let i = 0; i < antiguos.length; i++) {
+        antiguos[i].remove();
+      }
+
+      // Devolvemos la imagen del jugador al centro inferior
+      jugador.style.left = x + "px";
+      jugador.style.top = y + "px";
+
+      // Arrancamos los dos motores del juego
+      idCrear = setInterval(crearItem, 1200); // Crea un objeto nuevo cada 1200 ms (1,2 segundos)
+      idMover = setInterval(moverItems, 40);  // Mueve todos los objetos cada 40 ms (25 veces por segundo)
+    }
+
+    // --- 5. MOVER LA IMAGEN CON EL TECLADO ---
+    function moverJugador(event) {
+      // Si la partida aún no ha empezado o ya terminó en GAME OVER, ignoramos las teclas
+      if (!jugando) {
+        return;
+      }
+
+      // Comprobamos qué tecla se ha pulsado y sumamos o restamos píxeles a 'x'
+      if (event.key === "ArrowRight") {
+        x += paso;
+      } else if (event.key === "ArrowLeft") {
+        x -= paso;
+      } else {
+        return; // Si es cualquier otra tecla (ej. F5, Ctrl, letras), salimos sin bloquear nada
+      }
+
+      // Evita que las flechas desplacen el scroll de la ventana del navegador
+      event.preventDefault();
+
+      // Calculamos el límite derecho máximo: ancho interior del escenario menos el ancho de la nave
+      const maxX = zonaJuego.clientWidth - jugador.offsetWidth;
+
+      // Frenamos en los bordes izquierdo (0) y derecho (maxX) para que no se salga
+      if (x < 0) x = 0;
+      if (x > maxX) x = maxX;
+
+      // Aplicamos la nueva coordenada al CSS de la imagen (siempre concatenando "px")
+      jugador.style.left = x + "px";
+    }
+
+    // --- 6. CREAR MONEDAS Y BOMBAS ALEATORIAS ---
+    function crearItem() {
+      const item = document.createElement("div"); // Crea un <div> nuevo en memoria (aún invisible)
+
+      // Math.random() da un decimal entre 0 y 0.999 -> < 0.7 equivale al 70% de probabilidad
+      if (Math.random() < 0.7) {
+        item.className = "moneda";
+        item.textContent = "+10";
+      } else {
+        item.className = "bomba";
+        item.textContent = "X";
+      }
+
+      item.style.top = "0px";       // Empieza pegado al techo del escenario
+      zonaJuego.appendChild(item);  // 1º lo metemos en el DOM (antes de meterlo, su offsetWidth vale 0)
+
+      // 2º ahora que ya está dibujado y mide 30px, calculamos su posición horizontal al azar sin salirse
+      const maxLeft = zonaJuego.clientWidth - item.offsetWidth;
+      item.style.left = Math.round(Math.random() * maxLeft) + "px";
+    }
+
+    // --- 7. CAÍDA DE OBJETOS Y DETECCIÓN DE CHOQUES ---
+    function moverItems() {
+      // querySelectorAll devuelve una lista estática: borrar un elemento dentro del for no salta el siguiente
+      const items = zonaJuego.querySelectorAll(".moneda, .bomba");
+
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+
+        // offsetTop nos da su distancia actual en píxeles desde el borde superior de #zonaJuego
+        const nuevoTop = item.offsetTop + 5; // Bajamos el objeto 5 píxeles
+        item.style.top = nuevoTop + "px";
+
+        // Comprobamos si la caja del jugador y la caja de este ítem se están tocando
+        if (hayColision(jugador, item)) {
+          if (item.classList.contains("moneda")) {
+            puntos += 10;                  // Suma 10 puntos
+            spPuntos.textContent = puntos; // Actualiza marcador
+            item.remove();                 // Elimina la moneda recogida del HTML
+          } else {
+            vidas--;                       // Resta 1 vida por tocar bomba
+            spVidas.textContent = vidas;   // Actualiza marcador
+            item.remove();                 // Elimina la bomba detonada
+
+            if (vidas <= 0) {
+              finalizarPartida();          // Si no quedan vidas, detiene el juego
+              return;                      // Corta el bucle inmediatamente
+            }
+          }
+        } else if (nuevoTop + item.offsetHeight >= zonaJuego.clientHeight) {
+          // Si no tocó al jugador pero su borde inferior llegó al suelo, lo borramos para no llenar la memoria
+          item.remove();
+        }
+      }
+    }
+
+    // --- 8. FÓRMULA MATEMÁTICA DE COLISIÓN ENTRE DOS CAJAS ---
+    function hayColision(a, b) {
+      // Devuelve true solo si los rectángulos 'a' y 'b' se solapan tanto en horizontal como en vertical
+      return (
+        a.offsetLeft < b.offsetLeft + b.offsetWidth &&  // El lado izq. de A está a la izq. del lado der. de B
+        a.offsetLeft + a.offsetWidth > b.offsetLeft &&  // El lado der. de A está a la der. del lado izq. de B
+        a.offsetTop < b.offsetTop + b.offsetHeight &&   // El borde sup. de A está por encima del borde inf. de B
+        a.offsetTop + a.offsetHeight > b.offsetTop      // El borde inf. de A está por debajo del borde sup. de B
+      );
+    }
+
+    // --- 9. DETENER TEMPORIZADORES Y FIN DE PARTIDA ---
+    function detenerIntervalos() {
+      clearInterval(idCrear); // Detiene la creación de nuevos objetos
+      clearInterval(idMover); // Detiene el movimiento de caída
+      idCrear = null;
+      idMover = null;
+    }
+
+    function finalizarPartida() {
+      jugando = false;                 // Bloquea el movimiento por teclado
+      detenerIntervalos();             // Congela todos los objetos en pantalla
+      spEstado.textContent = "GAME OVER";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>A1 - Tres formas de asignar un evento</title>
+</head>
+<body>
+<h3>A1. Tres formas de asignar un evento</h3>
+<p>Tres botones que saludan, cada uno con una forma distinta de asignar el evento.</p>
+<button id="b1" onclick="saludar('en línea')">En línea</button>
+<button id="b2">Propiedad</button>
+<button id="b3">Listener</button>
+<p id="msg"></p>
+<script>
+  const msg = document.getElementById("msg");
+  function saludar(forma) {
+    msg.textContent = "Hola " + forma;
+  }
+  // Propiedad: solo admite una función por evento
+  document.getElementById("b2").onclick = () => saludar("propiedad");
+  // Listener: admite varias
+  document.getElementById("b3").addEventListener("click", () => saludar("listener"));
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>G4 - Pausa y reanudar</title>
+</head>
+<body>
+<h3>G4. Pausa y reanudar</h3>
+<p>Con un botón o con la tecla Escape.</p>
+<style>
+  #zona { position: relative; height: 220px; border: 2px solid #555; }
+  #bola { position: absolute; top: 0; left: 20px; width: 20px; height: 20px; border-radius: 50%; background: blue; }
+</style>
+<button id="btn">Empezar</button>
+<div id="zona"><div id="bola"></div></div>
+<script>
+  const btn = document.getElementById("btn");
+  const bola = document.getElementById("bola");
+  let y = 0;
+  let id = null;
+
+  function mover() {
+    y = (y + 2) % 200;
+    bola.style.top = y + "px";
+  }
+
+  function alternar() {
+    if (id === null) {
+      id = setInterval(mover, 30);
+      btn.textContent = "Pausa";
+    } else {
+      clearInterval(id);
+      id = null;
+      btn.textContent = "Reanudar";
+    }
+  }
+
+  btn.addEventListener("click", alternar);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") alternar();
+  });
+</script>
+</body>
+</html>
