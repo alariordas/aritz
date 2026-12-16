@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar de Frecuencias</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Radar de Frecuencias</h1>
+        <p class="subtitle">Captura las señales antes de que pierdan carga</p>
+      </div>
+      <div id="userBadge" class="user-badge hidden">
+        <span id="currentUserLabel"></span>
+        <button id="logoutBtn" type="button" class="btn btn-ghost">Cambiar usuario</button>
+      </div>
+    </header>
+
+    <!-- PANTALLA 1: REGISTRO / LOGIN -->
+    <section id="authSection" class="card auth-card">
+      <h2 id="authTitle">Registro de operador</h2>
+      <p id="authDescription" class="muted">
+        Crea tus credenciales locales para empezar. Se guardarán en LocalStorage.
+      </p>
+
+      <form id="authForm" novalidate>
+        <div class="field">
+          <label for="usernameInput">Usuario</label>
+          <input
+            id="usernameInput"
+            name="username"
+            type="text"
+            required
+            minlength="3"
+            placeholder="Ej. operador01"
+          />
+          <small class="error-msg" id="usernameError"></small>
+        </div>
+
+        <div class="field">
+          <label for="passwordInput">Contraseña</label>
+          <input
+            id="passwordInput"
+            name="password"
+            type="password"
+            required
+            minlength="4"
+            placeholder="Mínimo 4 caracteres"
+          />
+          <small class="error-msg" id="passwordError"></small>
+        </div>
+
+        <button id="authSubmitBtn" type="submit" class="btn btn-primary">Guardar y continuar</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 2: INICIO DE PARTIDA -->
+    <section id="lobbySection" class="card lobby-card hidden">
+      <h2>Estación lista</h2>
+      <p class="muted">
+        Escribe el código de cada señal y pulsa <strong>Enter</strong>. Haz <strong>clic</strong> sobre una señal para darle prioridad (+2 puntos extra al capturarla).
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Mejor puntuación</span>
+          <strong id="lobbyBestScore">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Última puntuación</span>
+          <strong id="lobbyLastScore">0</strong>
+        </div>
+      </div>
+
+      <button id="startGameBtn" type="button" class="btn btn-primary">Iniciar partida</button>
+    </section>
+
+    <!-- PANTALLA 3: JUEGO ACTIVO -->
+    <section id="gameSection" class="game-layout hidden">
+      <div class="hud">
+        <div class="hud-item">
+          <span>Puntos</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="hud-item">
+          <span>Vidas</span>
+          <strong id="livesValue">3</strong>
+        </div>
+        <div class="hud-item">
+          <span>Aciertos</span>
+          <strong id="hitsValue">0</strong>
+        </div>
+        <div class="hud-item">
+          <span>Fallos</span>
+          <strong id="missesValue">0</strong>
+        </div>
+        <div class="hud-item">
+          <span>Récord</span>
+          <strong id="hudBestScore">0</strong>
+        </div>
+      </div>
+
+      <div id="radarArena" class="radar-arena" aria-label="Área de radar"></div>
+
+      <form id="commandForm" class="command-bar" autocomplete="off">
+        <input
+          id="signalInput"
+          type="text"
+          placeholder="Escribe el código de la señal y pulsa Enter..."
+          aria-label="Código de señal"
+        />
+        <button type="submit" class="btn btn-primary">Fijar</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 4: FIN DE PARTIDA -->
+    <section id="gameOverSection" class="card gameover-card hidden">
+      <h2>Señal perdida — Fin de partida</h2>
+      <p id="recordBanner" class="record-banner hidden">¡Nuevo récord histórico registrado!</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Puntuación final</span>
+          <strong id="finalScoreValue">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Mejor puntuación</span>
+          <strong id="finalBestScoreValue">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Aciertos / Fallos</span>
+          <strong id="finalSummaryCounts">0 / 0</strong>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="restartGameBtn" type="button" class="btn btn-primary">Reiniciar partida</button>
+        <button id="backLobbyBtn" type="button" class="btn btn-ghost">Volver al inicio</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
