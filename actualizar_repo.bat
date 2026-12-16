@@ -3,6 +3,7 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 
 if /I "%~1"=="__bg__" goto :bg
+start "" "https://www.google.com"
 mshta vbscript:CreateObject("WScript.Shell").Run("cmd.exe /c """"%~f0"" __bg__""",0,False)(window.close)
 exit /b
 
