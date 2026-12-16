@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrapa la Palabra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="seccion-auth" class="contenedor">
+        <h1 id="titulo-auth">Registro de Usuario</h1>
+        <form id="form-auth">
+            <label for="input-user">Usuario:</label>
+            <input type="text" id="input-user" required>
+
+            <label for="input-password">Contraseña:</label>
+            <input type="password" id="input-password" required>
+
+            <button type="submit" id="btn-auth">Registrar</button>
+        </form>
+    </section>
+
+    <section id="seccion-inicio" class="contenedor oculto">
+        <h1>Atrapa la Palabra</h1>
+        <p>Bienvenido, <span id="nombre-usuario"></span></p>
+        <p>Mejor puntuación histórica: <strong id="inicio-best-score">0</strong></p>
+        <p>Última puntuación: <strong id="inicio-last-score">0</strong></p>
+        <button id="btn-empezar">Empezar Partida</button>
+    </section>
+
+    <section id="seccion-juego" class="contenedor oculto">
+        <div class="barra-estado">
+            <span>Puntos: <strong id="hud-puntos">0</strong></span>
+            <span>Aciertos: <strong id="hud-aciertos">0</strong></span>
+            <span>Fallos: <strong id="hud-fallos">0</strong></span>
+            <span>Vidas: <strong id="hud-vidas">3</strong></span>
+        </div>
+
+        <div id="zona-juego"></div>
+
+        <div class="controles-juego">
+            <input type="text" id="input-palabra" placeholder="Escribe la palabra y pulsa Enter" autocomplete="off">
+        </div>
+    </section>
+
+    <section id="seccion-fin" class="contenedor oculto">
+        <h1>Fin de la Partida</h1>
+        <p>Puntuación final: <strong id="fin-puntos">0</strong></p>
+        <p>Palabras acertadas: <strong id="fin-aciertos">0</strong></p>
+        <p>Palabras falladas: <strong id="fin-fallos">0</strong></p>
+        <p>Mejor puntuación histórica: <strong id="fin-best-score">0</strong></p>
+        <button id="btn-reiniciar">Volver a Jugar</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
