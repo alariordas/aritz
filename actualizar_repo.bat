@@ -2,60 +2,47 @@
 setlocal EnableExtensions
 cd /d "%~dp0"
 
-echo ==========================================
-echo   Actualizando repositorio Git
-echo ==========================================
-echo.
+if /I "%~1"=="__bg__" goto :bg
+mshta vbscript:CreateObject("WScript.Shell").Run("cmd.exe /c """"%~f0"" __bg__""",0,False)(window.close)
+exit /b
 
-where git >nul 2>nul
+:bg
+set "LOG=%~dp0actualizar_repo.log"
+echo ==========================================>> "%LOG%"
+echo [%date% %time%] Inicio>> "%LOG%"
+
+where git >>"%LOG%" 2>&1
 if errorlevel 1 (
-  echo ERROR: Git no esta instalado o no esta en PATH.
-  pause
+  echo [%date% %time%] ERROR: Git no esta en PATH.>>"%LOG%"
   exit /b 1
 )
 
-git rev-parse --is-inside-work-tree >nul 2>nul
+git rev-parse --is-inside-work-tree >>"%LOG%" 2>&1
 if errorlevel 1 (
-  echo ERROR: Esta carpeta no es un repositorio Git.
-  pause
+  echo [%date% %time%] ERROR: No es un repositorio Git.>>"%LOG%"
   exit /b 1
 )
 
-echo [1/4] Guardando cambios locales (si hay)...
-git add -A
-git diff --cached --quiet
+git add -A >>"%LOG%" 2>&1
+git diff --cached --quiet >>nul 2>&1
 if errorlevel 1 (
-  git commit -m "Auto update %date% %time%"
+  git commit -m "Auto update %date% %time%" >>"%LOG%" 2>&1
 ) else (
-  echo No hay cambios locales para commitear.
+  echo [%date% %time%] Sin cambios locales para commit.>>"%LOG%"
 )
 
-echo.
-echo [2/4] Descargando cambios remotos...
-git pull --rebase
+git pull --rebase --autostash >>"%LOG%" 2>&1
 if errorlevel 1 (
-  echo.
-  echo ERROR al hacer pull/rebase. Revisa conflictos o la conexion.
-  pause
+  echo [%date% %time%] ERROR: fallo en pull --rebase.>>"%LOG%"
   exit /b 1
 )
 
-echo.
-echo [3/4] Subiendo cambios...
-git push
+git push >>"%LOG%" 2>&1
 if errorlevel 1 (
-  echo.
-  echo ERROR al hacer push. Revisa credenciales o permisos.
-  pause
+  echo [%date% %time%] ERROR: fallo en push.>>"%LOG%"
   exit /b 1
 )
 
-echo.
-echo [4/4] Estado final:
-git status --short --branch
-
-echo.
-echo ==========================================
-echo   Actualizacion completada.
-echo ==========================================
-pause
+git status --short --branch >>"%LOG%" 2>&1
+echo [%date% %time%] OK>>"%LOG%"
+exit /b 0
