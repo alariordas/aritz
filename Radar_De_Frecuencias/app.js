@@ -28,20 +28,23 @@ function getScores() {
 }
 
 function saveGameScores(finalScore) {
-  const { bestScore } = getScores();
+  const bestScore = getScores().bestScore;
   const isNewRecord = finalScore > bestScore;
-  const updatedBest = isNewRecord ? finalScore : bestScore;
+  let updatedBest = bestScore;
+  if (isNewRecord) {
+    updatedBest = finalScore;
+  }
 
   localStorage.setItem(STORAGE_KEYS.LAST_SCORE, String(finalScore));
   localStorage.setItem(STORAGE_KEYS.BEST_SCORE, String(updatedBest));
 
-  return { isNewRecord, bestScore: updatedBest };
+  return { isNewRecord: isNewRecord, bestScore: updatedBest };
 }
 
 // ==========================================
 // 2. UTILIDADES
 // ==========================================
-const SIGNAL_PREFIXES = ["AX", "VR", "KL", "NZ", "TM", " Orion".trim(), "RX", "DF"];
+const SIGNAL_PREFIXES = ["AX", "VR", "KL", "NZ", "TM", "OR", "RX", "DF"];
 
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -55,9 +58,10 @@ function generateSignalCode() {
 
 function showSection(sectionId) {
   const sections = ["authSection", "lobbySection", "gameSection", "gameOverSection"];
-  sections.forEach((id) => {
+  for (let i = 0; i < sections.length; i++) {
+    const id = sections[i];
     document.getElementById(id).classList.toggle("hidden", id !== sectionId);
-  });
+  }
 }
 
 // ==========================================
@@ -117,7 +121,7 @@ let gameState = {
 // 4. SISTEMA DE ACCESO (REGISTRO / LOGIN)
 // ==========================================
 function initAuthScreen() {
-  const { user } = getStoredCredentials();
+  const user = getStoredCredentials().user;
   dom.usernameError.textContent = "";
   dom.passwordError.textContent = "";
   dom.authForm.reset();
@@ -182,7 +186,9 @@ function handleAuthSubmit(event) {
 }
 
 function enterLobby(username) {
-  const { bestScore, lastScore } = getScores();
+  const scores = getScores();
+  const bestScore = scores.bestScore;
+  const lastScore = scores.lastScore;
   dom.currentUserLabel.textContent = `Operador: ${username}`;
   dom.userBadge.classList.remove("hidden");
   dom.lobbyBestScore.textContent = bestScore;
@@ -203,9 +209,10 @@ function clearGameTimers() {
 }
 
 function resetRadarArena() {
-  gameState.signals.forEach((s) => s.el.remove());
+  while (dom.radarArena.firstChild) {
+    dom.radarArena.removeChild(dom.radarArena.firstChild);
+  }
   gameState.signals = [];
-  dom.radarArena.innerHTML = "";
 }
 
 function updateHud() {
@@ -223,16 +230,31 @@ function spawnSignal() {
   const code = generateSignalCode();
   const signalEl = document.createElement("div");
   signalEl.className = "signal";
-  signalEl.innerHTML = `
-    <div class="signal-meta">
-      <span>SEÑAL</span>
-      <span class="prio-tag"></span>
-    </div>
-    <span class="signal-code">${code}</span>
-    <div class="power-track">
-      <div class="power-fill"></div>
-    </div>
-  `;
+
+  const metaEl = document.createElement("div");
+  metaEl.className = "signal-meta";
+
+  const labelEl = document.createElement("span");
+  labelEl.textContent = "SEÑAL";
+  metaEl.appendChild(labelEl);
+
+  const prioEl = document.createElement("span");
+  prioEl.className = "prio-tag";
+  metaEl.appendChild(prioEl);
+  signalEl.appendChild(metaEl);
+
+  const codeEl = document.createElement("span");
+  codeEl.className = "signal-code";
+  codeEl.textContent = code;
+  signalEl.appendChild(codeEl);
+
+  const trackEl = document.createElement("div");
+  trackEl.className = "power-track";
+
+  const fillEl = document.createElement("div");
+  fillEl.className = "power-fill";
+  trackEl.appendChild(fillEl);
+  signalEl.appendChild(trackEl);
 
   dom.radarArena.appendChild(signalEl);
 
@@ -332,15 +354,27 @@ function handleCommandSubmit(event) {
   dom.signalInput.value = "";
   if (!query) return;
 
-  const matchIndex = gameState.signals.findIndex((s) => s.code === query);
-  if (matchIndex !== -1) {
-    const matched = gameState.signals[matchIndex];
-    const pointsEarned = matched.prioritized ? 3 : 1; // 1 base + 2 bonus si se hizo clic
-    removeSignal(matched.id);
+  let encontrada = false;
+  for (let i = 0; i < gameState.signals.length; i++) {
+    if (gameState.signals[i].code === query) {
+      const senal = gameState.signals[i];
+      let puntos = 1;
+      if (senal.prioritized) {
+        puntos = 3;
+      }
+      removeSignal(senal.id);
+      gameState.score += puntos;
+      gameState.hits += 1;
+      updateHud();
+      encontrada = true;
+      break;
+    }
+  }
 
-    gameState.score += pointsEarned;
-    gameState.hits += 1;
-    updateHud();
+  if (!encontrada) {
+    dom.signalInput.setCustomValidity("No hay ninguna señal con ese código");
+    dom.signalInput.reportValidity();
+    dom.signalInput.setCustomValidity("");
   }
 }
 
