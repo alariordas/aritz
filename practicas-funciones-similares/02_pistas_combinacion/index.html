@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pistas de combinación</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f3ee; padding: 24px; }
+    .caja { max-width: 640px; margin: 0 auto; background: white; padding: 24px; border-radius: 12px; }
+    select { padding: 8px; margin: 4px; }
+    button { padding: 10px 16px; border: 0; border-radius: 8px; background: #8e44ad; color: white; cursor: pointer; }
+    #pistas { margin-top: 18px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <h1>Pistas de combinación</h1>
+    <p>Código secreto de prueba: rojo, azul, verde, amarillo.</p>
+    <p>
+      <select id="pos0"><option>rojo</option><option>azul</option><option>verde</option><option>amarillo</option><option>morado</option><option>naranja</option></select>
+      <select id="pos1"><option>rojo</option><option>azul</option><option>verde</option><option>amarillo</option><option>morado</option><option>naranja</option></select>
+      <select id="pos2"><option>rojo</option><option>azul</option><option>verde</option><option>amarillo</option><option>morado</option><option>naranja</option></select>
+      <select id="pos3"><option>rojo</option><option>azul</option><option>verde</option><option>amarillo</option><option>morado</option><option>naranja</option></select>
+    </p>
+    <button id="botonComprobar">Comprobar</button>
+    <div id="pistas"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

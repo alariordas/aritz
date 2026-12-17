@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selección y finalizar</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f6f1f7; padding: 24px; }
+    .caja { max-width: 680px; margin: 0 auto; background: white; padding: 24px; border-radius: 12px; }
+    .slots { display: flex; gap: 10px; margin: 12px 0; }
+    .slot { width: 70px; height: 70px; border: 2px dashed #aaa; border-radius: 10px; background: #fafafa; cursor: pointer; }
+    .slot.selected { border: 3px solid #8e44ad; }
+    .slot.filled { border-style: solid; }
+    .slot[data-value="rojo"] { background: #e74c3c; }
+    .slot[data-value="azul"] { background: #3498db; }
+    .slot[data-value="verde"] { background: #27ae60; }
+    .slot[data-value="amarillo"] { background: #f1c40f; }
+    .slot[data-value="morado"] { background: #8e44ad; }
+    .slot[data-value="naranja"] { background: #e67e22; }
+    .palette { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .color-choice { padding: 10px 12px; border: 0; border-radius: 8px; color: white; cursor: pointer; }
+    .color-choice[data-color="rojo"] { background: #e74c3c; }
+    .color-choice[data-color="azul"] { background: #3498db; }
+    .color-choice[data-color="verde"] { background: #27ae60; }
+    .color-choice[data-color="amarillo"] { background: #f1c40f; color: #333; }
+    .color-choice[data-color="morado"] { background: #8e44ad; }
+    .color-choice[data-color="naranja"] { background: #e67e22; }
+    .acciones button { padding: 10px 16px; margin-right: 8px; border: 0; border-radius: 8px; background: #6741a5; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <h1>Selección y finalizar</h1>
+    <p>Estado: <strong id="estado">EN CURSO</strong></p>
+    <p id="ayuda">Selecciona una posición y después un color.</p>
+    <div class="slots">
+      <button class="slot" data-position="0"></button>
+      <button class="slot" data-position="1"></button>
+      <button class="slot" data-position="2"></button>
+      <button class="slot" data-position="3"></button>
+    </div>
+    <div class="palette">
+      <button class="color-choice" data-color="rojo">Rojo</button>
+      <button class="color-choice" data-color="azul">Azul</button>
+      <button class="color-choice" data-color="verde">Verde</button>
+      <button class="color-choice" data-color="amarillo">Amarillo</button>
+      <button class="color-choice" data-color="morado">Morado</button>
+      <button class="color-choice" data-color="naranja">Naranja</button>
+    </div>
+    <div class="acciones">
+      <button id="botonFinalizar">Finalizar partida</button>
+      <button id="botonReiniciar">Reiniciar</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
