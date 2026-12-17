@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- FAVICON + CHATBOX IMG & CHATBOX DESCRIPTION -->
+    <meta name="description"
+    content="Disfrut del mítico juego Mastermind ahora en formato digital. Podrás echar una partida en cualquier sitio desde tu movil o tomarte un descanso mientras trabajas en el PC.">
+    <link rel="icon" href="../img/logo_blackBack_greenText_justHead.png" type="image/x-icon">
+    <meta property="og:image"
+    content="https://i.gifer.com/9RBi.gif">
+    <!-- BOOTSTRAP CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>MastertMind</title>
+</head>
+
+<body>
+    <!--ABOUT BACKGROUND -->
+    <div id="aboutBackground" class="container-fluid d-flex flex-column P-0">
+        <div class="menuBar">
+            <a href="../index.html">
+                <div class="elementMenu"> <img src="../img/house_icon.svg" alt="Home icon" class="svgColor"> </div>
+            </a>
+            <a href="./about.html">
+                <div class="elementMenu"><img src="../img/question_icon.svg" alt="Help icon" class="svgColor">
+                </div>
+            </a>
+            <a href="./levelselect.html">
+
+                <div class="elementMenu"> <img src="../img/mechanism_options_settings_configuration_setting_icon.svg"
+                        alt="Level icon" class="svgColor"> </div>
+            </a>
+            <a href="javascript:location.reload();">
+                <div class="elementMenu"><img src="../img/refresh_icon.svg" alt="Reload icon" class="svgColor">
+                </div>
+            </a>
+            <a href="javascript:history.go(-1)">
+                <div class="elementMenu"> <img src="../img/navigation_back_arrow_left_icon.svg" alt="Back icon"
+                        class="svgColor"></div>
+            </a>
+        </div>
+        <!-- VIDEO LOOP -->
+            <div
+            class="videoContainer2 d-flex flex-column p-0 m-0 col-8 col-md-4 col-lg-4 col-xl-4 justify-content-center align-items-center mt-2">
+            <video autoplay loop muted>
+                <source src="../img/colores_webm.webm" type="video/webm">
+            </video>
+            </div>        
+        <!-- DESCRIPTION ABOUT -->
+        <div class="aboutTextContainer d-flex flex-column align-items-start justify-content-center">
+            <div id="aboutTitle">REGLAS - MASTERMIND</div>
+            <div id="Rules" class="m-2">
+                <h2 class="titleRules" id="introduccion">Introducción</h2>
+                <p>El juego MasterMind fue creado por Mordecai Meirowitz en 1970. Fue diseñado como una versión
+                    de mesa del juego de lápiz y papel llamado "Bulls and Cows". MasterMind se convirtió en un
+                    éxito mundial, destacándose por su combinación de lógica, estrategia y deducción.</p>
+                <p>El juego tiene un trasfondo psicológico y didáctico interesante, ya que estimula el
+                    razonamiento lógico, la capacidad de deducción y la creatividad. Además, fomenta el
+                    pensamiento estratégico y la toma de decisiones basada en las pistas proporcionadas.</p>
+                <h2 class="titleRules" id="reglas">Reglas del juego</h2>
+                <ol>
+                    <li>El juego consiste en adivinar un código secreto generado por el ordenador.</li>
+                    <li>El código secreto seran 4 bolas y está compuesto por una combinación de colores.</li>
+                    <li>Los colores disponibles los eligira el usuario o se aplicaran por defecto si no selecciona alguno de ellos.</li>
+                    <li>Cada intento para adivinar el código se denomina "turno".</li>
+                    <li>Despues de cada turno, se proporcionarán pistas sobre la exactitud de los colores en el
+                        código secreto.</li>
+                    <li>Las pistas indicarán si un color se encuentra en el código secreto y si está en la
+                        posición correcta: Si el color y la posicion coincide se marcará una ficha roja, si no coincide la posicion pero el color si que se encuentra en el codigo secreto, se marcará una ficha blanca.</li>
+                    <li>El objetivo es adivinar el código secreto en el menor número de intentos posibles.</li>
+                </ol>
+                <h2 class="titleRules" id="modos">Modos de juego</h2>
+                <ul>
+                    <li><strong>Fácil:</strong> Se seleccionan 4 colores para crear el código secreto, pudiendo
+                        repetirse. Se permiten 10 tiradas para adivinar el código.</li>
+                    <li><strong>Medio:</strong> Se seleccionan 5 colores para crear el código secreto, pudiendo
+                        repetirse. Se permiten 8 tiradas para adivinar el código.</li>
+                    <li><strong>Difícil:</strong> Se seleccionan 6 colores para crear el código secreto,
+                        pudiendo repetirse. Se permiten 6 tiradas para adivinar el código.</li>
+                </ul>
+                <h2 class="titleRules" id="final">Final de partida</h2>
+                <p>La partida puede terminar de las siguientes formas:</p>
+                <ol>
+                    <li>Adivinar el código secreto en los intentos disponibles: Si se logra descubrir el código
+                        antes de agotar los intentos, se considera una victoria.</li>
+                    <li>Agotar los intentos y reiniciar: Si se gastan todos los intentos sin haber adivinado el
+                        código, el jugador puede reiniciar la partida para intentarlo de nuevo.</li>
+                </ol>
+                <h2 class="titleRules" id="ejemplo">Ejemplo de partida</h2>
+                <p>Supongamos que en el modo fácil se seleccionan los siguientes colores para el código secreto:
+                    Rojo, Verde, Amarillo y Azul. Y el jugador realiza las siguientes tiradas:</p>
+                <ul>
+                    <li>Turno 1: Se elige Rojo, Verde, Verde, Amarillo. Las pistas indican que hay 3 colores
+                        correctos, pero solo 1 está en la posición correcta.</li>
+                    <li>Turno 2: Se elige Rojo, Amarillo, Verde, Azul. Las pistas indican que hay 4 colores
+                        correctos, pero solo 2 están en la posición correcta.</li>
+                    <li>Turno 3: Se elige Rojo, Amarillo, Verde, Verde. Las pistas indican que hay 4 colores
+                        correctos y todos están en la posición correcta. El jugador adivina el código y gana la
+                        partida.</li>
+                </ul>
+                <h2 class="titleRules" id="estrategias">Estrategias de juego</h2>
+                <p>A continuación, se presentan algunas estrategias que puedes aplicar durante el juego:</p>
+                <ol>
+                    <li><strong>Estrategia de búsqueda sistemática:</strong> Explora diferentes combinaciones de
+                        colores en cada tirada, utilizando una lógica estructurada. Recomendada para todos los
+                        modos de juego.</li>
+                    <li><strong>Estrategia de patrones:</strong> Analiza las pistas de las tiradas anteriores
+                        para identificar patrones y tendencias en el código secreto. Recomendada para el modo
+                        Medio y Difícil.</li>
+                    <li><strong>Estrategia de repeticion:</strong> Analiza un color en cada tirada para detectar su ubicacion y/o existencia en el codigo secreto. Muy util cuando el codigo contiene colores repetidos. Recomendada para el modo
+                        Medio y Difícil.</li>
+                    <li><strong>Estrategia de adivinanza aleatoria:</strong> Realiza combinaciones aleatorias en
+                        cada tirada sin basarse en las pistas anteriores. No recomendada, ya que no utiliza la
+                        información proporcionada por las pistas.</li>
+                </ol>
+                <p>Recuerda que estas estrategias son solo sugerencias y puedes adaptar tu enfoque según tu
+                    estilo de juego y preferencias. ¡Diviértete jugando al MasterMind!</p>
+            </div>
+        </div>
+    </div>
+    <!-- MAIN SCRIPT -->
+    <script src="../js/about.js"></script>
+
+    <!-- BOOTSTRAP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous">
+        </script>
+
+</body>
+
+</html>
