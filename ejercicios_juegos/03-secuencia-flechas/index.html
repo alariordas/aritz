@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-Juego 3: Secuencia de Flechas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>🧭 Secuencia de Flechas</h1>
+    <p class="subtitle">Descubre la ruta secreta de 4 direcciones distintas antes de que se agote el tiempo.</p>
+    <div class="stats">
+      <span>⏱ Tiempo: <strong id="time-display">01:00</strong></span>
+      <span>🎯 Intentos: <strong id="attempts-display">7 / 7</strong></span>
+      <span>🏆 Jugadas: <strong id="stats-played">0</strong> | Ganadas: <strong id="stats-won">0</strong></span>
+    </div>
+    <div class="progress-wrap"><div id="time-progress" class="progress-bar"></div></div>
+    <div class="slots">
+      <button class="slot" data-position="0">1</button>
+      <button class="slot" data-position="1">2</button>
+      <button class="slot" data-position="2">3</button>
+      <button class="slot" data-position="3">4</button>
+    </div>
+    <div class="palette">
+      <button class="choice" data-symbol="⬆️">⬆️</button>
+      <button class="choice" data-symbol="⬇️">⬇️</button>
+      <button class="choice" data-symbol="⬅️">⬅️</button>
+      <button class="choice" data-symbol="➡️">➡️</button>
+      <button class="choice" data-symbol="↗️">↗️</button>
+      <button class="choice" data-symbol="↘️">↘️</button>
+    </div>
+    <div class="actions">
+      <button id="check-button" disabled>Comprobar</button>
+      <button id="start-button">Iniciar partida</button>
+    </div>
+    <p id="message" class="help">Pulsa «Iniciar partida» para comenzar.</p>
+    <div id="history" class="history"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

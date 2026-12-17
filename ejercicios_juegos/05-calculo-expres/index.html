@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-Juego 5: Cálculo Mental Exprés</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>⚡ Cálculo Mental Exprés</h1>
+    <p class="subtitle">Resuelve 5 operaciones antes de que se acabe el tiempo. Cada fallo resta 5s.</p>
+    <div class="stats">
+      <span>⏱ Tiempo: <strong id="time-display">00:45</strong></span>
+      <span>🎯 Vidas/Intentos: <strong id="attempts-display">3 / 3</strong></span>
+      <span>🏆 Jugadas: <strong id="stats-played">0</strong> | Ganadas: <strong id="stats-won">0</strong></span>
+    </div>
+    <div class="progress-wrap"><div id="time-progress" class="progress-bar"></div></div>
+    <div class="question-box" id="question-display">¿Listo?</div>
+    <div class="controls">
+      <input type="number" id="answer-input" placeholder="Respuesta" disabled />
+      <button id="check-button" disabled>Comprobar</button>
+      <button id="start-button">Iniciar partida</button>
+    </div>
+    <p id="message" class="help">Pulsa «Iniciar partida» para comenzar. (Progreso: <span id="score-display">0</span>/5)</p>
+    <div id="history" class="history"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

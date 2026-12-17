@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-Juego 4: Código de Letras</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>🔤 Código de Letras</h1>
+    <p class="subtitle">Adivina el código secreto de 4 letras distintas (A–F).</p>
+    <div class="stats">
+      <span>⏱ Tiempo: <strong id="time-display">01:15</strong></span>
+      <span>🎯 Intentos: <strong id="attempts-display">6 / 6</strong></span>
+      <span>🏆 Jugadas: <strong id="stats-played">0</strong> | Ganadas: <strong id="stats-won">0</strong></span>
+    </div>
+    <div class="progress-wrap"><div id="time-progress" class="progress-bar"></div></div>
+    <div class="controls">
+      <input type="text" id="guess-input" maxlength="4" placeholder="Ej: ABCD" disabled />
+      <button id="check-button" disabled>Comprobar</button>
+      <button id="start-button">Iniciar partida</button>
+    </div>
+    <p id="message" class="help">Pulsa «Iniciar partida» para comenzar.</p>
+    <div id="history" class="history"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-Juego 1: Número Secreto</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>🔢 Número Secreto</h1>
+    <p class="subtitle">Adivina el número de 4 dígitos diferentes antes de que se acabe el tiempo.</p>
+    <div class="stats">
+      <span>⏱ Tiempo: <strong id="time-display">01:00</strong></span>
+      <span>🎯 Intentos: <strong id="attempts-display">6 / 6</strong></span>
+      <span>🏆 Jugadas: <strong id="stats-played">0</strong> | Ganadas: <strong id="stats-won">0</strong></span>
+    </div>
+    <div class="progress-wrap"><div id="time-progress" class="progress-bar"></div></div>
+
+    <div class="controls">
+      <input type="text" id="guess-input" maxlength="4" placeholder="Ej: 1234" disabled />
+      <button id="check-button" disabled>Comprobar</button>
+      <button id="start-button">Iniciar partida</button>
+    </div>
+    <p id="message" class="help">Pulsa «Iniciar partida» para comenzar.</p>
+    <div id="history" class="history"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
