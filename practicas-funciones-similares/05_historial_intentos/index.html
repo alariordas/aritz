@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de intentos</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef4f7; padding: 24px; }
+    .caja { max-width: 680px; margin: 0 auto; background: white; padding: 24px; border-radius: 12px; }
+    button { padding: 10px 16px; border: 0; border-radius: 8px; background: #2c6e8f; color: white; cursor: pointer; }
+    .history-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ddd; }
+    .row-number { width: 24px; font-weight: bold; color: #666; }
+    .row-code { display: flex; gap: 6px; }
+    .code-dot { width: 24px; height: 24px; border-radius: 50%; background: #999; }
+    .feedback { display: flex; gap: 4px; }
+    .feedback-dot { width: 10px; height: 10px; border-radius: 50%; background: #ccc; }
+    .feedback-dot.exact { background: #27ae60; }
+    .feedback-dot.misplaced { background: #f39c12; }
+    .code-dot[data-color="rojo"] { background: #e74c3c; }
+    .code-dot[data-color="azul"] { background: #3498db; }
+    .code-dot[data-color="verde"] { background: #27ae60; }
+    .code-dot[data-color="amarillo"] { background: #f1c40f; }
+    .code-dot[data-color="morado"] { background: #8e44ad; }
+    .code-dot[data-color="naranja"] { background: #e67e22; }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <h1>Historial de intentos</h1>
+    <p>Intentos: <strong id="contador">0 / 8</strong></p>
+    <button id="botonAnadir">Añadir intento de ejemplo</button>
+    <div id="historial"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
