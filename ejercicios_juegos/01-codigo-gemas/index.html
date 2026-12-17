@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Juego 1: Código de Gemas</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <h1>💎 Código de Gemas</h1>
+      <span id="status-badge" class="badge">EN ESPERA</span>
+    </div>
+    <p class="subtitle">Descubre la secuencia secreta de 4 colores distintos antes de 8 intentos o 60 segundos.</p>
+    <div class="stats">
+      <span>⏱ Tiempo: <strong id="time-display">01:00</strong></span>
+      <span>🎯 Intentos: <strong id="attempts-display">8 / 8</strong></span>
+      <span>🏆 Jugadas: <strong id="stats-played">0</strong> | Ganadas: <strong id="stats-won">0</strong></span>
+    </div>
+    <div class="slots">
+      <button class="slot" data-pos="0" disabled>1</button>
+      <button class="slot" data-pos="1" disabled>2</button>
+      <button class="slot" data-pos="2" disabled>3</button>
+      <button class="slot" data-pos="3" disabled>4</button>
+    </div>
+    <div class="palette">
+      <button class="choice" data-color="rojo" disabled>Rojo</button>
+      <button class="choice" data-color="azul" disabled>Azul</button>
+      <button class="choice" data-color="verde" disabled>Verde</button>
+      <button class="choice" data-color="amarillo" disabled>Amarillo</button>
+      <button class="choice" data-color="morado" disabled>Morado</button>
+      <button class="choice" data-color="naranja" disabled>Naranja</button>
+    </div>
+    <p id="selection-help" class="help">Pulsa «Iniciar partida» para comenzar.</p>
+    <div class="actions">
+      <button id="check-button" class="btn primary" disabled>Comprobar</button>
+      <button id="start-button" class="btn secondary">Iniciar partida</button>
+    </div>
+    <div id="history" class="history"></div>
+  </main>
+
+  <div id="result-modal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true">
+      <div id="result-icon" class="result-icon">✦</div>
+      <h2 id="result-title">¡Has ganado!</h2>
+      <p id="result-message"></p>
+      <div id="reveal-code" class="reveal-code"></div>
+      <button id="play-again-button" class="btn primary" style="width:100%">Nueva partida</button>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

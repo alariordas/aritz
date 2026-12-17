@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Juego 3: Caja Fuerte Cromática</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <h1>🔐 Caja Fuerte Cromática</h1>
+      <span id="status-badge" class="badge">EN ESPERA</span>
+    </div>
+    <p class="subtitle">Cada color vale un número (Rojo=1, Azul=2, Verde=3, Amarillo=4, Morado=5, Naranja=6). Descifra los 4 sin repetir.</p>
+    <div class="stats">
+      <span>⏱ Tiempo: <strong id="time-display">1:15</strong></span>
+      <span>🎯 Intentos: <strong id="attempts-display">8 / 8</strong></span>
+      <span>🏆 Jugadas: <strong id="stats-played">0</strong> | Ganadas: <strong id="stats-won">0</strong></span>
+    </div>
+    <div class="slots">
+      <button class="slot" data-pos="0" disabled>1</button>
+      <button class="slot" data-pos="1" disabled>2</button>
+      <button class="slot" data-pos="2" disabled>3</button>
+      <button class="slot" data-pos="3" disabled>4</button>
+    </div>
+    <div class="palette">
+      <button class="choice" data-color="rojo" disabled>1 Rojo</button>
+      <button class="choice" data-color="azul" disabled>2 Azul</button>
+      <button class="choice" data-color="verde" disabled>3 Verde</button>
+      <button class="choice" data-color="amarillo" disabled>4 Amarillo</button>
+      <button class="choice" data-color="morado" disabled>5 Morado</button>
+      <button class="choice" data-color="naranja" disabled>6 Naranja</button>
+    </div>
+    <p id="selection-help" class="help">Pulsa «Iniciar partida» para comenzar.</p>
+    <div class="actions">
+      <button id="check-button" class="btn primary" disabled>Probar clave</button>
+      <button id="start-button" class="btn secondary">Iniciar partida</button>
+    </div>
+    <div id="history" class="history"></div>
+  </main>
+
+  <div id="result-modal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true">
+      <div id="result-icon" class="result-icon">✦</div>
+      <h2 id="result-title">¡Has ganado!</h2>
+      <p id="result-message"></p>
+      <div id="reveal-code" class="reveal-code"></div>
+      <button id="play-again-button" class="btn primary" style="width:100%">Nueva partida</button>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

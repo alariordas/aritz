@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Juego 2: Simón Cromático</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <h1>🎨 Simón Cromático</h1>
+      <span id="status-badge" class="badge">EN ESPERA</span>
+    </div>
+    <p class="subtitle">Memoriza los 4 colores y repítelos en orden. Tienes 8 intentos y 50 segundos.</p>
+    <div class="stats">
+      <span>⏱ Tiempo: <strong id="time-display">0:50</strong></span>
+      <span>🎯 Intentos: <strong id="attempts-display">8 / 8</strong></span>
+      <span>🏆 Jugadas: <strong id="stats-played">0</strong> | Ganadas: <strong id="stats-won">0</strong></span>
+    </div>
+    <div id="preview-box" class="reveal-code" style="min-height:46px; background:#10192a; padding:.75rem; border-radius:12px;"></div>
+    <div class="palette">
+      <button class="choice" data-color="rojo" disabled>Rojo</button>
+      <button class="choice" data-color="azul" disabled>Azul</button>
+      <button class="choice" data-color="verde" disabled>Verde</button>
+      <button class="choice" data-color="amarillo" disabled>Amarillo</button>
+      <button class="choice" data-color="morado" disabled>Morado</button>
+      <button class="choice" data-color="naranja" disabled>Naranja</button>
+    </div>
+    <p id="selection-help" class="help">Pulsa «Iniciar partida» para ver la secuencia.</p>
+    <div class="actions">
+      <button id="start-button" class="btn secondary">Iniciar partida</button>
+    </div>
+    <div id="history" class="history"></div>
+  </main>
+
+  <div id="result-modal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true">
+      <div id="result-icon" class="result-icon">✦</div>
+      <h2 id="result-title">¡Has ganado!</h2>
+      <p id="result-message"></p>
+      <div id="reveal-code" class="reveal-code"></div>
+      <button id="play-again-button" class="btn primary" style="width:100%">Nueva partida</button>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
